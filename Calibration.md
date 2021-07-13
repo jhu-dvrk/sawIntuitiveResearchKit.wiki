@@ -27,14 +27,14 @@ The following sections assumes that you performed every step in:
 
 The calibration steps are required to fine tune the XML configuration file generated from the `.cal` file provided by ISI.  It also requires a fully functional controller, i.e. the arm must be connected to the controller and the controller must be connected to the PC.  You must also make sure that you can power on/off the actuator amplifiers as described in the [hardware setup and testing](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/Hardware#3-motor-power) page.
 
-There are a number of different calibrations to perform, different for each type of arm. The relevant calibrations for each arm are listed below.
+There are a number of different calibrations to perform, different for each type of arm. The relevant calibrations for each arm are listed below (`x` denotes a process described in this page).  
 
 |                       | PSM{1,2,3} | MTM{L,R} | ECM | SUJ |
 |-----------------------|:--------:|:-------:|:---:|:---:|
 | Motor current offset  |     x    |    x    |  x  |  x  |
 | Brake current offset  |          |         |  x  |     |
 | Potentiometer scale   |     x    |    x    |  x  | [link](/jhu-dvrk/sawIntuitiveResearchKit/wiki/SUJ)|
-| Potentiometer offset  |     x    |    x    |  x  | [link](/jhu-dvrk/sawIntuitiveResearchKit/wiki/SUJ)|
+| Potentiometer offset  |     x & [link](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Potentiometer-calibration-for-PSM-insertion) |    x    |  x  | [link](/jhu-dvrk/sawIntuitiveResearchKit/wiki/SUJ)|
 | Gripper close         |          |    x    |     |     |
 | Brake release current |          |         | [link](/jhu-dvrk/sawIntuitiveResearchKit/wiki/ECM) |   |
 
@@ -229,7 +229,10 @@ The potentiometer values are read as voltages and converted to SI positions (rad
 
 The problem is that these values are partially based on the electronics used during the calibration.  As such, they are a bit off.   We developed two different strategies to calibrate the scales and offsets.
  * For the scales, the simplest solution is to rely on the encoders.  We generate a large motion on each actuator and collect both the encoder and potentiometer values. 
- * For the offsets, it is a bit more challenging since we need to identify a zero position based on mechanical properties.  The zero position can be visualized using the dVRK in kinematic simulation mode with rViz.   To do so, launch `roslaunch dvrk_robot dvrk_arm_rviz.launch arm:=ECM` for the ECM zero.  You can replace `ECM` by `PSM1` or `MTMR` to visualize the zero position of different arms.  Note that in dVRK 2.0, you can also use the GUI arm widget to control the joints position directly.
+ * For the offsets, it is a bit more challenging since we need to identify a zero position based on mechanical properties.
+   * The zero position can be visualized using the dVRK in kinematic simulation mode with rViz.   To do so, launch `roslaunch dvrk_robot dvrk_arm_rviz.launch arm:=ECM` for the ECM zero.  You can replace `ECM` by `PSM1` or `MTMR` to visualize the zero position of different arms.
+   * For the calibration process, you need to hold the arm in zero position.  You can do this with the arm powered or not.  When powered, you can use the GUI arm widget to control the joints position and get the arm closed to the zero position (introduced in dVRK 2.0).
+   * This page contains a simple solution to calibrate the potentiometer offsets for the PSM last 4 actuators.  Starting with the dVRK 2.0, we provide a method to [calibrate the PSM 3rd potentiometer offset](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Potentiometer-calibration-for-PSM-insertion) as well. 
 
 ## Requirements
 
@@ -259,7 +262,7 @@ rosrun dvrk_robot dvrk_console_json -j <my-config-dir>/console-PSM2.json -i ros-
 **Note:** the `-C` command line option has been added in release 2.0.1 and allows to run the dVRK console without the potentiometer safety checks.  Otherwise, with very poorly calibrated potentiometer parameters, the application would keep shutting down, preventing users to calibrate their potentiometer parameters.  With `-C`, the console application also resets the encoder preloads on exit.  This is to avoid using bad encoder preloaded values (based on poor potentiometer values) on the next run.
 
 The file `console-PSM2.json` is specific to each system since it points to your `sawRobotIO1394-PSM2-00000.xml` file.  On the other hand, the file `ros-io-PSM2.json` can be found in the `sawIntuitiveResearchKit/share` directory since it isn't system specific.
-
+/jhu-dvrk/sawIntuitiveResearchKit/wiki/Potentiometer-calibration-for-PSM-insertion
 Once `dvrk_console_json` is started, make sure you can home the arm.  After you homed the arm, in the GUI, IO tab, select _Direct control_ and unselect _Use pot/encoder check_.  If you have multiple controllers connected to the same safety chain/e-stop, you can use the utility `qlacommand -c close-relays` to close all safety relays.
 
 In a separate shell, start the calibration script using the following command line for dVRK 1.x:
@@ -366,7 +369,6 @@ Similar to the scales, there is usually no point to save the results of the seco
 There is a potential egg and chicken issue.   While trying to calibrate the potentiometers, the safety checks using the potentiometers are still active.   So if the original calibration (from `.cal` files) is way off, there will likely be some safety checks triggered while the robot arms are moving.
 
 To avoid this, you can disable the pot/encoder safety checks but you MUST first visually check that the encoders and potentiometers work fine (see https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/Debugging-Potentiometer-Issues#visual-checks), you can disable the pots/encoder safety checks manually during the calibration process.   To do so, “Home” the arm and then switch to the IO Qt Widget, check the “Direct control” box and approve.  Then uncheck “Use pot/encoder check” box.   At that point, you can start the scale calibration using the Python script.
-
 
 # Testing calibration
 
