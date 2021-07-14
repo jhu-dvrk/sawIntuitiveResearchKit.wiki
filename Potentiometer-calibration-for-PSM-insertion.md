@@ -21,7 +21,7 @@ For this procedure, the idea is to insert an instrument and let the PSM rock bac
   * To determine the range of the rocking motion, the script provided will first let the user rock the PSM by hand while tracking the range.  This is so each group can adjust the range to the amount of free space around their PSM.
   * Finally, while the arm is rocking back and forth, the user can adjust the depth offset using the keys +/- on the terminal.
 
-Since a picture is worth a thousand words, we provide a short video describing the procedure.
+Since a picture is worth a thousand words, we provide a short [video describing the procedure](https://youtu.be/VPMOgJTILSE).
  
 ## Requirements.
 
