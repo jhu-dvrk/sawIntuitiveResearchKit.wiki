@@ -7,7 +7,8 @@ Potentiometer offset calibration is crucial to get the best possible accuracy fo
 The PSM has 7 actuators, corresponding to 6 joints used for the kinematic chain and one extra to control the jaws:
 * Actuators 1 and 2 correspond to the first two joint of the kinematic chain.  Errors in zero position for these actuators will lead to a "rocking" of the reference frame around the RCM point and shouldn't affect the relative accuracy of the PSM.  Since most applications would require some kind of registration of the PSM with respect to the task's coordinate system, the registration method should compensate for these errors.  Therefore we're going to ignore these for now.
 * Actuator 3 corresponds to the instrument insertion stage (roughly up/down translation).  There is no obvious mechanical way to identify where the joint should be when set to zero.  Errors on the third potentiometer offset will lead to a radial deformation of the cartesian space.  For example, a straight line would be reported as an arc.  This is the issue we're going to address here.
-* Actuators 4 to 7 correspond to the last 3 joints of the kinematic chain and the jaws.  There is an easy solution these described in the main [calibration page](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Calibration).
+* Actuators 4 to 7 correspond to the last 3 joi
+nts of the kinematic chain and the jaws.  There is an easy solution these described in the main [calibration page](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Calibration).
 
 # Using the RCM point
 
@@ -34,17 +35,31 @@ Since a picture is worth a thousand words, we provide a short [video describing 
 
 ## Procedure
 
-TBD.
-* Start console with -C option!
-* Start camera
-* Script
-* Press clutch on PSM to move freely from side to side to find range of motion
-* Place dummy window/tracker on top of feature on video
-* Adjust using +/-
-* Save, meld and copy -new over old config file
-* Restart console using -C option! 
+* Make sure `roscore` is running
+* Start console with -C option!  For example:
+   ```sh
+   roscd dvrk_config
+   qlacommand -c close-relays
+   rosrun dvrk_robot dvrk_console_json -j <my-config-dir>/console-PSM1.json -C
+   ```
+   Replace `<my-config-dir>` and `PSM` name for your configuration.
+* Home the PSM and make sure a dVRK supported Classic instrument is inserted
+* Start your camera and position it so you have a close view of the RCM point.  Then run `tvtime` in a second terminal to get the video feed on your dVRK computer (or another computer if you prefer)
+* In a third terminal, launch the calibration script with the `sawRobotIO1394-PSMx-xxxxx.xml` corresponding to your PSM:
+   ```sh
+   roscd dvrk_config/<my-config-dir>
+   rosrun dvrk_robot dvrk_calibrate_potentiometer_psm.py -a PSM1 -c sawRobotIO1394-PSMx-xxxxx.xml
+   ```
+* Follow the script instructions to find the maximum range of motion for your PSM.  This step is required to accommodate PSMs installed in tight spaces
+* As soon as you press `d` (for *done*), the PSM will move briskly to the starting position for the rocking motion and then rock back and forth around the first joint
+* Place a dummy window/marker on top of feature on video and place it as close as possible to the current position of the axis 5 of the instrument (see [YouTube video](https://youtu.be/VPMOgJTILSE)).  You can use a post-it tacked on your monitor too...
+* If the axis 5 is moving along an arc with a downward opening, the offset is too small so press `+` in the script's terminal to adjust it.  If the motion is along an arc with upward opening, the offset is too big, press `-` to adjust it.
+* Once you found the offset that minimizes the amount of motion for the joint 5's axis, press `d`
+* Save, optionally compare the two files using something like `meld sawRobotIO1394-PSM1-28007.xml-new sawRobotIO1394-PSM1-28007.xml` and finally copy the `-new` file over old config file
+* The script suggest to reboot your dVRK controller.  This is not necessary if your remembered to used the `-C` option for the `dvrk_console_json` (introduced with dVRK 2.0.1)
+* Restart your dVRK console application using -C option and repeat the steps above.  Ideally you shouldn't have to adjust the offset.
 
 ## Extra points for the community
 
-* STL model of alternate cannula
-* Automate the process using blob tracking for the feature
+* Contribute a STL model for an alternate cannula that doesn't hide the RCM
+* Automate the process using blob tracking to locate the joint 5's axis
