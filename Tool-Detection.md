@@ -91,7 +91,7 @@ This requires the dVRK stack rev 2.0 or higher.  In your PSM configuration file,
     "tool-detection": "AUTOMATIC"
     // "tool-detection": "MANUAL"
     // "tool-detection": "FIXED",
-    // "tool": "LARGE_NEEDLE_DRIVER_400006"
+    // "tool": "LARGE_NEEDLE_DRIVER:400006"
 }
 ```
 The different options for `tool-detection` are:
