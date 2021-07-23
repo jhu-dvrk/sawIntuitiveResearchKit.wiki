@@ -42,7 +42,8 @@ Advanced
 * Instruments
   * [Classic vs S/Si](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Tool-Generations)
   * [Tool Detection](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Tool-Detection)
-  * [Special Tools](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Special-Tools)
+  * [Custom Instruments](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Custom-Instruments)
+  * [Special Cases](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Special-Tools)
   * Catalogs [Classic/S](https://dvrk.lcsr.jhu.edu/downloads/manuals/davinci-classic-s-si-instrument-accessory-catalog.pdf) [X](https://dvrk.lcsr.jhu.edu/downloads/manuals/davinci-x-xi-instrument-accessory-catalog.pdf)
 
 Miscellaneous
