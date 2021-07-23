@@ -1,3 +1,15 @@
+<!--ts-->
+   * [Introduction](#introduction)
+   * [Using the RCM point](#using-the-rcm-point)
+      * [Introduction](#introduction-1)
+      * [Requirements.](#requirements)
+      * [Procedure](#procedure)
+      * [Extra points for the community <g-emoji class="g-emoji" alias="trophy" fallback-src="https://github.githubassets.com/images/icons/emoji/unicode/1f3c6.png">🏆</g-emoji>](#extra-points-for-the-community-trophy)
+
+<!-- Added by: anton, at: 2021-07-23T15:27-04:00 -->
+
+<!--te-->
+
 # Introduction
 
 Please read the "Potentiometers" section from the [Calibration page](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Calibration) for the overall motivation.
