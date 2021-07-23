@@ -57,7 +57,7 @@ Since a picture is worth a thousand words, we provide a short [video describing 
 * The script suggest to reboot your dVRK controller.  This is not necessary if your remembered to use the `-C` option for the `dvrk_console_json` (introduced with dVRK 2.0.1)
 * Restart your dVRK console application using -C option and repeat the steps above.  Ideally you shouldn't have to adjust the offset
 
-## Extra points for the community
+## Extra points for the community :trophy:
 
-* Contribute a STL model for an alternate cannula that doesn't hide the RCM
+* Contribute a STL model for an alternate cannula that doesn't hide the RCM (for 3D printing)
 * Automate the process using blob tracking to locate the joint 5's axis
