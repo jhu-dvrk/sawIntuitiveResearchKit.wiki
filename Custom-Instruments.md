@@ -4,18 +4,36 @@ There are a couple of reasons why someone would want to define their own instrum
 * New mechanical design
 * Using an existing instrument but change it's behavior (e.g. change control point, depth limit)
 
-:warning:: Make sure you know what you're doing when modifying instrument definition files.  This can lead to unexpected motions on the manipulators and physical damage.
+:warning: Make sure you know what you're doing when modifying instrument definition files.  This can lead to unexpected motions on the manipulators and physical damage.
+
+:warning: Starting with the dVRK 2.0 and firmware 6, it is possible to [automatically detect the instrument type](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Tool-Detection) using the Dallas chip.  If the instrument you're using is not a standard instrument (either mechanical or parameter changes), you won't be able to use the automatic instrument detection and you will have to revert to either fixed or manual instrument specification.
  
 # Main files
 
-Some examples are provided under `share/jhu-dVRK/custom-tool`.  The main files are:
-* Console file: 
+Some examples are provided under `share/jhu-dVRK/custom-tool`.  You should open https://github.com/jhu-dvrk/sawIntuitiveResearchKit/tree/devel/share/jhu-dVRK/custom-tool in a separate tab to browse the example files.
+
+The main files are:
+* Console file: See comments in `console-PSM1-Custom-Dummy.json`.  By default the console application will infer the arm configuration file name from the `name` and `serial` fields by concatenation them (`<name>-<serial>.json`).  In the example for a custom instrument, we added two fields.
+  1. `system` is used to help locate configuration files for the arm, namely the `sawRobotIO1394-<name>-<serial>.xml` by adding `share/<system>` to the search path.
+  1. `arm` to overwrite the default rule to locate the arm configuration file.  We recommend to follow the convention `<name>-<serial>-<instrument-name>.json` to name your new arm file (e.g. `PSM1-28007-Custom-Dummy.json`).
+* Arm file: See comments in `PSM1-28007-Custom-Dummy.json`.  There are three fields used for custom instruments:
+  1. `custom-tool-index` is used to point to your list of custom instruments.  This list will be added to the default list of instruments loaded by the console (i.e. `share/tool/index.json`).
+  1. `kinematic` can be used to overwrite the default behavior of the PSM itself (first 3 joints).  This can be used to change the joint limits on the first 3 joints based on the design of your custom instrument.  This is a very specific case and we expect most users should use the default, i.e. `kinematic/psm.json`.
+  1. `tool-detection` should be set to either `MANUAL` or `FIXED` (see also [PSM JSON](https://dvrk.lcsr.jhu.edu/documentation/schemas/v2.0/dvrk-psm.html).
+* Instruments index file: See comments in `custom-tool-index.json`.  This file contains a list of `instruments` with:
+  1. `model`: 6 digits number, usually start with `40` for Classic instruments and `42` for S instruments.  We recommend to preserve this naming convention for your custom instruments and use the last 4 digits to identify your instrument.  See also `generation` field below. 
+  1. `names`: All cap name with underscores.  These names are used by the dVRK software/firmware to identify the instruments with a somewhat human readable string.  The software allows to used multiple names (aliases) to support different spellings from the Dallas chip.  Since automatic detection is not compatible with custom instruments, you should only provide one name.
+  1. `description`: Name that will appear on the Qt GUI and in logs
+  1. `generation`: Generation can be either `Classic` or `S`.  This is used to determine at which depth the instrument should be engaged or not (estimating if the instrument is inside the cannula or not) and how close to the RCM point the instrument can go.  If you are designing your own instrument based on a Classic (or S) instrument and the shaft's length is unchanged, use the `generation` from the donor instrument.
+  1. `file`: File with path relative to the `share` directory containing the actual instrument's definition.  
+* Instrument definition file: See comments in `CUSTOM_DUMMY_400900.json`.  File containing the DH parameters for the instrument, actuator to joint coupling matrix, position and torque joint limits...   See examples in `share/tool`.
+* Manipulator definition file: See comments in `psm-Custom-Dummy.json`.  File containing the DH parameters for the PSM itself, i.e. first 3 joints.  This file should be based on the default PSM kinematics found in `share/kinematic/psm.json`.  This might be useful if you need to change the joint limits to avoid collisions with your custom instruments.  Most users probably won't need to create their own version of this file.
 
 # Examples
 
 ## Change the control point
 
-## Change jaw's angles and torque
+## Change jaw's angles (grasping force)
 
 ## Change the 
 
