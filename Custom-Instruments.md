@@ -1,3 +1,16 @@
+<!--ts-->
+   * [Introduction](#introduction)
+   * [Main files](#main-files)
+   * [Examples](#examples)
+      * [Change the control point](#change-the-control-point)
+      * [Change jaw's angles (grasping torque)](#change-jaws-angles-grasping-torque)
+      * [Disable the engage procedure](#disable-the-engage-procedure)
+      * [New mechanical design](#new-mechanical-design)
+
+<!-- Added by: anton, at: 2021-07-26T12:59-04:00 -->
+
+<!--te-->
+
 # Introduction
 
 There are two main reasons why someone would want to define their own instrument parameters:
