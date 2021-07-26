@@ -68,6 +68,17 @@ In a normal sequence of events, the user should add the sterile adapter first.  
 
 ## New mechanical design
 
-* Define virtual links at end of kinematic chain with less than 6 dofs so the numerical solver can find a solution for inverse kinematics 
-* Coupling matrix must be invertible
-* Define DH with dummy virtual joints
+When you design your new instrument, there might be a few different issues to keep in mind.
+* Can the kinematic be described using DH parameters for a serial manipulator?
+  * If so, the built-in numerical solver might be usable and so will the cartesian control modes.  This will allow you to use the built-in tele-operation component.
+  * If the kinematic is very specific (e.g. snake like, parallel platform...), integration will be trickier.  To get started, we suggest you ignore the cartesian API and only use the joint API.  You can then implement your own forward/inverse kinematic in a separate ROS node (C++/Python/Matlab) and send/receive joint states to/from the dVRK console.  If you need a tighter level of integration, you will need to derive the `mtsIntuitiveResearchKitPSM` class.  Reach out to the dVRK developers if you get to that point.
+* Is your instrument a full 6 dof instrument?
+  * If it is, just make sure the `DH` parameters match your instrument.
+  * If your instrument is not a full 6 dof instrument, not all cartesian position will be reachable (not event taking into account joint limits).  Since the internal numerical solver is not able to handle this case, we suggest creating some virtual links at the end of your kinematic chain.
+    * Define virtual links at end of kinematic chain with position offsets set to 0.
+    * Coupling matrix must be invertible so keep some ones on the diagonal for the virtual joints.
+* Is there a jaw on your instrument?
+  * If there is, just make sure the `jaw` parameters match your instrument.
+  * If there isn't, we're going to pretend there is one:
+    * Set all the `jaw` parameters to 0.
+    * Make sure the last element on the diagonal of the actuator to joint coupling is set to 1.
