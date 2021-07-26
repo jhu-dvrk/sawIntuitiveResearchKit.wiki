@@ -19,7 +19,7 @@ The main files are:
 * Arm file: See comments in `PSM1-28007-Custom-Dummy.json`.  There are three fields used for custom instruments:
   1. `custom-tool-index` is used to point to your list of custom instruments.  This list will be added to the default list of instruments loaded by the console (i.e. `share/tool/index.json`).
   1. `kinematic` can be used to overwrite the default behavior of the PSM itself (first 3 joints).  This can be used to change the joint limits on the first 3 joints based on the design of your custom instrument.  This is a very specific case and we expect most users should use the default, i.e. `kinematic/psm.json`.
-  1. `tool-detection` should be set to either `MANUAL` or `FIXED` (see also [PSM JSON](https://dvrk.lcsr.jhu.edu/documentation/schemas/v2.0/dvrk-psm.html).
+  1. `tool-detection` should be set to either `MANUAL` or `FIXED` (see also [PSM JSON](https://dvrk.lcsr.jhu.edu/documentation/schemas/v2.0/dvrk-psm.html)).
 * Instruments index file: See comments in `custom-tool-index.json`.  This file contains a list of `instruments` with:
   1. `model`: 6 digits number, usually start with `40` for Classic instruments and `42` for S instruments.  We recommend to preserve this naming convention for your custom instruments and use the last 4 digits to identify your instrument.  See also `generation` field below. 
   1. `names`: All caps names with underscores.  These names are used by the dVRK software/firmware to identify the instruments with a somewhat human readable string.  The software allows to used multiple names (aliases) to support different spellings from the Dallas chip.  Since automatic detection is not compatible with custom instruments, you should only provide one name.
