@@ -89,7 +89,7 @@ If you or your institution doesn't care about who can access the FireWire device
 
 The following script should be run only once per computer:
 ```sh
-   sudo mkdir /etc/udev/rules.d # create a directory if needed
+   sudo mkdir -p /etc/udev/rules.d # create a directory if needed
    cd
    echo 'KERNEL=="fw*", GROUP="fpgaqla", MODE="0666"' > ~/80-firewire-all.rules # create the rule
    sudo mv ~/80-firewire-all.rules /etc/udev/rules.d/80-firewire-all.rules  # move the rule in the proper directory
@@ -103,7 +103,7 @@ If you or your institution really, really cares about who can access the FireWir
 
 The following script should be run only once per computer and performs the steps described above:
 ```sh
-   sudo mkdir /etc/udev/rules.d # create a directory if needed
+   sudo mkdir -p /etc/udev/rules.d # create a directory if needed
    cd
    echo 'KERNEL=="fw*", GROUP="fpgaqla", MODE="0660"' > ~/80-firewire-fpgaqla.rules # create the rule
    sudo mv ~/80-firewire-fpgaqla.rules /etc/udev/rules.d/80-firewire-fpgaqla.rules  # move the rule in the proper directory
