@@ -14,7 +14,7 @@ Configuration files for `sawRobotIO1394` are used to configure the low-level IOs
 Starting with the dVRK **version 2.0**, the documentation for JSON based configuration files is generated using JSON schemas.  Schemas can be found in the directory `share/schemas`.
 
 Documentation for:
-* [2.1](https://dvrk.lcsr.jhu.edu/documentation/schemas/v2.1/dvrk-console.html) [2.0](https://dvrk.lcsr.jhu.edu/documentation/schemas/v2.0/dvrk-console.html)
+* [2.1](https://dvrk.lcsr.jhu.edu/documentation/schemas/v2.1/dvrk-console.html) - [2.0](https://dvrk.lcsr.jhu.edu/documentation/schemas/v2.0/dvrk-console.html)
 * [1.x](/jhu-dvrk/sawIntuitiveResearchKit/wiki/console-json-1.x)
 
 # Arms configuration files (JSON)
@@ -23,9 +23,9 @@ Starting with the dVRK **version 2.0**, the documentation for JSON based configu
 
 Documentation for:
 * Arms:
-  * ECM: [2.1](https://dvrk.lcsr.jhu.edu/documentation/schemas/v2.1/dvrk-ecm.html) [2.0](https://dvrk.lcsr.jhu.edu/documentation/schemas/v2.0/dvrk-ecm.html)
-  * MTM: [2.1](https://dvrk.lcsr.jhu.edu/documentation/schemas/v2.1/dvrk-mtm.html) [2.0](https://dvrk.lcsr.jhu.edu/documentation/schemas/v2.0/dvrk-mtm.html)
-  * PSM: [2.1](https://dvrk.lcsr.jhu.edu/documentation/schemas/v2.1/dvrk-psm.html) [2.0](https://dvrk.lcsr.jhu.edu/documentation/schemas/v2.0/dvrk-psm.html)
+  * ECM: [2.1](https://dvrk.lcsr.jhu.edu/documentation/schemas/v2.1/dvrk-ecm.html) - [2.0](https://dvrk.lcsr.jhu.edu/documentation/schemas/v2.0/dvrk-ecm.html)
+  * MTM: [2.1](https://dvrk.lcsr.jhu.edu/documentation/schemas/v2.1/dvrk-mtm.html) - [2.0](https://dvrk.lcsr.jhu.edu/documentation/schemas/v2.0/dvrk-mtm.html)
+  * PSM: [2.1](https://dvrk.lcsr.jhu.edu/documentation/schemas/v2.1/dvrk-psm.html) - [2.0](https://dvrk.lcsr.jhu.edu/documentation/schemas/v2.0/dvrk-psm.html)
 * [1.x](/jhu-dvrk/sawIntuitiveResearchKit/wiki/kinematic-json-1.x)
 
 # Instruments
