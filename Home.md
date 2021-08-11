@@ -55,7 +55,7 @@ The software applications use some or all of the following [cisst](https://githu
 * [mtsTeleoperation](https://github.com/jhu-saw/sawIntuitiveResearchKit) - Teleoperation components
 * [mtsTextToSpeech](https://github.com/jhu-saw/sawTextToSpeech) - Text to speech component (for warning and error messages)
 
-Github build status ([devel branches](https://github.com/jhu-dvrk/dvrk-github-workflow/actions)):<br> ![Ubuntu 16.04 ROS Kinetic](https://github.com/jhu-dvrk/dvrk-github-workflow/workflows/Ubuntu%2016.04%20ROS%20Kinetic/badge.svg) ![Ubuntu 18.04 ROS Melodic](https://github.com/jhu-dvrk/dvrk-github-workflow/workflows/Ubuntu%2018.04%20ROS%20Melodic/badge.svg) ![Ubuntu 20.04 ROS Noetic](https://github.com/jhu-dvrk/dvrk-github-workflow/workflows/Ubuntu%2020.04%20ROS%20Noetic/badge.svg)![macOS 10.15](https://github.com/jhu-dvrk/dvrk-github-workflow/workflows/macOS%2010.15/badge.svg)
+Github build status (https://github.com/jhu-dvrk/dvrk-github-workflow/workflows/Ubuntu%2016.04%20ROS%20Kinetic/badge.svg) ![Ubuntu 18.04 ROS Melodic](https://github.com/jhu-dvrk/dvrk-github-workflow/workflows/Ubuntu%2018.04%20ROS%20Melodic/badge.svg) ![Ubuntu 20.04 ROS Noetic](https://github.com/jhu-dvrk/dvrk-github-workflow/workflows/Ubuntu%2020.04%20ROS%20Noetic/badge.svg)![macOS 10.15](https://github.com/jhu-dvrk/dvrk-github-workflow/workflows/macOS%2010.15/badge.svg)
 
 The components are cross-platform, except for mtsRobotIO1394, which relies on a low-level IEEE-1394 interface library (`libraw1394`) that is primarily available on Linux. Thus, the build instructions focus on Linux. For setting up the FireWire interface on Linux, see [this page](/jhu-dvrk/sawIntuitiveResearchKit/wiki/ControllerConnection). _Note: This will change with dVRK Software Version 2.0 and Firmware Rev 7, which will add support for Ethernet (UDP or Raw)._
 
@@ -95,18 +95,16 @@ Several groups have developed software modules that integrate with the dVRK and 
 
 ## Firmware
 
-Firmware version 6.0 or 7.0 is now required (dVRK 2.0), please upgrade your firmware to Rev7.  Version 7.0 adds support for Ethernet/UDP for [FPGA 2+](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/Board-Versions) and many [other changes](https://github.com/jhu-cisst/mechatronics-firmware/compare/Rev6...Rev7). See
+Firmware version 6 or 7 is now required (dVRK 2.0+), please upgrade your firmware to 7 unless you want to use the software versions 1.7.x and 2.x simultaneously.  Version 7 adds support for Ethernet/UDP for [FPGA 2+](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/Board-Versions) and many [other changes](https://github.com/jhu-cisst/mechatronics-firmware/compare/Rev6...Rev7). See
 https://github.com/jhu-cisst/mechatronics-firmware/wiki/FPGA-Program for step-by-step instructions to upgrade your firmware.
 
 ## Software
 
-* *April 2021:* Version 2.0.0 released:
+* *August 2021:* Version 2.1.0 released:
   * [sawIntuitiveResearchKit](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/master/CHANGELOG.md) (main dVRK code)
   * [dvrk-ros](https://github.com/jhu-dvrk/dvrk-ros/blob/master/CHANGELOG.md) (ROS specific dVRK code)
-  * [cisst](https://github.com/jhu-cisst/cisst/blob/master/CHANGELOG.md) (core libraries)
-  * [cisst-ros](https://github.com/jhu-cisst/cisst-ros/blob/master/CHANGELOG.md) (ROS bridge for cisst libraries)
   * [sawRobotIO1394](https://github.com/jhu-saw/sawRobotIO1394/blob/master/CHANGELOG.md) (FireWire/Ethernet IO component)
-  * [sawControllers](https://github.com/jhu-saw/sawControllers/blob/master/CHANGELOG.md) (PID component)
+* *April 2021:* Version 2.0.0 released
 * *July 2019*: Version 1.7.1 released
 * *April 2019*: Version 1.7.0 released
 * *May 2018*: Version 1.6.0 released
