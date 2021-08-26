@@ -4,8 +4,8 @@ Details regarding the different builds (C0, C1...) can be found in the [board ve
 
 |     | Year | University | PIs | System | Arm<br>batch | SUJ<br>batch |
 | :-: | :--: | ---------- | --- | :-----: | :-: | :-: |
-| 1 | 2004, 2014 | [Johns Hopkins Univ.](https://lcsr.jhu.edu) | Peter Kazanzides<br>Russell Taylor | dVRK<br>da Vinci | C0, C1, C3 | C1 | 
-| 2 | 2012 | [Worcester Polytechnic Inst.](http://aimlab.wpi.edu/research/projects/daVinci_Robot_Research_System) | Greg Fischer | dVRK<br>da Vinci | C1 | C1 |  
+| 1 | 2004- | [Johns Hopkins Univ.](https://lcsr.jhu.edu) | Peter Kazanzides<br>Russell Taylor | dVRK<br>da Vinci<br>PSM-S | C0, C1, C3<br>S0 | C1 | 
+| 2 | 2012- | [Worcester Polytechnic Inst.](http://aimlab.wpi.edu/research/projects/daVinci_Robot_Research_System) | Greg Fischer | dVRK<br>da Vinci | C1 | C1 |  
 | 3 | 2012 | [Stanford Univ.](http://charm.stanford.edu) | Allison Okamura | dVRK | C1 | | 
 | 4 | 2012 | Univ. of British Columbia | Tim Salcudean | da Vinci | C1 | | 
 | 5 | 2013 | [U.C. Berkeley](http://bair.berkeley.edu/blog/2017/10/17/lfd-surgical-robots/) | Ken Goldberg<br>Pieter Abbeel | dVRK | C2 | |
