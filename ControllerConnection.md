@@ -48,13 +48,20 @@ Starting with dVRK Software Version 2.0, Ethernet/UDP is also supported.  To use
 
 ## FireWire Adapter
 
-If you are using FireWire as the fieldbus, you will need a FireWire adapter on the PC. Due to the fact that FireWire is a sophisticated protocol, some chipset implementations are not fully functional and have various issues such as dropping packets and supporting a limited number of FireWire nodes. We recommend adapters with chipsets from Texas Instruments (see PC configuration in [FAQ](/jhu-dvrk/sawIntuitiveResearchKit/wiki/FAQ)).
+If you are using FireWire as the fieldbus, you will need a FireWire adapter on the PC. Due to the fact that FireWire is a sophisticated protocol, some chipset implementations are not fully functional and have various issues such as dropping packets and supporting a limited number of FireWire nodes. We recommend adapters with chipsets from Texas Instruments **BUT** not all Texas Instruments chipsets work (see PC configuration in [FAQ](/jhu-dvrk/sawIntuitiveResearchKit/wiki/FAQ)).
 
 To get the chipset model of your FireWire card: 
 ```sh
 lshw
 ```
-Example FireWire Section:
+Example FireWire section for chipsets known to work on PCIe bus (recent computers):
+```
+*-firewire
+                   description: FireWire (IEEE 1394)
+                   product: XIO2213A/B/XIO2221 IEEE-1394b OHCI Controller [Cheetah Express]
+                   vendor: Texas Instruments
+```
+PCI bus (old computers)
 ```
 *-firewire
                 description: FireWire (IEEE 1394)
