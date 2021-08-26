@@ -90,9 +90,11 @@ You will need a PC running Linux:
  * 8 GB RAM minimum, 16 recommended
  * FireWire
    * A dedicated firewire controller for each chain of controllers - you can hook 8 controllers (16 FPGA/QLA boards) in a single chain so 1 firewire controller is fine for most users.  A full system with MTML, MTMR, PSM1, PSM2, PSM3, ECM and SUJ requires 13 boards and can run on a single FirePort port! 
-   * FireWire adapters:
-     * [SYBA Low Profile PCI-Express Firewire](https://www.amazon.com/gp/product/B002S53IG8/).  This card comes with a regular and a low profile plate so it can also be used in low profile and full size desktop computers 
+   * **Good** FireWire adapters:
+     * [SYBA Low Profile PCI-Express Firewire](https://www.amazon.com/gp/product/B002S53IG8/).  This card comes with a regular and a low profile plate so it can also be used in low profile and full size desktop computers.  It has been used extensively at Johns Hopkins
      * Early dVRK users have tested different cards and the SIIG FireWire adapter NN-E20012-S2 works well (uses a TI chipset)
+   * **Bad** FireWire adapters:
+     * [StartTech pex1394a2v2](https://www.startech.com/en-us/cards-adapters/pex1394a2v2) 
    * See also the following document: http://support.presonus.com/hc/en-us/article_attachments/203654243/Compatible_Hardware_List_7-12.pdf.  Any card from the compatible list should work.
    * If possible, choose a PCIe card to get better performance.  Try to avoid adapters with a PCI chipset and a PCI to PCIe bridge.
    * See also https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/ControllerConnection
