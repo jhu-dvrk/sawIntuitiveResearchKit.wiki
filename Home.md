@@ -74,6 +74,7 @@ Several groups have developed software modules that integrate with the dVRK and 
 * [dVRL](https://github.com/ucsdarclab/dVRL) - reinforcement learning environment, based on V-Rep, developed at University of California, San Diego.
 * [AMBF-RL](https://github.com/WPI-AIM/ambf_rl) - reinforcement learning environment, based on AMBF, developed at Worcester Polytechnic Institute (WPI).
 * [UnityFlexML](https://gitlab.com/altairLab/unityflexml) - machine learning environment, based on Unity 3D, developed at University of Verona.
+* [SurRoL](https://github.com/med-air/SurRoL) - reinforcement learning environment, based on PyBullet, developed at The Chinese University of Hong Kong.
 
 ### Mixed Reality
 * [dVRK-XR](https://github.com/jhu-dvrk/dvrk-xr) - mixed reality visualization, based on Unity 3D, developed at Johns Hopkins University; interfaces to dVRK via UDP or ROS.
