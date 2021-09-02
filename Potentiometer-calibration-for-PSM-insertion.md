@@ -31,7 +31,7 @@ For this procedure, the idea is to insert an instrument and let the PSM rock bac
   * For the feature, we picked the first axis of the endo-wrist (joint 5).  It is a pretty easy axis to locate and it is rigidly attached to the shaft so its distance to the RCM point is only affected by the 3rd actuator.  The fourth joint (rotation along the shaft) can be used to align the 5 joint's axis with the first joint's axis (90 degree rotation from 0)
   * To track the absolute 3D position of the feature, we recommend to use a camera on a tripod connected to your computer.  This way you can place some "marker" on your screen and make sure the feature is not moving
   * To determine the range of the rocking motion, the script provided will first let the user rock the PSM by hand and record the minimum and maximum values one can used for the first joint.  This is so each group can adjust the range of motion to the amount of free space around their PSM.
-  * Finally, while the arm is rocking back and forth, the user can adjust the depth offset using the keys `+`/`-
+  * Finally, while the arm is rocking back and forth, the user can adjust the depth offset using the keys `+`/`-`
 
 Since a picture is worth a thousand words, we provide a short [video describing the procedure](https://youtu.be/VPMOgJTILSE).
  
@@ -41,7 +41,7 @@ Since a picture is worth a thousand words, we provide a short [video describing 
 * A working console file for the PSM you need to calibrate
 * A camera on a tripod or fixed mount is recommended.  A basic USB web camera will do fine.  For linux, most USB cameras can be used with `tvtime`
 * An 8mm da Vinci Classic instrument (e.g. Large Needle Driver, DeBakey, Micro Forceps...).  The procedure won't work with S instruments since they are too long (see [instrument](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Tool-Generations) page)
-* An alternative to the cannula to keep the instrument aligned with the RCM point.  Unfortunately the cannula covers the RCM point so one can't visually track the feature with it
+* An alternative to the cannula to keep the instrument aligned with the RCM point.  Unfortunately the cannula covers the RCM point so one can't visually track the feature with it.  You can use a rubber band as demonstrated in the video or even better, 3D print a support: https://github.com/jhu-dvrk/dvrk-cannulas
 
 ## Procedure
 
@@ -71,5 +71,4 @@ Since a picture is worth a thousand words, we provide a short [video describing 
 
 ## Extra points for the community :trophy:
 
-* Contribute a STL model for an alternate cannula that doesn't hide the RCM (for 3D printing)
 * Automate the process using blob tracking to locate the joint 5's axis
