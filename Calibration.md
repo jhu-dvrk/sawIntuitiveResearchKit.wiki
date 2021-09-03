@@ -246,7 +246,9 @@ For the offsets, we need a physical mechanism to maintain the arm in zero positi
  * Two vertical bars pushing on the sides using Lego pieces.  One can probably use a rubber band to pull the two vertical bars against the gears.
   ![Lego bars to calibrate PSM pots](/jhu-dvrk/sawIntuitiveResearchKit/wiki/psm-pot-calib-lego-in-place.jpg)
 
-* A design for laser cutting can be download: [DWG](https://github.com/hamlyn-centre/dVRK/blob/master/calibration_template.DWG), [Solidwork Part](https://github.com/hamlyn-centre/dVRK/blob/master/calibration_template.SLDPRT)
+CAD/STL files for templates to hold the last 4 joints can be found in different repositories:
+* Laser cut: [DWG](https://github.com/hamlyn-centre/dVRK/blob/master/calibration_template.DWG), [Solidwork Part](https://github.com/hamlyn-centre/dVRK/blob/master/calibration_template.SLDPRT)
+* 3D print: https://github.com/jhu-dvrk/dvrk-calibration-parts (note: this repository also include a copy of the laser cut models)
 
 ## Calibrating scales
 
