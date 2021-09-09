@@ -54,6 +54,8 @@ The goal of this section is to describe how to control the camera focus using th
 Once you've build your cable, you can modify your console JSON configuration file and add:
 ```json
     "endoscope-focus": {
+        // replace the MTML part in the filename by
+        // whatever controller you're connecting the cable to
         "io": "io/sawRobotIO1394-MTML-dv-endoscope-focus.xml"
     }
 ```
@@ -68,6 +70,8 @@ At that point, you should be able to control the camera focus using the foot ped
   * Hear the motor on the camera head
 
 # dVRK focus controller
+
+Not yet released!
 
 ## Adapter
 
