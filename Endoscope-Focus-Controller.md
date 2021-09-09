@@ -71,7 +71,7 @@ At that point, you should be able to control the camera focus using the foot ped
 
 # dVRK focus controller
 
-Not yet released!
+Not released yet!
 
 ## Adapter
 
