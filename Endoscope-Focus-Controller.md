@@ -1,9 +1,13 @@
 <!--ts-->
    * [Introduction](#introduction)
    * [da Vinci focus controller](#da-vinci-focus-controller)
+      * [Adapter](#adapter)
+      * [Software](#software)
    * [dVRK focus controller](#dvrk-focus-controller)
+      * [Adapter](#adapter-1)
+      * [Software](#software-1)
 
-<!-- Added by: adeguet1, at: 2019-08-06T12:19-04:00 -->
+<!-- Added by: anton, at:  -->
 
 <!--te-->
 
