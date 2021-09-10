@@ -33,7 +33,6 @@ The goal of this section is to describe how to control the camera focus using th
   * Back of endoscope focus controller, male DSUB 15 pins
   * Focus +, short pin 1 with pin 9, power comes from pin 1 (floating high, 5V)
   * Focus -, short pin 4 with pin 9, power comes from pin 4 (floating high, 5V)
-
 * dVRK controller
   * Using digital outs on first QLA FPGA
   * Digital out 3 connected to DB 15 on `DOF 1`:
@@ -42,16 +41,16 @@ The goal of this section is to describe how to control the camera focus using th
   * Digital out 2 connected to DB 15 on `DOF 2`:
      * Pin 14: on: 0V, off: 5V.   We should use this pin for focus - control, off by default 
      * Pin 10 is grounded
-
 * Cable wiring
   * The cable is "Y" shaped, on the dVRK controller side you will need two male DB 15 connectors (3 rows of 5 pins) which will plug in the connector labeled `DOF 1` and `DOF 2` on the back of the dVRK controller.  On the ISI focus controller side, you need a single male DB 15 connector (1 row of 8 pins, 1 row of 7 pins).
   * You need 3 wires in your cable:
     * Focus + signal: dMIB `DOF 1` pin 14 <-> Focus controller pin 4
     * Focus - signal: dMIB `DOF 2` pin 14 <-> Focus controller pin 1
     * Ground: dMIB `DOF 1` pin 10 and/or `DOF 2` pin 10 <-> Focus controller pin 9 (dMIB share ground between `DOF 1` and `DOF2`)
-
-<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/focus/dvrk-focus-control-cable.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/focus/dvrk-focus-control-cable.jpg" width="350"></a>
-<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/focus/camera-focus-back.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/focus/camera-focus-back.jpg" width="350"></a>
+    * [PowerPoint cabling diagram](/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/focus/FocusControllerWiring.pptx) (same as picture below)<br><a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/focus/FocusControllerWiring.png"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/focus/FocusControllerWiring.png" width="500"></a>
+* Plugging the cable
+  * Controller side<br><a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/focus/dvrk-focus-control-cable.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/focus/dvrk-focus-control-cable.jpg" width="350"></a><br>
+  * Focus controller side<br><a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/focus/camera-focus-back.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/focus/camera-focus-back.jpg" width="350"></a>
 
 ## Software
 
@@ -72,6 +71,8 @@ At that point, you should be able to control the camera focus using the foot ped
   * See the focus change
   * See the "Focus In"/"Focus Out" LED turn on/off on the vision cart
   * Hear the motor on the camera head
+
+The da Vinci Focus controller uses joint limit switches to stop the motion when the focus mechanism reaches a limit.  When this happens, the motor will stop and the "Focus In" or "Focus Out" LED will start blinking.
 
 # dVRK focus controller
 
