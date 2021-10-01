@@ -62,6 +62,7 @@ C low level library:
 All C++ components are based on the _cisst_/_SAW_ libraries, more specifically the _cisstMultiTask_ framework:
 * _cisst_ libraries: https://github.com/jhu-cisst/cisst/wiki
 * _cisstMultiTask_: [tutorial](https://github.com/jhu-cisst/cisst/wiki/cisstMultiTask-tutorial) and [concepts](https://github.com/jhu-cisst/cisst/wiki/cisstMultiTask-concepts)
+* Overall architecture: [JHU LCSR 09/2021 internal meeting presentation](https://dvrk.lcsr.jhu.edu/downloads/presentations/LCSR-cisst-SAW-SoftwareInfrastructure-lab-meeting-09-2021.pptx)
 
 The overall architecture is described in this picture:
 ![Overview](/jhu-dvrk/sawIntuitiveResearchKit/wiki/dVRK-component-thread-view.png)
