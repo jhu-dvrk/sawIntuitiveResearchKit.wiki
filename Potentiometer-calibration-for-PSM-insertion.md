@@ -33,7 +33,7 @@ For this procedure, the idea is to insert an instrument and let the PSM rock bac
   * To determine the range of the rocking motion, the script provided will first let the user rock the PSM by hand and record the minimum and maximum values one can used for the first joint.  This is so each group can adjust the range of motion to the amount of free space around their PSM.
   * Finally, while the arm is rocking back and forth, the user can adjust the depth offset using the keys `+`/`-`
 
-Since a picture is worth a thousand words, we provide a short [video describing the procedure](https://youtu.be/VPMOgJTILSE).
+Since a picture is worth a thousand words, we provide a short [video describing the procedure](https://youtu.be/jejdnB8irSA).
  
 ## Requirements.
 
@@ -62,7 +62,7 @@ Since a picture is worth a thousand words, we provide a short [video describing 
    ```
 * Follow the script instructions to find the maximum range of motion for your PSM.  This step is required to accommodate PSMs installed in tight spaces and avoid collisions
 * As soon as you press `d` (for *done*), the PSM will move briskly to the starting position for the rocking motion and then rock back and forth around the first joint
-* Place a dummy window/marker on top of feature on video and place it as close as possible to the current position of the axis 5 of the instrument (see [YouTube video](https://youtu.be/VPMOgJTILSE)).  You can use a post-it tacked on your monitor too...
+* Place a dummy window/marker on top of feature on video and place it as close as possible to the current position of the axis 5 of the instrument (see [YouTube video](https://youtu.be/jejdnB8irSA)).  You can use a post-it tacked on your monitor too...
 * If the axis 5 is moving along an arc with a downward opening, the offset is too small so press `+` in the script's terminal to adjust it.  If the motion is along an arc with upward opening, the offset is too big, press `-` to adjust it.
 * Once you found the offset that minimizes the amount of motion for the joint 5's axis, press `d`
 * Save, optionally compare the two files using something like `meld sawRobotIO1394-PSM1-28007.xml-new sawRobotIO1394-PSM1-28007.xml` and finally copy the `-new` file over old config file
