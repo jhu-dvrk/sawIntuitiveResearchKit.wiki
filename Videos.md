@@ -8,8 +8,9 @@
 
 # dVRK
 
+* dVRK YouTube channel: https://www.youtube.com/channel/UCxZyIKTjk2coKGZslIOfblw
 * ieee.tv: Surgical Robotics: Shared research platforms and frameworks - da Vinci Research Kit (2014)<br>https://ieeetv.ieee.org/ieeetv-specials/surgical-robotics-shared-research-platforms-and-frameworks-da-vinci-research-kit
-* Video introduction on YouTube, JHU LCSR (2013)<br>https://youtu.be/0n_9CgNSx6Y
+* Video introduction on YouTube, JHU LCSR (2013)<br>https://youtu.be/Mnse2HCw9JM
 
 # Applications
 
