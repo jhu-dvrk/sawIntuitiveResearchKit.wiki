@@ -15,6 +15,7 @@ Building and installing Debian packages.  This step requires `sudo` privileges.
 ```sh
 git clone https://github.com/jhu-cisst/cisst-saw --recursive
 cd cisst-saw
+git checkout devel
 git submodule foreach git checkout devel
 git submodule foreach git pull origin devel
 git submodule foreach git submodule init
