@@ -38,7 +38,7 @@ mkdir -p ~/ros2_ws/src
 cd ~/ros2_ws/src
 ```
 
-Get main repositories, ideally using `vcstool` in future.
+Get main repositories, ideally using `vcs` in future (from Python package vcstool).
 ```
 repositories:
   cisst_msgs:
@@ -63,12 +63,15 @@ repositories:
     version: main
 ```
 
+If you have all the repositories you need in `src`, you can initialize/update your vcs configuration using `vcs export | vcs import`.
+
 Compile:
 ```sh
 colcon build
 source ~/ros2_ws/install/setup.bash
 ```
-
+**Note:** `colcon build` is not as smart as `catkin build`, you need to be in `src` to build.  Do not try to build in another sub-directory in your workspace, colcon will create a new set of `build`, `install` and `log` directories.  `catkin build` recursively look in parent directories until it finds the workspace root.
+ 
 ## Python stuff
 
 ```sh
