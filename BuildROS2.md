@@ -59,7 +59,7 @@ repositories:
     version: main
   dvrk_robot:
     type: git
-    url: git@github.com:jhu-dvrk/dvrk_robot.git
+    url: git@github.com:jhu-dvrk/dvrk_robot_ros2.git
     version: main
 ```
 
