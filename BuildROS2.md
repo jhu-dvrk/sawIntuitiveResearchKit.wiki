@@ -9,7 +9,7 @@ Is this needed? `sudo apt install python3-rosdep2`
 sudo apt install python3-vcstool
 ```
 
-## Install cisst/SAW libraries and components without ROS dependenciessudo apt install python3-vcstool
+## Install cisst/SAW libraries and components without ROS dependencies
 
 Building and installing Debian packages.  This step requires `sudo` privileges.
 ```sh
