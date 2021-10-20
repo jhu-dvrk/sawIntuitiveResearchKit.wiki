@@ -48,7 +48,7 @@ We strongly recommend to use the following mapping for the board IDs and control
  * PSM3: patient side manipulator 3 (for users with full da Vinci)
  * ECM: endoscopic camera arm (for users with full da Vinci)
 
- **For version 1.5 and above:** the foot pedals configuration is now in a separate file provided in the `share` folder, there's no need to anything for the foot pedals when generating an arm Robot IO XML configuration file.  In **version 1.6**, all shared IO files have been moved under `share/io` to help reduce the clutter.  Since `share` is included in the search path, just use the file name with the prefix 'io/', not the full path.   See also [console configuration file](/jhu-dvrk/sawIntuitiveResearchKit/wiki/FileFormats#console-json).
+ **For version 1.5 and above:** the foot pedals configuration is now in a separate file provided in the `share` folder, there's no need to anything for the foot pedals when generating an arm Robot IO XML configuration file.  In **version 1.6**, all shared IO files have been moved under `share/io` to help reduce the clutter.  Since `share` is included in the search path, just use the file name with the prefix 'io/', not the full path.   See also [console configuration file](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Configuration-File-Formats).
 
  **For version 1.4 and lower:** the foot pedal can be connected to any controller.  If you are generating the configuration file for the controller attached to the foot pedals, click the "Default Footpedal" button.
 
@@ -81,8 +81,8 @@ You can also set advanced parameters or overwrite the default settings using:
 # Source Code
 
 This configuration generator consists of three files: 
-* configGUI.m: GUI logic 
-* configGUI.fig: GUI design file
-* configGenerator.m: xml file generator with real computation
+* `configGUI.m`: GUI logic 
+* `configGUI.fig`: GUI design file
+* `configGenerator.m`: xml file generator with real computation
 
 If you want to know how values in the XML file are computed, please check [configGenerator.m](/jhu-dvrk/sawIntuitiveResearchKit/tree/master/share) for more information.
