@@ -35,7 +35,7 @@ We strongly recommend to use the following mapping for the board IDs and control
 
 ## How to generate XML configuration file
 
-1. Choose the calibration file provided by Intuitive Surgical, mXXXX.cal or pXXXX.cal. The naming convention is that the first letter indicates device type with 'm' for master tool manipulator and 'p' for patient-side manipulator (slave), followed by the device serial number. The serial number can be found on the mechanical arm itself, on a silver label with multiple bar codes.   Look for the 'TRK ID'.
+1. Choose the calibration file provided by Intuitive Surgical, mXXXX.cal or pXXXX.cal. The naming convention is that the first letter indicates device type with 'm' for master tool manipulator and 'p' for patient-side manipulator, followed by the device serial number. The serial number can be found on the mechanical arm itself, on a silver label with multiple bar codes.   Look for the 'TRK ID'.
 
     ![TRK ID on MTL](/jhu-dvrk/sawIntuitiveResearchKit/wiki/trk-id-mtm.jpg)
     ![TRK ID on PSM](/jhu-dvrk/sawIntuitiveResearchKit/wiki/trk-id-psm.jpg)
@@ -43,12 +43,12 @@ We strongly recommend to use the following mapping for the board IDs and control
 1. Choose device type under 
  * MTML: master left
  * MTMR: master right
- * PSM1: slave 1
- * PSM2: slave 2
- * PSM3: slave 3 (for users with full da Vinci)
- * ECM: endoscope arm (for users with full da Vinci)
+ * PSM1: patient side manipulator 1
+ * PSM2: patient side manipulator 2
+ * PSM3: patient side manipulator 3 (for users with full da Vinci)
+ * ECM: endoscopic camera arm (for users with full da Vinci)
 
- **For version 1.5 and above:** the foot pedals configuration is now in a separate file provided in the `share` folder, there's no need to anything for the foot pedals when generating an arm Robot IO XML configuration file.  In **version 1.6**, all shared IO files have been moved under `share/io` to help reduce the clutter.  Since `share/io` is included in the search path, just use the file name, not the full path.   See also [console configuration file](/jhu-dvrk/sawIntuitiveResearchKit/wiki/FileFormats#console-json).
+ **For version 1.5 and above:** the foot pedals configuration is now in a separate file provided in the `share` folder, there's no need to anything for the foot pedals when generating an arm Robot IO XML configuration file.  In **version 1.6**, all shared IO files have been moved under `share/io` to help reduce the clutter.  Since `share` is included in the search path, just use the file name with the prefix 'io/', not the full path.   See also [console configuration file](/jhu-dvrk/sawIntuitiveResearchKit/wiki/FileFormats#console-json).
 
  **For version 1.4 and lower:** the foot pedal can be connected to any controller.  If you are generating the configuration file for the controller attached to the foot pedals, click the "Default Footpedal" button.
 
