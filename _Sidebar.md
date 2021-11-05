@@ -48,6 +48,7 @@ Advanced
 
 Miscellaneous
 * [Frequently Asked Questions](/jhu-dvrk/sawIntuitiveResearchKit/wiki/FAQ)
+* User manuals [Classic](https://dvrk.lcsr.jhu.edu/downloads/manuals/davinci-classic-user-manual.pdf)
 * [QLA Heat Sink](/jhu-dvrk/sawIntuitiveResearchKit/wiki/QLA-Heat-Sink)
 * Build w/o ROS [Linux](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Build) [Mac](/jhu-dvrk/sawIntuitiveResearchKit/wiki/MacBuild)
 * [cisst](/jhu-cisst/cisst/wiki)
