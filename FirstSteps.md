@@ -18,7 +18,9 @@ You will need to create two accounts to access some privates resources:
 
 # Documentation
 
-Make sure you read all the documentation on the ISI maintained wiki, including [unboxing the arms](http://research.intusurg.com/dvrkwiki/index.php?title=DVRK:Docs:Main).
+Make sure you read all the documentation, including:
+* [unboxing the arms](http://research.intusurg.com/dvrkwiki/index.php?title=DVRK:Docs:Main) (on the ISI maintained wiki)
+* [da Vinci Classic User Manual](https://dvrk.lcsr.jhu.edu/downloads/manuals/davinci-classic-user-manual.pdf), this is useful to understand how the real da Vinci should be setup
 
 You can browse the dVRK wiki using the side menu.  The main steps are:
 * [Build with ROS](/jhu-dvrk/sawIntuitiveResearchKit/wiki/CatkinBuild) - This has to be performed once per user, each user will likely maintain their own version of the software in their home directory.  The core software for the dVRK can be built without ROS but we strongly recommend you use ROS and the catkin build tools.
