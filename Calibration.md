@@ -37,6 +37,7 @@ There are a number of different calibrations to perform, different for each type
 | Potentiometer offset  |     x & [link](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Potentiometer-calibration-for-PSM-insertion) |    x    |  x  | [link](/jhu-dvrk/sawIntuitiveResearchKit/wiki/SUJ)|
 | Gripper close         |          |    x    |     |     |
 | Brake release current |          |         | [link](/jhu-dvrk/sawIntuitiveResearchKit/wiki/ECM) |   |
+| Gravity compensation  |          |[link](/jhu-dvrk/dvrk-gravity-compensation#readme) |   |   |
 
 # Current offsets
 
