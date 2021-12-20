@@ -1,71 +1,35 @@
-Tested on Ubuntu 20.04 with ROS 2 Foxy
+# dVRK ROS 2
 
-## Questions
+## Introduction
 
-Is this needed? `sudo apt install python3-rosdep2`
-## ROS install
+As of December 2021, this code hasn't been tested extensively.  We welcome any feedback.
 
+The following has been tested on Ubuntu 20.04 with ROS 2 Galactic.
+
+## ROS 2 and extra packages
+
+Install ROS 2 following instructions from www.ros.org.
 ```sh
-sudo apt install python3-vcstool
+sudo apt install python3-vcstool python3-rosdep2
 ```
 
-## Install cisst/SAW libraries and components without ROS dependencies
-
-Building and installing Debian packages.  This step requires `sudo` privileges.
+For cisst/SAW and dVRK, you will also need:
 ```sh
-git clone https://github.com/jhu-cisst/cisst-saw --recursive
-cd cisst-saw
-git checkout devel
-git submodule foreach git checkout devel
-git submodule foreach git pull origin devel
-git submodule foreach git submodule init
-git submodule foreach git submodule update
+sudo apt install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev
 ```
-
-Then to build the Debian packages:
-```sh
-cd packaging
-./generate-packages.sh
-```
-At end of script, do not remove Debian packages
 
 ## Compile cisst/SAW components with ROS dependencies
 
-Create your ROS 2 workspace:
+Create your ROS 2 workspace and clone all repositories using `vcs`
 ```sh
-source /opt/ros/foxy/setup.bash
+source /opt/ros/galactic/setup.bash
 mkdir -p ~/ros2_ws/src
 cd ~/ros2_ws/src
+vcs import --input https://raw.githubusercontent.com/jhu-dvrk/dvrk_robot_ros2/main/dvrk.vcs
 ```
+:warning: The URL used as input for `vcs import` might be different based on which branches you're using.
 
-Get main repositories, ideally using `vcs` in future (from Python package vcstool).
-```
-repositories:
-  cisst_msgs:
-    type: git
-    url: git@github.com:jhu-cisst/ros2_cisst_msgs.git
-    version: main
-  cisst_ros2_bridge:
-    type: git
-    url: git@github.com:jhu-cisst/cisst_ros2_bridge.git
-    version: main
-  cisst_ros2_crtk:
-    type: git
-    url: git@github.com:jhu-cisst/cisst_ros2_crtk.git
-    version: main
-  crtk_msgs:
-    type: git
-    url: git@github.com:collaborative-robotics/ros2_crtk_msgs.git
-    version: main
-  dvrk_robot:
-    type: git
-    url: git@github.com:jhu-dvrk/dvrk_robot_ros2.git
-    version: main
-```
-
-If you have all the repositories you need in `src`, you can initialize/update your vcs configuration using `vcs export | vcs import`.
-
-Compile:
+Compile using `colcon`:
 ```sh
 colcon build
 source ~/ros2_ws/install/setup.bash
