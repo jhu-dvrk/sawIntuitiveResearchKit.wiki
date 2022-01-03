@@ -9,7 +9,7 @@ Community
 
 Getting Started
 * [First Steps](/jhu-dvrk/sawIntuitiveResearchKit/wiki/FirstSteps)
-* [Software build with ROS 1](/jhu-dvrk/sawIntuitiveResearchKit/wiki/CatkinBuild) [ROS 2](/jhu-dvrk/sawIntuitiveResearchKit/wiki/BuildROS2)
+* [Software build with ROS 1](/jhu-dvrk/sawIntuitiveResearchKit/wiki/CatkinBuild) | [2](/jhu-dvrk/sawIntuitiveResearchKit/wiki/BuildROS2)
 * [Controller Connectivity](/jhu-dvrk/sawIntuitiveResearchKit/wiki/ControllerConnection)
 * [XML Configuration](/jhu-dvrk/sawIntuitiveResearchKit/wiki/XMLConfig)
 * [Hardware Setup](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Hardware)
