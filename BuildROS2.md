@@ -31,7 +31,7 @@ vcs import --input https://raw.githubusercontent.com/jhu-dvrk/dvrk_robot_ros2/ma
 
 Compile using `colcon`:
 ```sh
-colcon build
+colcon build --symlink-install
 source ~/ros2_ws/install/setup.bash
 ```
 **Note:** `colcon build` is not as smart as `catkin build`, you need to be in `src` to build.  Do not try to build in another sub-directory in your workspace, colcon will create a new set of `build`, `install` and `log` directories.  `catkin build` recursively look in parent directories until it finds the workspace root.
