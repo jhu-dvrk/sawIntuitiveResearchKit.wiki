@@ -41,3 +41,10 @@ source ~/ros2_ws/install/setup.bash
 ```sh
 sudo apt install python3-pykdl
 ```
+
+## Useful commands
+
+* Run the dVRK console: `ros2 run dvrk_robot dvrk_console_json`
+* List topics: `ros2 topic list`
+* RViz: `ros2 run rviz2 rviz2`
+* tf2 to pdf: `ros2 run tf2_tools view_frames` (then `evince frames.pdf` to view)
