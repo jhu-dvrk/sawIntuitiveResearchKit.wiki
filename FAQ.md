@@ -88,7 +88,7 @@ See JHU Mechatronics for more details: http://jhu-cisst.github.io/mechatronics r
 You will need a PC running Linux:
  * 8 cores recommended (Intel i7, i9 or equivalent Xeon)
  * 8 GB RAM minimum, 16 recommended
- * FireWire
+ * FireWire Adapter
    * A dedicated firewire controller for each chain of controllers - you can hook 8 controllers (16 FPGA/QLA boards) in a single chain so 1 firewire controller is fine for most users.  A full system with MTML, MTMR, PSM1, PSM2, PSM3, ECM and SUJ requires 13 boards and can run on a single FirePort port! 
    * **Good** FireWire adapters:
      * [SYBA Low Profile PCI-Express Firewire](https://www.amazon.com/gp/product/B002S53IG8/).  This card comes with a regular and a low profile plate so it can also be used in low profile and full size desktop computers.  It has been used extensively at Johns Hopkins
@@ -98,10 +98,11 @@ You will need a PC running Linux:
    * You can also check the following document but it's a bit old and outdated: http://support.presonus.com/hc/en-us/article_attachments/203654243/Compatible_Hardware_List_7-12.pdf.  Any card from the compatible list should work.
    * If possible, choose a PCIe card to get better performance.  Try to avoid adapters with a PCI chipset and a PCI to PCIe bridge.
    * See also https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/ControllerConnection
+ * FireWire cables.  Some cables should be shipped with the controllers.  If you need more cables, maybe longer cables, we strongly recommend UniBrain cables (FireWire A to A, 6 pins).  We used cables as long as 5 meters without issues.
  * Graphic adapters
    * If you plan to send images to the stereo display, you will need two extra VGA outputs for the standard CRTs or two DVI outputs for the flat panels ([see ISI private Wiki](http://research.intusurg.com/dvrkwiki/index.php?title=DVRK:Topics:StereoViewerLCD))
    * In general Nvidia cards work fine on Linux.  If you have multiple cards, try to match them (use same model for all cards) but we strongly recommend using a single card with enough outputs to drive all the monitors you need.  Make sure the drivers from Nvidia are properly installed, "nouveau" drivers tend to disrupt the FireWire communication.
- * Software
+ * Software/OS requirements
    * dVRK 2.x:
      * Ubuntu 18.04 or 20.04
      * ROS 1: Melodic on Ubuntu 18.04 and Noetic on Ubuntu 20.04
