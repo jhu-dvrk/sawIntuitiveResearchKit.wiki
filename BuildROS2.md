@@ -8,9 +8,9 @@ The following has been tested on Ubuntu 20.04 with ROS 2 Galactic.
 
 ## ROS 2 and extra packages
 
-Install ROS 2 following instructions from www.ros.org.
+Install ROS 2 following instructions from www.ros.org.  The following two packages might not be installed by default:
 ```sh
-sudo apt install python3-vcstool
+sudo apt install python3-vcstool python3-colcon-common-extensions
 ```
 
 For cisst/SAW and dVRK, you will also need:
