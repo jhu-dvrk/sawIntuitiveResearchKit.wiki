@@ -10,7 +10,7 @@ The following has been tested on Ubuntu 20.04 with ROS 2 Galactic.
 
 Install ROS 2 following instructions from www.ros.org.
 ```sh
-sudo apt install python3-vcstool python3-rosdep2
+sudo apt install python3-vcstool
 ```
 
 For cisst/SAW and dVRK, you will also need:
