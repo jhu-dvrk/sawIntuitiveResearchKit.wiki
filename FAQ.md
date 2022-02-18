@@ -85,7 +85,7 @@ See JHU Mechatronics for more details: http://jhu-cisst.github.io/mechatronics r
 
 # What PC configuration do you suggest?
 
-You will need a PC running Linux:
+You will need at least one PC running Linux.  If you plan to run some heavy computations along with the dVRK software, please consider using two or more computers and make sure the computer dedicated to the dVRK control is not overladed.  Since we use ROS extensively, it is easy to spread the computing load across computers (see http://wiki.ros.org/ROS/Tutorials/MultipleMachines).  For the dVRK software itself, we recommend:
  * 8 cores recommended (Intel i7, i9 or equivalent Xeon)
  * 8 GB RAM minimum, 16 recommended
  * FireWire Adapter
@@ -100,6 +100,7 @@ You will need a PC running Linux:
    * See also https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/ControllerConnection
  * FireWire cables.  Some cables should be shipped with the controllers.  If you need more cables, maybe longer cables, we strongly recommend UniBrain cables (FireWire A to A, 6 pins).  We used cables as long as 5 meters without issues.
  * Graphic adapters
+   * If possible, use a different computer for the video pipeline (i.e. endoscopic images).  See also [Video Pipeline](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Video-Pipeline).
    * If you plan to send images to the stereo display, you will need two extra VGA outputs for the standard CRTs or two DVI outputs for the flat panels ([see ISI private Wiki](http://research.intusurg.com/dvrkwiki/index.php?title=DVRK:Topics:StereoViewerLCD))
    * In general Nvidia cards work fine on Linux.  If you have multiple cards, try to match them (use same model for all cards) but we strongly recommend using a single card with enough outputs to drive all the monitors you need.  Make sure the drivers from Nvidia are properly installed, "nouveau" drivers tend to disrupt the FireWire communication.
  * Software/OS requirements
