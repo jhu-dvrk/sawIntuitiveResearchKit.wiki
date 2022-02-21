@@ -8,7 +8,7 @@ Instruments can be identified using their part number:
 * First 6 digits: base part number
 * Dash '-'
 * Last 2 digits: version number
-* Optional "T" letter: training instrument, same mechanical parameters but can be used more time (on clinical systems, irrelevant on dVRK)
+* Optional "T" letter: training instrument, same mechanical parameters but can be used more times (on clinical systems, irrelevant on dVRK)
 * Letter Revision: 'A-Z'
 Example: 420093-03T Rev B
 
