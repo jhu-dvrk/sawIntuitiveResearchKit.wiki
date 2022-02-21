@@ -2,6 +2,18 @@
 
 As of May 2021, the dVRK hardware and software is designed to control the first generation da Vinci, aka Classic (see [FAQ](/jhu-dvrk/sawIntuitiveResearchKit/wiki/FAQ) for details regarding da Vinci versions).  On the patient's side, the PSM arms are designed to use interchangeable tools depending on the task (e.g. needle driver, scissor, grasper...).  Since the da Vinci classic has been retired in 2012 it is getting harder to find tools for this model.  Fortunately, when Intuitive Surgical introduced the da Vinci S (and later Si) the tools remained **almost** unchanged so it is possible to use S/Si tools with the dVRK Classic PSMs. 
 
+# Part number
+
+Instruments can be identified using their part number:
+* First 6 digits: base part number
+* Dash '-'
+* Last 2 digits: version number
+* Optional "T" letter: training instrument, same mechanical parameters but can be used more time (on clinical systems, irrelevant on dVRK)
+* Letter Revision: 'A-Z'
+Example: 420093-03T Rev B
+
+For the dVRK, we maintain a list of know/supported instruments in the file [`index.json`](/jhu-dvrk/sawIntuitiveResearchKit/blob/master/share/tool/index.json) under `share/tool`.
+
 # Differences between Classic and S/Si tools
 
 The main differences are:
