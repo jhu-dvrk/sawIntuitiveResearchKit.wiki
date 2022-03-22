@@ -29,4 +29,3 @@ Please consider your institution's and country's rules regarding data privacy an
 |Dataset| Clinical application | Data type | Environment | Users | System | 
 |-------|----------------------|-----------|-------------|-------|--------|
 |[JIGSAWS](https://cirl.lcsr.jhu.edu/research/hmm/datasets/jigsaws_release/)| Suturing, Knot-Tying, Needle-Passing | Video, Kinematics, Phase Annotation | Phantom | Mixed (8)| da Vinci Research API |
-|[CUHK-JHU peg transfer](https://drive.google.com/drive/folders/1tklk7GH4OE9P8TKhESRAYVu0LmnYoCMV) | Peg Transfer |  Video, Kinematics, Phase Annotation | Phantom | Novice (2) | dVRK, 2 systems | 
