@@ -34,7 +34,7 @@ Details regarding the different builds can be found in the [board versions page]
 | 26 | 2016 | Cleveland Clinic | Robb Colbrunn | da Vinci | CA5 | |
 | 27 | 2016 | [Politecnico di Milano](https://nearlab.polimi.it/medical/) | Elena De Momi | da Vinci | CA5 | CS1 |
 | 28 | 2016 | Chinese University of Hong Kong | Yunhui Liu<br>Philip Chiu<br>Samuel Au | dVRK<br>da Vinci | CA5 CA6 | |
-| 29 | 2017 | University of Texas Austin _HeRo_| Ann Majewicz Fey | dVRK | CA6 | |
+| 29 | 2017 | [University of Texas Austin _HeRo_](https://sites.utexas.edu/herolab/) | Ann Majewicz Fey | dVRK | CA6 | |
 | 30 | 2017 | [University of Leeds](https://www.stormlabuk.com) | Pietro Valdastri | da Vinci | CA6 | CS1 |
 | 31 | 2017 | Hochschule Reutlingen | Lars Schmidt | da Vinci | CA6 | |
 | 32 | 2019 | University of Maryland | Axel Krieger | da Vinci | CA7 | |
