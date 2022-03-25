@@ -31,9 +31,9 @@ Please consider your institution's and country's rules regarding data privacy an
 |[JIGSAWS](https://cirl.lcsr.jhu.edu/research/hmm/datasets/jigsaws_release/)| Suturing, Knot-Tying, Needle-Passing | Video, Kinematics, Phase Annotation | Phantom | Mixed (8)| da Vinci Research API |
 |[CUHK-JHU CSPeT](https://github.com/YonghaoLong/CUHK-JHU-CSPeT/blob/main/README.md) | Peg Transfer |  Video, Kinematics, Phase Annotation | Phantom | Novice (2) | dVRKs, 2 systems |
 
-# Citaton
+## Citaton
 If you use the datasets, please cite the below references.
-## JIGSAWS
+### JIGSAWS
 > @inproceedings{gao2014jhu,
 >   title={Jhu-isi gesture and skill assessment working set (jigsaws): A surgical activity dataset for human motion modeling},
 >   author={Gao, Yixin and Vedula, S Swaroop and Reiley, Carol E and Ahmidi, Narges and Varadarajan, Balakrishnan and Lin, Henry C and Tao, Lingling and Zappella, Luca and B{\'e}jar, Benjam{\i}n and Yuh, David D and others},
@@ -42,7 +42,7 @@ If you use the datasets, please cite the below references.
 >   pages={3},
 >   year={2014}
 > }
-## CUHK-JHU CSPeT
+### CUHK-JHU CSPeT
 > @inproceedings{long2021relational,
 >   title={Relational graph learning on visual and kinematics embeddings for accurate gesture recognition in robotic surgery},
 >   author={Long, Yonghao and Wu, Jie Ying and Lu, Bo and Jin, Yueming and Unberath, Mathias and Liu, Yun-Hui and Heng, Pheng Ann and Dou, Qi},
