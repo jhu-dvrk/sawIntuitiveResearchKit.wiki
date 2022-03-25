@@ -32,15 +32,24 @@ Please consider your institution's and country's rules regarding data privacy an
 |[CUHK-JHU CSPeT](https://github.com/YonghaoLong/CUHK-JHU-CSPeT/blob/main/README.md) | Peg Transfer |  Video, Kinematics, Phase Annotation | Phantom | Novice (2) | dVRKs, 2 systems |
 
 # Citaton
-
-`@inproceedings{gao2014jhu,`
-  `title={Jhu-isi gesture and skill assessment working set (jigsaws): A surgical activity dataset for human motion modeling},`
-  `author={Gao, Yixin and Vedula, S Swaroop and Reiley, Carol E and Ahmidi, Narges and Varadarajan, Balakrishnan and Lin, Henry C and Tao, Lingling and Zappella, Luca and B{\'e}jar, Benjam{\i}n and Yuh, David D and others},`
-  `booktitle={MICCAI workshop: M2cai},`
-  `volume={3},`
-  `pages={3},`
-  `year={2014}`
-`}`
-
+If you use the datasets, please cite the below references.
+## JIGSAWS
+> @inproceedings{gao2014jhu,
+>   title={Jhu-isi gesture and skill assessment working set (jigsaws): A surgical activity dataset for human motion modeling},
+>   author={Gao, Yixin and Vedula, S Swaroop and Reiley, Carol E and Ahmidi, Narges and Varadarajan, Balakrishnan and Lin, Henry C and Tao, Lingling and Zappella, Luca and B{\'e}jar, Benjam{\i}n and Yuh, David D and others},
+>   booktitle={MICCAI workshop: M2cai},
+>   volume={3},
+>   pages={3},
+>   year={2014}
+> }
+## CUHK-JHU CSPeT
+> @inproceedings{long2021relational,
+>   title={Relational graph learning on visual and kinematics embeddings for accurate gesture recognition in robotic surgery},
+>   author={Long, Yonghao and Wu, Jie Ying and Lu, Bo and Jin, Yueming and Unberath, Mathias and Liu, Yun-Hui and Heng, Pheng Ann and Dou, Qi},
+>   booktitle={2021 IEEE International Conference on Robotics and Automation (ICRA)},
+>   pages={13346--13353},
+>   year={2021},
+>   organization={IEEE}
+> }
 
 
