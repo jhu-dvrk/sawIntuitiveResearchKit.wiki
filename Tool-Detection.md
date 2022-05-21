@@ -3,7 +3,8 @@
    * [Hardware](#hardware)
       * [Prerequisites](#prerequisites)
       * [dMIB rev F or newer](#dmib-rev-f-or-newer)
-      * [Older dMIB modification](#older-dmib-modification)
+      * [Older dMIB modification](#older-dmib-modification-dallas-driver-option)
+      * [Older dMIB modification](#older-dmib-modification-fpga-1-wire-option----deprecated)
    * [Software](#software)
       * [Testing](#testing)
       * [dVRK console configuration](#dvrk-console-configuration)
@@ -66,7 +67,7 @@ This option requires the following modifications:
 
 **Concept of operations:**  The POSLIM7 and DOUT7 signals from the controller (POSLIM3 and DOUT3 from QLA #2) serve as the transmit and receive signals, respectively, from the FPGA/QLA to the DS2480B chip on the dongle (these are the same signals that connect to the DS2480B on dMIB Rev F+). The 1-wire signal produced by the DS2480B on the dongle is connected to the HOME7 signal, assuming that the jumper is installed on the dongle.  The HOME7 signal is also present on the footpedal connector and the jumper plug on the footpedal connector routes this signal to pin 9, which is normally not used. The jumper wire soldered in Step 1 above, however, connects the 1-wire signal to the DL-156 connector for the associated PSM.  While it would have been possible to solder the jumper wire directly from the DL-156 connector to HOME7 (and eliminate the jumper plug on the footpedal connector), the downside of that approach is that the modification would interfere with operation of the footpedal connector, even if the DS2480B dongle is removed. 
 
-## Older dMIB modification (FPGA 1-wire interface) -- DEPRECATED
+## Older dMIB modification (FPGA 1-wire option) -- DEPRECATED
 
 :warning: | Do not do this if you have a recently built controller (with dMIB rev F or newer)
 :---: | :---
