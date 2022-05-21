@@ -17,8 +17,10 @@
 The da Vinci instruments can be automatically identified when inserted in the sterile adapter using the `add-only` chip embedded in the tool (aka Dallas chip, DS2505).  This feature was not supported in early versions of the dVRK both from a software and hardware perspective.
 
 To retrieve the instrument tool type, the dVRK hardware can use two different approaches:
-* dMIB Dallas driver chip (DS2480B).  The FPGA communicates serially with the DS2480B chip on the dMIB, which then communicates with the DS2505 chip in the tool using a 1-wire interface.  This requires a recent dMIB (See requirements below).
-* FPGA 1-wire interface.  In this scenario, the FPGA/QLA communicates directly with the tool's DS2505 chip.  This method can be used on slightly modified older dMIBs as well as recent dMIBs.
+* Dallas driver chip (DS2480B).  The FPGA communicates serially with the DS2480B chip, which then communicates with the DS2505 chip in the tool using a 1-wire interface.  The DS2480B chip is either on the dMIB (Rev F or greater) or on a dongle that is attached to a connector on the rear of the controller (See requirements below).
+* FPGA 1-wire interface.  In this scenario, the FPGA/QLA communicates directly with the tool's DS2505 chip.  This method can be used on slightly modified older dMIBs as well as recent dMIBs. It requires QLA Version 1.4 or greater.
+
+**Note:**The current firmware release (Version 7) only supports the FPGA 1-wire interface, but we anticipate that the Dallas driver chip will become the preferred interface once Firmware Version 8 is released.
 
 # Hardware
 
@@ -26,19 +28,17 @@ To retrieve the instrument tool type, the dVRK hardware can use two different ap
 
 Reading the instrument info requires:
 * dMIB rev F or newer, or a modified dMIB rev A-E (see below)
-* QLA version 1.4 or newer
-* FPGA firmware 7 or newer
+* FPGA firmware 7 or newer (for FPGA 1-wire interface) or 8 or newer (for Dallas driver chip)
+* QLA Version 1.4 or greater (for FPGA 1-wire interface); any version of QLA for Dallas driver chip interface
 * dVRK software 2.0 or higher
 
 The dMIB and QLA versions are printed on the silkscreen on both boards. You can also check the version of QLA by querying the serial number.  To locate the dMIB and QLA, see [Controller Boxes](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Controller-Boxes).
 
 Hardware batches/builds can be found for each system in the [list of dVRK sites](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Timeline). The board versions for each build can be found in the [FPGA](https://github.com/jhu-cisst/FPGA1394#release-notes) and [QLA](https://github.com/jhu-cisst/QLA#release-notes) release notes.
 
-If your dVRK controller is shipped later than `??`, you do not need to modify. You should have a v1.4+ QLA and rev F+ dMIB. The instrument info is supported out of the box.
+If your dVRK controller is shipped later than 2019, you do not need to modify. You should have a v1.4+ QLA and rev F+ dMIB. The instrument info is supported out of the box (see following section).
 
-Otherwise, if you have a QLA version 1.4 or newer (Build #5 or later), your controller is compatible with the modification in the next section.
-
-Currently, there is no support for QLA earlier than version 1.4.
+Otherwise, you can modify your controller as described in the next section (Older dMIB modification).
 
 ## dMIB rev F or newer
 
@@ -52,12 +52,26 @@ To configure the dMIB to use the 1-wire FPGA based approach, you need to jump th
 
 To use the dMIB Dallas driver, you will need to jump the pins 2 and 3.
 
-**Note:** As of September 2020, the dMIB Dallas driver option is not yet supported by the firmware.
+**Note:** As of May 2022, the dMIB Dallas driver option is not yet supported by the firmware.
 
-## Older dMIB modification
+## Older dMIB modification (Dallas driver option)
 
 :warning: | Do not do this if you have a recently built controller (with dMIB rev F or newer)
 :---: | :---
+
+This option requires the following modifications:
+1. Solder a jumper wire on the dMIB inside the controller box
+2. Install a dongle on the HD15 Axis 7(?) connector on the rear of the controller box
+3. Install a jumper plug on the DB15 footpedal connector on the rear of the controller box
+
+**Concept of operations:**  The POSLIM7 and DOUT7 signals from the controller (POSLIM3 and DOUT3 from QLA #2) serve as the transmit and receive signals, respectively, from the FPGA/QLA to the DS2480B chip on the dongle (these are the same signals that connect to the DS2480B on dMIB Rev F+). The 1-wire signal produced by the DS2480B on the dongle is connected to the HOME7 signal, assuming that the jumper is installed on the dongle.  The HOME7 signal is also present on the footpedal connector and the jumper plug on the footpedal connector routes this signal to pin 9, which is normally not used. The jumper wire soldered in Step 1 above, however, connects the 1-wire signal to the DL-156 connector for the associated PSM.  While it would have been possible to solder the jumper wire directly from the DL-156 connector to HOME7 (and eliminate the jumper plug on the footpedal connector), the downside of that approach is that the modification would interfere with operation of the footpedal connector, even if the DS2480B dongle is removed. 
+
+## Older dMIB modification (FPGA 1-wire interface) -- DEPRECATED
+
+:warning: | Do not do this if you have a recently built controller (with dMIB rev F or newer)
+:---: | :---
+
+**Note:** Currently, this is the only option supported by Firmware Version 7, but we recommend that you wait for Firmware Version 8 and implement the modification described above (Dallas driver option). Also, this option requires QLA Version 1.4 or greater.
 
 This dMIB hardware modification connects a wire between the QLA and the add-only memory inside the instruments so the dVRK software can read the type of the installed instrument.
 
