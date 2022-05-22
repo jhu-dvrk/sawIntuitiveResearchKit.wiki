@@ -41,7 +41,7 @@ Otherwise, you can modify your controller as described in the next section (Olde
 
 <a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dallas-1wire-revf.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dallas-1wire-revf.jpg" width="750"></a>
 
-The above figure illustrates the tool interface using the FPGA 1-wire interface, rather than the Dallas driver chip (DS2480B). The DOUT3 signal from QLA #2 (which becomes DOUTB6 on the dMIB) directly drives the bidirectional 1-wire interface to the DS2505 chip inside the da Vinci instrument.
+The above figure illustrates the tool interface using the FPGA 1-wire interface, rather than the Dallas driver chip (DS2480B), with yellow highlight on the active wires. The DOUT3 signal from QLA #2 (which becomes DOUTB6 on the dMIB) directly drives the bidirectional 1-wire interface to the DS2505 chip inside the da Vinci instrument.
 
 To configure the dMIB to use the 1-wire FPGA based approach, you need to jump the first 2 pins (see picture below).
 
@@ -54,7 +54,7 @@ To configure the dMIB to use the 1-wire FPGA based approach, you need to jump th
 
 <a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dallas-1wire.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dallas-1wire.jpg" width="750"></a>
 
-The above figure illustrates the tool interface using the FPGA 1-wire interface on dMIB version prior to Rev F. The DOUT3 signal from QLA #2 (which becomes DOUTB6 on the dMIB) directly drives the bidirectional 1-wire interface to the DS2505 chip inside the da Vinci instrument.
+The above figure illustrates the tool interface using the FPGA 1-wire interface on dMIB version prior to Rev F, with yellow highlight on the active wires. The DOUT3 signal from QLA #2 (which becomes DOUTB6 on the dMIB) directly drives the bidirectional 1-wire interface to the DS2505 chip inside the da Vinci instrument.
 This requires a jumper wire (shown in red above) to be soldered on the dMIB inside the controller box, as decribed below.
 
 You need the PSM dVRK controllers, screwdrivers/nut drivers/hex wrenches, a piece of small insulated wire or magnet wire, and a soldering iron.
