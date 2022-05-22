@@ -21,7 +21,7 @@ To retrieve the instrument tool type, the dVRK hardware can use two different ap
 * **FPGA 1-wire interface:**  In this scenario, the FPGA/QLA communicates directly with the tool's DS2505 chip.  This method requires QLA Version 1.4 or greater.
 
 **Note:** This page describes the **Dallas driver interface**, which requires FPGA Firmware Version 8, because that is expected to become the preferred interface. We expect that it will be more robust than the FPGA 1-wire interface and it will also work with all versions of controller hardware. The (soon to be deprecated) **FPGA 1-wire interface**, which requires FPGA Firmware Version 7 or greater, is described
-[here](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Tool-Detection-Old).
+[here](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Tool-Detection-(FPGA-1-Wire)).
 
 # Hardware
 
