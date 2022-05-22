@@ -20,14 +20,14 @@ To retrieve the instrument tool type, the dVRK hardware can use two different ap
 * **Dallas driver interface (DS2480B):**  The FPGA communicates serially with the DS2480B chip, which then communicates with the DS2505 chip in the tool using a 1-wire interface.  The DS2480B chip is either on the dMIB (Rev F or greater) or on a dongle that is attached to a connector on the rear of the controller (See requirements below).
 * **FPGA 1-wire interface:**  In this scenario, the FPGA/QLA communicates directly with the tool's DS2505 chip.  This method requires QLA Version 1.4 or greater.
 
-**Note:** This page describes the **Dallas driver interface**, which requires FPGA Firmware Version 8, because that is expected to become the preferred interface. We expect that it will be more robust than the FPGA 1-wire interface and it will also work with all versions of controller hardware. The (soon to be deprecated) **FPGA 1-wire interface**, which requires FPGA Firmware Version 7 or greater, is described
+**Note:** This page describes the **Dallas driver interface**, which requires FPGA Firmware Version 8, because that is expected to become the preferred interface. We expect that it will be more robust than the FPGA 1-wire interface and it will also work with all versions of controller hardware. The (soon to be deprecated) **FPGA 1-wire interface**, which requires QLA V1.4+ and FPGA Firmware Version 7+, is described
 [here](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Tool-Detection-(FPGA-1-Wire)).
 
 # Hardware
 
 ## Prerequisites
 
-Reading the instrument info requires:
+Reading the instrument info via the **Dallas driver interface** requires:
 * dMIB Rev F or newer, or a modified dMIB Rev A-E (see below)
 * FPGA Firmware Version 8 or newer
 * dVRK software 2.0 or higher
@@ -38,7 +38,7 @@ Hardware batches/builds can be found for each system in the [list of dVRK sites]
 
 If your dVRK controller is shipped later than 2019, you do not need to modify. You should have dMIB Rev F or greater and the instrument info is supported out of the box (see following section).
 
-Otherwise, you can modify your controller as described in the next section (Older dMIB modification).
+Otherwise, you can modify your controller as described in the next section (dMIB Rev A-E).
 
 ## dMIB Rev F or newer
 
@@ -64,7 +64,7 @@ While it would have been possible to solder the jumper wire directly from the DL
 This option requires the following modifications:
 1. Solder a jumper wire on the dMIB inside the controller box (see below)
 2. Install a dongle on the DOF 7 (HD15) connector on the rear of the controller box
-3. Install a jumper plug on the DB15 footpedal connector on the rear of the controller box
+3. Install a jumper plug on the footpedal connector (DB15) on the rear of the controller box
 
 You need the PSM dVRK controllers, screwdrivers/nut drivers/hex wrenches, a piece of small insulated wire or magnet wire, and a soldering iron.
 
