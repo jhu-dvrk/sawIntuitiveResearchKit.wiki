@@ -3,7 +3,7 @@
    * [Hardware](#hardware)
       * [Prerequisites](#prerequisites)
       * [dMIB Rev F or newer](#dmib-rev-f-or-newer)
-      * [dMIB Rev A-E](#dmib-rev-a---e)
+      * [dMIB Rev A-E](#dmib-rev-a-e)
    * [Software](#software)
       * [Testing](#testing)
       * [dVRK console configuration](#dvrk-console-configuration)

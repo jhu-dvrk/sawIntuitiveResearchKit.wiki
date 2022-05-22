@@ -3,7 +3,7 @@
    * [Hardware](#hardware)
       * [Prerequisites](#prerequisites)
       * [dMIB Rev F or newer](#dmib-rev-f-or-newer)
-      * [dMIB Rev A-E](#dmib-rev-a----e)
+      * [dMIB Rev A-E](#dmib-rev-a-e)
    * [Software](#software)
 
 <!-- Added by: anton, at:  -->
@@ -39,7 +39,7 @@ Otherwise, you can modify your controller as described in the next section (Olde
 
 ## dMIB Rev F or newer
 
-<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dallas-1wire-revf.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dallas-1wire-revf.jpg" width="500"></a>
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dallas-1wire-revf.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dallas-1wire-revf.jpg" width="750"></a>
 
 The above figure illustrates the tool interface using the FPGA 1-wire interface, rather than the Dallas driver chip (DS2480B). The DOUT3 signal from QLA #2 (which becomes DOUTB6 on the dMIB) directly drives the bidirectional 1-wire interface to the DS2505 chip inside the da Vinci instrument.
 
@@ -52,7 +52,7 @@ To configure the dMIB to use the 1-wire FPGA based approach, you need to jump th
 :warning: | Do not do this if you have a recently built controller (with dMIB Rev F or newer)
 :---: | :---
 
-<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dallas-1wire-revf.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dallas-1wire-revf.jpg" width="500"></a>
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dallas-1wire.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dallas-1wire.jpg" width="750"></a>
 
 The above figure illustrates the tool interface using the FPGA 1-wire interface on dMIB version prior to Rev F. The DOUT3 signal from QLA #2 (which becomes DOUTB6 on the dMIB) directly drives the bidirectional 1-wire interface to the DS2505 chip inside the da Vinci instrument.
 This requires a jumper wire (shown in red above) to be soldered on the dMIB inside the controller box, as decribed below.
