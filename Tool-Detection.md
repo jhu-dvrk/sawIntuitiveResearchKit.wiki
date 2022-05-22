@@ -20,7 +20,7 @@ To retrieve the instrument tool type, the dVRK hardware can use two different ap
 * **Dallas driver interface (DS2480B):**  The FPGA communicates serially with the DS2480B chip, which then communicates with the DS2505 chip in the tool using a 1-wire interface.  The DS2480B chip is either on the dMIB (Rev F or greater) or on a dongle that is attached to a connector on the rear of the controller (See requirements below).
 * **FPGA 1-wire interface:**  In this scenario, the FPGA/QLA communicates directly with the tool's DS2505 chip.  This method requires QLA Version 1.4 or greater.
 
-**Note:**This page describes the **Dallas driver interface**, which requires FPGA Firmware Version 8, because that is expected to become the preferred interface. We expect that it will be more robust than the FPGA 1-wire interface and it will also work with all versions of controller hardware. The (soon to be deprecated) **FPGA 1-wire interface**, which requires FPGA Firmware Version 7 or greater, is described
+**Note:** This page describes the **Dallas driver interface**, which requires FPGA Firmware Version 8, because that is expected to become the preferred interface. We expect that it will be more robust than the FPGA 1-wire interface and it will also work with all versions of controller hardware. The (soon to be deprecated) **FPGA 1-wire interface**, which requires FPGA Firmware Version 7 or greater, is described
 [here](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Tool-Detection-Old).
 
 # Hardware
@@ -42,7 +42,7 @@ Otherwise, you can modify your controller as described in the next section (Olde
 
 ## dMIB Rev F or newer
 
-<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dallas-driver-dmib.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dallas-driver-dmib.jpg" width="500"></a>
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dallas-driver-dmib.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dallas-driver-dmib.jpg" width="750"></a>
 
 The above figure illustrates the tool interface using the Dallas driver chip (DS2480B) that is located on dMIB Rev F or greater. The POSLIM3 and DOUT3 signals from QLA #2 (which become POSLIM7 and DOUTB6 on the dMIB) provide a serial interface to the DS2480B, which then drives the bidirectional 1-wire interface to the DS2505 chip inside the da Vinci instrument.
 
@@ -55,7 +55,7 @@ Note that it is necessary to install a jumper  on J42, which is located between 
 :warning: | Do not do this if you have a recently built controller (with dMIB Rev F or newer)
 :---: | :---
 
-<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dallas-driver-dongle.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dallas-driver-dongle.jpg" width="500"></a>
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dallas-driver-dongle.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dallas-driver-dongle.jpg" width="750"></a>
 
 The above figure illustrates the tool interface using the Dallas driver chip (DS2480B) that is located on a dongle connected to the Axis 7 HD15 connector on the rear of the controller (J20 on the dMIB schematic). The POSLIM3 and DOUT3 signals from QLA #2 (which become POSLIM7 and DOUTB6 on the dMIB) provide a serial interface to the DS2480B, which then drives the bidirectional 1-wire interface. The path for the 1-wire signal is somewhat convoluted -- it is first connected to the HOME7 signal (assuming the jumper on the dongle is installed). The HOME7 signal is also present on the footpedal connector and the jumper plug on the footpedal connector routes this signal to pin 9, which is normally not used. A jumper wire, soldered on the dMIB (see below), connects footpedal pin 9 to the 1-wire signal on the DL-156 connector.
 
