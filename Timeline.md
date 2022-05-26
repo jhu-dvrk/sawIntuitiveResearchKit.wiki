@@ -45,6 +45,6 @@ Details regarding the different builds can be found in the [board versions page]
 | 37 | 2021 | University of Illinois, Chicago | Liaohai Leo Chen  | da Vinci | CA8 | CS1 |
 | 38 | 2021 | University of Twente | Sarthak Misra | dVRK | CA8 | |
 | 39 | 2021 | University of Torino | Alberto Arezzo | da Vinci | CA8 | CS1 |
-| 40 | 2022 | [The University of Utah](https://arm.cs.utah.edu) | Alan Kuntz | dVRK | CA9 | |
-| 41 | 2022 | [New York University](https://wp.nyu.edu/meriit/) | S. Farokh Atashzar | dVRK | CA9 | |
+| 40 | 2022 | [New York University](https://wp.nyu.edu/meriit/) | S. Farokh Atashzar | dVRK | CA8 | |
+| 41 | 2022 | [The University of Utah](https://arm.cs.utah.edu) | Alan Kuntz | dVRK | CA8 | |
 | 42 | 2022 | [Vanderbilt University _MAPLE_](https://my.vanderbilt.edu/maple-lab/) | Jie Ying Wu | dVRK-S | SA1 | |
