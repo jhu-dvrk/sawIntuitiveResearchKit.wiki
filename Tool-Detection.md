@@ -57,7 +57,11 @@ Note that it is necessary to install a jumper  on J42, which is located between 
 
 <a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dallas-driver-dongle.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dallas-driver-dongle.jpg" width="750"></a>
 
-The above figure illustrates the tool interface using the Dallas driver chip (DS2480B) that is located on a dongle connected to the DOF 7 HD15 connector on the rear of the controller (J20 on the dMIB schematic), with yellow highlight on the active wires. The POSLIM3 and DOUT3 signals from QLA #2 (which become POSLIM7 and DOUTB6 on the dMIB) provide a serial interface to the DS2480B, which then drives the bidirectional 1-wire interface. The path for the 1-wire signal is somewhat convoluted -- it is first connected to the HOME7 signal (assuming the jumper on the dongle is installed). The HOME7 signal is also present on the footpedal connector and the jumper plug on the footpedal connector routes this signal to pin 9, which is normally not used. A jumper wire, soldered on the dMIB (see below), connects footpedal pin 9 to the 1-wire signal on the DL-156 connector.
+The above figure illustrates the tool interface using the Dallas driver chip (DS2480B) that is located on a dongle connected to the DOF 7 HD15 connector on the rear of the controller (J20 on the dMIB schematic), with yellow highlight on the active wires. The POSLIM3 and DOUT3 signals from QLA #2 (which become POSLIM7 and DOUTB6 on the dMIB) provide a serial interface to the DS2480B, which then drives the bidirectional 1-wire interface. The path for the 1-wire signal is somewhat convoluted -- it is first connected to the HOME7 signal (assuming the jumper on the dongle is installed). The HOME7 signal is also present on the footpedal connector and the jumper plug on the footpedal connector routes this signal to pin 9, which is normally not used. A jumper wire, soldered on the dMIB (see below), connects footpedal pin 9 to the 1-wire signal on the DL-156 connector. The actual dongle set and setup on physical controller box, as an example, are shown in the following figures.
+
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dongle-sets.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dongle-sets.jpg" width="750"></a>
+
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dongle-sets-on-box.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dongle-sets-on-box.jpg" width="750"></a>
 
 While it would have been possible to solder the jumper wire directly from the DL-156 connector to HOME7 (and eliminate the jumper plug on the footpedal connector), the downside of that approach is that the modification would interfere with operation of the footpedal connector, even if the DS2480B dongle is removed.
 
@@ -72,9 +76,9 @@ You need the PSM dVRK controllers, screwdrivers/nut drivers/hex wrenches, a piec
 
 **Step 2.** (optional) Remove dMIB from the PSM dVRK controller box. This step may be optional if you have small dexterous fingers and good soldering skills (or use the EndoWrist soldering iron).
 
-**Step 3.** See the figure below. Solder a jumper wire between the `R1 pin` in the 156-pin connector and XXXXX (TBD). *Some dMIB have misaligned silkscreen for the 156-pin connector, like the rev. D in the figure.*
+**Step 3.** See the figure below. Solder a jumper wire between the `R1 pin` in the 156-pin connector (J3) and the top left pin, aka pin 9, in the 'foot pedal' DB-9 connector (J24). *Some dMIB have misaligned silkscreen for the 156-pin connector, like the rev. D in the figure.*
 
-![Add figure here]()
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dmib-modification.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dmib-modification.jpg" width="750"></a>
 
 **Step 4.** Reconnect the cables between QLA and dMIB. Connect the PSM and test the functionality. Reassemble the controller box.
 
