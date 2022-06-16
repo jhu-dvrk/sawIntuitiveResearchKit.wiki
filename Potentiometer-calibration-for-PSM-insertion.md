@@ -1,10 +1,14 @@
 <!--ts-->
    * [Introduction](#introduction)
-   * [Using the RCM point](#using-the-rcm-point)
+   * [Manual method](#manual-method)
       * [Introduction](#introduction-1)
-      * [Requirements.](#requirements)
+      * [Requirements](#requirements)
       * [Procedure](#procedure)
-      * [Extra points for the community <g-emoji class="g-emoji" alias="trophy" fallback-src="https://github.githubassets.com/images/icons/emoji/unicode/1f3c6.png">🏆</g-emoji>](#extra-points-for-the-community-trophy)
+   * [Automatic method](#automatic-method)
+      * [Introduction](#introduction-2)
+      * [Requirements](#requirements-1)
+      * [Procedure](#procedure-1)
+
 
 <!-- Added by: anton, at: 2021-07-23T15:27-04:00 -->
 
@@ -21,7 +25,10 @@ The PSM has 7 actuators, corresponding to 6 joints used for the kinematic chain 
 * Actuator 3 corresponds to the instrument insertion stage (roughly up/down translation).  There is no obvious mechanical way to identify where the joint should be when set to zero.  Errors on the third potentiometer offset will lead to a spherical deformation of the cartesian space.  For example, a straight line would be measured as an arc.  This is the issue we're going to address here.
 * Actuators 4 to 7 correspond to the last 3 joints of the kinematic chain and the jaws.  There is an easy solution for these described in the main [calibration page](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Calibration).
 
-# Using the RCM point
+The calibration procedure can either be carried out manually, or automatically if you are willing to mark the joint 5 axis screw with nail polish. Either method will require a camera for either you or the computer to measure the calibration error.
+
+
+# Manual method
 
 ## Introduction
 
@@ -55,7 +62,7 @@ Since a picture is worth a thousand words, we provide a short [video describing 
    Replace `<my-config-dir>` and `PSM` name for your configuration.
 * Home the PSM and make sure a dVRK supported Classic 8mm instrument is inserted
 * Start your camera and position it so you have a close view of the RCM point.  Then run `tvtime` in a second terminal to get the video feed on your dVRK computer (or another computer if you prefer)
-* In a third terminal, launch the calibration script with the `sawRobotIO1394-PSMx-xxxxx.xml` corresponding to your PSM, something like:
+* In a third terminal, launch the calibration script (`dvrk_calibrate_potentiometer_psm_cv.py`) with the `sawRobotIO1394-PSMx-xxxxx.xml` corresponding to your PSM, something like:
    ```sh
    roscd dvrk_config/<my-config-dir>
    rosrun dvrk_robot dvrk_calibrate_potentiometer_psm.py -a PSM1 -c sawRobotIO1394-PSMx-xxxxx.xml
@@ -69,6 +76,45 @@ Since a picture is worth a thousand words, we provide a short [video describing 
 * The script suggest to reboot your dVRK controller.  This is not necessary if your remembered to use the `-C` option for the `dvrk_console_json` (introduced with dVRK 2.0.1)
 * Restart your dVRK console application using -C option and repeat the steps above.  Ideally you shouldn't have to adjust the offset
 
-## Extra points for the community :trophy:
+# Automatic method
 
-* Automate the process using blob tracking to locate the joint 5's axis
+## Introduction
+
+The basic idea is the same as in the manual version: if we rock the PSM side to side (around the first joint) and choose the insertion depth so that the axis for joint 5 should be position at the RCM, then joint 5's axis should not move. If it does move, we adjust the insertion calibration until it is fixed. For the computer to automatically track joint 5's axis via a camera, the screw needs to be marked with a bright pink color.
+
+## Requirements
+
+* dVRK 2.0 + ROS
+* A working console file for the PSM you need to calibrate
+* A camera on a tripod or fixed mount is recommended.  A basic USB web camera will do fine.  You will need to be able to position the camera fairly close to the end of the tool instrument.
+* An 8mm da Vinci Classic instrument (e.g. Large Needle Driver, DeBakey, Micro Forceps...).  The procedure won't work with S instruments since they are too long (see [instrument](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Tool-Generations) page)
+* An alternative to the cannula to keep the instrument aligned with the RCM point.  Unfortunately the cannula covers the RCM point so one can't visually track the feature with it.  You can use a rubber band as demonstrated in the video (link in the intro to the manual method) or even better, 3D print a support: https://github.com/jhu-dvrk/dvrk-cannulas
+* Bright pink nail polish to mark the first axis of the endo-wrist (joint 5).  If there are any bright pink or red objects directly behind the PSM you may need to move them out of the camera's view or at least farther away.  Example of pink nail polish and where to apply it shown in image immediately below.
+* [Optional] A diffuse light source that won't cause much glare.  This is only needed if the computer has trouble tracking the pink target.  In a pinch, a phone displaying a white image (with the screen brightness on high) should suffice.  You may need to remove/block bright light sources behind the PSM if they wash-out the camera.
+
+<img src="https://user-images.githubusercontent.com/19364314/174148387-81dab0b2-8157-42d5-941d-b66837f03ca6.jpg" width=400>
+
+## Procedure
+
+* Make sure `roscore` is running
+* Start console with -C option!  For example:
+   ```sh
+   roscd dvrk_config
+   qlacommand -c close-relays
+   rosrun dvrk_robot dvrk_console_json -j <my-config-dir>/console-PSM1.json -C
+   ```
+   Replace `<my-config-dir>` and `PSM` name for your configuration.
+* Home the PSM and make sure a dVRK supported Classic 8mm instrument is inserted
+* Start your camera and position it so you have a close view (2-4 inches is ideal) of the RCM point.
+* In a second terminal, launch the calibration script (`dvrk_calibrate_potentiometer_psm_cv.py`) with the `sawRobotIO1394-PSMx-xxxxx.xml` corresponding to your PSM, something like:
+   ```sh
+   roscd dvrk_config/<my-config-dir>
+   rosrun dvrk_robot dvrk_calibrate_potentiometer_psm_cv.py -a PSM1 -c sawRobotIO1394-PSMx-xxxxx.xml
+   ```
+* Follow the script's instructions to find the maximum range of motion for your PSM.  This step is required to accommodate PSMs installed in tight spaces and avoid collisions. A range of +/-70 degrees is ideal, but at least +/-50 degrees should be ok. Smaller ranges of motion may work, but may fail to work properly in some cases.
+* As soon as you press `d` (for *done*), the PSM will move briskly to the starting position and beginning measuring the camera's orientation. *NOTE* If the pink vision target moves out of the camera's view during this step, either adjust the camera's angle or move it slightly further away. You will be prompted to select the target by clicking it on the screen, to avoid tracking the wrong pink object.
+* Next, the PSM will beginning rocking side to side and calibration will commence. At any point, if the computer loses track of the target a message will be shown in the terminal prompting you to click on the target again.
+* Once calibration has converged to within a threshold value (0.1 mm by default), calibration will complete. If the timeout is reached before convergence (2 minutes by default), calibration will fail. In this case, try improving lighting, camera position, etc. or increase the timeout (this can be done via a option on the calibration script, use `-t 180` to raise it to three minutes). Finally, if convergence is almost reached but not quite, you could try loosening the convergence threshold, e.g. passing `--threshold 0.5` to raise it to 0.5 mm.
+* The script will produce a new config file with the new calibration, optionally compare the two files using something like `meld sawRobotIO1394-PSM1-28007.xml-new sawRobotIO1394-PSM1-28007.xml` and finally copy the `-new` file over the old config file using the command provided by the script.
+* The script suggests rebooting your dVRK controller.  This is not necessary if your remembered to use the `-C` option for the `dvrk_console_json` (introduced with dVRK 2.0.1)
+* Restart your dVRK console application using -C option and repeat the steps above.  Ideally the script will produce a calibration within +/-0.1-0.2 mm.
