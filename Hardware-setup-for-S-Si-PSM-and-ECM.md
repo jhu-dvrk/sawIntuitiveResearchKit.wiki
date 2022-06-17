@@ -14,17 +14,17 @@ The circuit board (ESPM) inside the arm reads the encoders, magnetic potentiomet
 
 Remove the power to the arm. Turn off the controller if connected.
 
-Remove the plastic cover on the robot arm. You need an imperial allen wrench. You need to wiggle the cover to pull out the retaining mechanism.
+Remove the plastic cover on the robot arm. You need an imperial allen wrench. Wiggle the cover to pull out the retaining mechanism.
 
 ![A screwdriver removing a screw on a plastic cover](https://user-images.githubusercontent.com/5226846/174355931-190018de-89c5-4373-949b-1e6732bf0dbe.jpg)
 
-Connect the brain parasite pigtail cable to **J22 JTAG** on ESPM. Do not unplug the cable from the brain parasite. The cable has two identical connectors but plugging it in backward will not work. If you are confused, look closely at the picture to see which pins are populated.
+Connect the brain parasite pigtail cable to **J22 JTAG** on ESPM. There are multiple identical connectors on the board. Make sure you positively identify the connector by the label before you plug the cable in. The connector is keyed and please do not force it upside down. Do not unplug the cable from the brain parasite end. The cable has identical connectors on both ends but plugging it in backward will not work. If you are confused, look closely at the picture to see which pins are populated.
 
 ![A cable runs between the robot and the brain parasite. The connector on the robot is highlighted.](https://user-images.githubusercontent.com/5226846/174386903-a53ddc78-43a8-46ae-83db-61379bc47f78.jpg)
 
 Put the brain parasite in the pouch, then stick the pouch on the robot as shown. Make sure that the switch on the brain parasite is set to `infect`, and that the micro SD is present. Put the plastic cover back on the arm. Make sure the cover is not pinching the cable.
 
-![A brain parasite in a adhesive pouch on a robot arm](https://user-images.githubusercontent.com/5226846/174387381-494be4f4-f687-401d-ba88-8e82a54c4478.jpg)
+![A brain parasite in an adhesive pouch on a robot arm](https://user-images.githubusercontent.com/5226846/174387381-494be4f4-f687-401d-ba88-8e82a54c4478.jpg)
 
 # Connect the cables
 
@@ -55,7 +55,7 @@ In a couple seconds, the arm should light up a purple LED that indicates the alt
 The controller should light a pulsating FPGA LED indicating the FPGA is programmed. If the arm is programmed, you should also see a purple ESPM light, indicating that the arm is talking to the controller.
 
 - fpga: pulsating light, 
-- 48v: green=on. red=off, safety chain open. off=off, safety chain closed. It is normal that the safety chain is open when not using the - robot, because the relays are only closed when you enable power in the software.
+- 48v: green=on. red=off, safety chain open. off=off, safety chain closed. It is normal that the safety chain is open when not using the robot because the relays are only closed when you enable power in the software.
 - amp: red=any amp error. green=any amp on, no error. off=all amps off.
 - espm: purple=espm communication active. off=no communication.
 - fw/eth: inoperative
