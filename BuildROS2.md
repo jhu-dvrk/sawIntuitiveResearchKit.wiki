@@ -4,7 +4,7 @@
 
 As of December 2021, this code hasn't been tested extensively.  We welcome any feedback.
 
-The following has been tested on Ubuntu 20.04 with ROS 2 Galactic.
+The following has been tested on Ubuntu 20.04 with ROS 2 Galactic and Ubuntu 22.04 with ROS 2 Humble.
 
 ## ROS 2 and extra packages
 
@@ -25,7 +25,7 @@ For cisst/SAW and dVRK, you will also need the following Ubuntu packages:
 
 ## Compile cisst/SAW components with ROS dependencies
 
-Create your ROS 2 workspace and clone all repositories using `vcs`.  This step assumes you have already pushed your public ssh key to github (see https://docs.github.com/en/authentication/connecting-to-github-with-ssh)
+Create your ROS 2 workspace and clone all repositories using `vcs`:
 ```sh
 source /opt/ros/galactic/setup.bash
 mkdir -p ~/ros2_ws/src
