@@ -13,10 +13,15 @@ Install ROS 2 following instructions from www.ros.org.  The following two packag
 sudo apt install python3-vcstool python3-colcon-common-extensions
 ```
 
-For cisst/SAW and dVRK, you will also need:
-```sh
-sudo apt install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev
-```
+For cisst/SAW and dVRK, you will also need the following Ubuntu packages:
+* Ubuntu 20.04:
+  ```sh
+  sudo apt install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev
+  ```
+* Ubuntu 22.04:
+  ```sh
+  sudo apt install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev gfortran-9
+  ```
 
 ## Compile cisst/SAW components with ROS dependencies
 
