@@ -2,7 +2,6 @@
    * [Introduction](#introduction)
    * [Individual arms](#individual-arms)
    * [Setup Joints](#setup-joints)
-
 <!-- Added by: anton, at: 2021-02-10T11:36-05:00 -->
 
 <!--te-->
@@ -71,3 +70,20 @@ When setup joint are present, the following positions are reported:
   * PSM:
     * **PSM tooltip frame defined with respect to camera frame**
     * Uses `PSM-SUJ * PSM-Local` (`PSM-SUJ` is the base frame)
+
+# Summary
+
+:large_blue_circle: represents the reference frame.
+
+The following assumes the ECM is the reference arm for all the PSMs.  Versions greater than 2.1, one can change the reference arm in the SUJ configuration file. 
+
+| Command | PSM tip | PSM RCM | Cart | ECM RCM | ECM tip |
+|-|-|-|-|-|-|
+| `ECM/measured_cp` |||:large_blue_circle:|:arrow_right:|:arrow_right:|
+| `ECM/local/measured_cp` ||||:large_blue_circle:|:arrow_right:|
+| `SUJ/ECM/measured_cp` |||:large_blue_circle:|:arrow_right:||
+| `SUJ/ECM/local/measured_cp` |||:large_blue_circle:|:arrow_right:||
+| `PSM/measured_cp` |:arrow_left:|:arrow_left:|:arrow_left:|:arrow_left:|:large_blue_circle:|
+| `PSM/local/measured_cp` |:arrow_left:|:large_blue_circle:||||
+| `SUJ/PSM/measured_cp` ||:arrow_left:|:arrow_left:|:arrow_left:|:large_blue_circle:|
+| `SUJ/PSM/local/measured_cp` ||:arrow_left:|:large_blue_circle:|||
