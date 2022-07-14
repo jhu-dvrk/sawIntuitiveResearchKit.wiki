@@ -2,6 +2,7 @@
    * [Introduction](#introduction)
    * [Individual arms](#individual-arms)
    * [Setup Joints](#setup-joints)
+   * [Summary](#summary)
 <!-- Added by: anton, at: 2021-02-10T11:36-05:00 -->
 
 <!--te-->
