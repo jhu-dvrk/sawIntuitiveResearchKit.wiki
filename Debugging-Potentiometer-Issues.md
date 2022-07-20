@@ -65,6 +65,8 @@ For each joint:
   
 If the values are not consistent within a few degrees/millimeters (these are the units used for the dVRK GUI), you likely have a broken encoder or potentiometers.
 
+If you're using a recent dVRK version (2.1+), there is now an option to plot the encoder and potentiometer values directly in the console application.  In the IO tab, under "Service", check "Plot position".  You can then select which joint/actuator to display using the drop down menu on the left.  This can be used to get a sense of what the issue is (scale, latency...).  The output is not as detailed as what you can get with ROS bags and PlotJuggler (see section below) but it's a lot faster.
+
 # Configuration files
 
 We found that some potentiometers can be "somewhat" working so it is possible to tweak (increase) the parameters used to trigger an error by modifying the IO configuration file.   Locate the file `sawRobotIO1394-xxx-11111.xml` for your arm and open it using your preferred text editor.  In that file, find the **Potentiometers** section:
