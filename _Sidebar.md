@@ -13,7 +13,9 @@ Getting Started
 * [Controller Connectivity](/jhu-dvrk/sawIntuitiveResearchKit/wiki/ControllerConnection)
 * [XML Configuration](/jhu-dvrk/sawIntuitiveResearchKit/wiki/XMLConfig)
 * [Hardware Setup](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Hardware)
-* [Calibration](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Calibration)
+* Calibration
+  * [General Calibration](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Calibration)
+  * [PSM 3rd Joint Calibration](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Potentiometer-calibration-for-PSM-insertion)
 * [Examples](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Examples)
 
 Advanced
