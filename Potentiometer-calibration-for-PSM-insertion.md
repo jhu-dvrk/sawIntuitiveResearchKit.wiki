@@ -8,6 +8,7 @@
       * [Introduction](#introduction-2)
       * [Requirements](#requirements-1)
       * [Procedure](#procedure-1)
+   * [Effects on Positioning Accuracy](#effects-on-positioning-accuracy)
 
 
 <!-- Added by: anton, at: 2021-07-23T15:27-04:00 -->
@@ -118,3 +119,10 @@ The basic idea is the same as in the manual version: if we rock the PSM side to 
 * The script will produce a new config file with the new calibration, optionally compare the two files using something like `meld sawRobotIO1394-PSM1-28007.xml-new sawRobotIO1394-PSM1-28007.xml` and finally copy the `-new` file over the old config file using the command provided by the script.
 * The script suggests rebooting your dVRK controller.  This is not necessary if your remembered to use the `-C` option for the `dvrk_console_json` (introduced with dVRK 2.0.1)
 * Restart your dVRK console application using -C option and repeat the steps above.  Ideally the script will produce a calibration within +/-0.1-0.2 mm.
+
+# Effects on Positioning Accuracy
+
+Positioning accuracy of a PSM was measured, using an NDI Polaris optical tracker, with various potentiometer offsets. A mis-calibration of 4 mm resulted in over 45% increased RMSE (root mean square error), with typical RMSE of 1.86 mm for a calibrated PSM. For uncalibrated dVRK systems, the potentiometer offset error is often 5-10 mm, which can result in more than doubling the RMSE. Maximum error across the PSMs range of motion also decreased significantly with proper calibration.
+
+![image](https://user-images.githubusercontent.com/19364314/183118339-8feb29a2-9fce-4889-91bc-b04df2d8e117.png)
+
