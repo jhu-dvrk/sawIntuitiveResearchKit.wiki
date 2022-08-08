@@ -16,11 +16,11 @@ sudo apt install python3-vcstool python3-colcon-common-extensions
 For cisst/SAW and dVRK, you will also need the following Ubuntu packages:
 * Ubuntu 20.04:
   ```sh
-  sudo apt install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev
+  sudo apt install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev libbluetooth-dev
   ```
 * Ubuntu 22.04:
   ```sh
-  sudo apt install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev gfortran-9
+  sudo apt install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev libbluetooth-dev gfortran-9
   ```
 
 ## Compile cisst/SAW components with ROS dependencies
