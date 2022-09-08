@@ -39,3 +39,9 @@ As far a we can tell the only parameter that needs to change between a Classic a
 * Classic: `"D":  0.4162` (i.e. 41.62 cm)
 * S/Si: `"D":  0.4670` (i.e. 46.7 cm, 5.08 cm longer)
 
+# Newer Si instruments
+
+ISI introduced a new mechanism for the instrument's roll sometime around 2020.  Instead of using a cable, the roll is now controlled using a gear.  This affect the coupling matrix used to convert actuator to joint values.  The scaling factor is different and the direction is reversed.  It is very important to make sure you have the correct instrument definition file if you're using the manual tool detection (see [Tool Detection](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Tool-Detection)).  You can check if you have a "geared" by looking at the mating disks or the revision number.
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tools/LND-S-rev12.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tools/LND-S-rev12.jpg" width="300"></a>
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tools/LND-Si-rev12-label.jpeg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tools/LND-Si-rev12-label.jpeg" width="300"></a>
+
