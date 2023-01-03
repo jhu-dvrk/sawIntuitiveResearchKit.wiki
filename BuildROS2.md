@@ -42,7 +42,18 @@ colcon build
 source ~/ros2_ws/install/setup.bash
 ```
 **Note:** `colcon build` is not as smart as `catkin build`: you need to be in the top directory of your workspace to build (for example `~/ros2_ws`).  Do not try to build in a sub-directory in your workspace, colcon will create a new set of `build`, `install` and `log` directories.  `catkin build` recursively look in parent directories until it finds the workspace root, `colcon` doesn't.
- 
+
+## ROS 2 Domain ID
+
+By default, ROS2 broadcasts messages based on your network mask settings.  If you have multiple computers on the same subnet/mask, they will all share the same "space" by default.  So if you start 2 instances of the dVRK console they will use the same topics, services, tf names...  This extremely bad as you might be controlling someone else's robot.
+
+To prevent this, you should set a unique ROS Domain ID per group of computers actually working together.  To be safe, you can assume you will have one domain per computer.  To set the ROS Domain ID for all users, you can create/edit the file `/etc/profile.d/ros2.sh`:
+```sh
+# set domain id based on IP address last digits
+export ROS_DOMAIN_ID=59
+```
+If you happen to have a static IP, you can use the last digits of your IP as unique Domain ID.  Otherwise, you have to find your own unique ID.
+
 ## Python stuff
 
 ```sh
