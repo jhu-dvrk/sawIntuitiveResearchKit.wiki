@@ -47,12 +47,11 @@ source ~/ros2_ws/install/setup.bash
 
 By default, ROS2 broadcasts messages based on your network mask settings.  If you have multiple computers on the same subnet/mask, they will all share the same "space" by default.  So if you start 2 instances of the dVRK console they will use the same topics, services, tf names...  This extremely bad as you might be controlling someone else's robot.
 
-To prevent this, you should set a unique ROS Domain ID per group of computers actually working together.  To be safe, you can assume you will have one domain per computer.  To set the ROS Domain ID for all users, you can create/edit the file `/etc/profile.d/ros2.sh`:
+To prevent this, you should set a unique ROS Domain ID per group of computers actually working together.  To be safe, you can assume you will have one domain per user and rely on the user id.  To automatically set the ROS Domain ID for all users, you can create/edit the file `/etc/profile.d/ros2.sh`:
 ```sh
-# set domain id based on IP address last digits
-export ROS_DOMAIN_ID=59
+# set domain id based on user id
+export ROS_DOMAIN_ID=$(id -u)
 ```
-If you happen to have a static IP, you can use the last digits of your IP as unique Domain ID.  Otherwise, you have to find your own unique ID.
 
 ## Python stuff
 
