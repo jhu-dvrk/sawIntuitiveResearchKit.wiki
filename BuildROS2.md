@@ -45,13 +45,16 @@ source ~/ros2_ws/install/setup.bash
 
 ## :warning: ROS 2 Domain ID
 
-By default, ROS2 broadcasts messages based on your network mask settings.  If you have multiple computers on the same subnet/mask, they will all share the same "space" by default.  So if you start 2 instances of the dVRK console they will use the same topics, services, tf names...  This extremely bad as you might be controlling someone else's robot.
+By default, ROS2 broadcasts messages based on your network mask settings.  If you have multiple computers on the same subnet/mask, they will all share the same "space" by default.  So if you start 2 instances of the dVRK console they will use the same topics, services, tf names...  This is a bit dangerous as you might be controlling someone else's robot by accident.
+To prevent this, you should set a unique ROS Domain ID , either in your own `~/.profile` or for all users with `/etc/profile.d/ros2.sh`.
 
-To prevent this, you should set a unique ROS Domain ID per group of computers actually working together.  To be safe, you can assume you will have one domain per user and rely on the user id.  To automatically set the ROS Domain ID for all users, you can create/edit the file `/etc/profile.d/ros2.sh`:
+If your organization uses a centralized authentication server (SSO), one can use the Unix user ID to define the ROS Domain ID.  Unfortunately the domain ID should be between 0 and 101 (see [ROS_DOMAIN_ID](https://docs.ros.org/en/humble/Concepts/About-Domain-ID.html)) so we can't use the full Unix user Id To automatically set the ROS Domain ID.  The following configuration files will generate the domain ID based on the last 2 digits of the user ID.  Create or edit the file `/etc/profile.d/ros2.sh` to contain:
 ```sh
-# set domain id based on user id
-export ROS_DOMAIN_ID=$(id -u)
+# set domain id based on last 2 digits of user id
+export ROS_DOMAIN_ID=$(id -u | rev | cut -c 1-2 | rev)
 ```
+
+:warning: Since this relies on the last two digits of the user ID, there is still a strong possibility 2 users will have the same ROS Domain ID.  Make sure you run `ros2 node list` to check nobody is using your domain.
 
 ## Python stuff
 
