@@ -3,7 +3,8 @@
 This page lists some currently available datasets for robotics surgery, sorted by the information they include. It also lists data that we recommend to be collected for groups running user studies going forward. Please contact us if you would like your dataset to be included on this page. 
 
 # Dataset requirements
-### Data description 
+
+## Data description 
 In order to easily share data from studies between groups, we recommend the following data to be reported for every dataset. 
 * Clinical Application (Suturing? Knot tying? Cutting? Etc.)
 * Data Types (video, position, velocity, torque, current, multiple...)
@@ -18,7 +19,7 @@ In order to easily share data from studies between groups, we recommend the foll
 * Citation: credit if data is used
 * Version of software/firmware the data was collected on
 
-### Data/privacy protection
+## Data/privacy protection
 Please consider your institution's and country's rules regarding data privacy and company policies before uploading any data. It is up to each individual group to obtain permission and user consent to share the data publicly. Time stamps should include an offset to further anonymize studies. Consider asking for the following in all consent forms before conducting user studies to maximize usability of the data:
 * Capture and use data for any future research (as opposed to a single study)
 * Permission to share anonymized data with other sites
@@ -30,10 +31,13 @@ Please consider your institution's and country's rules regarding data privacy an
 |-------|----------------------|-----------|-------------|-------|--------|
 |[JIGSAWS](https://cirl.lcsr.jhu.edu/research/hmm/datasets/jigsaws_release/)| Suturing, Knot-Tying, Needle-Passing | Video, Kinematics, Phase Annotation | Phantom | Mixed (8)| da Vinci Research API |
 |[CUHK-JHU MCPeT](https://github.com/YonghaoLong/CUHK-JHU-MCPeT) | Peg Transfer |  Video, Kinematics, Phase Annotation | Phantom | Novice (2) | dVRKs, 2 systems |
+|[Stanford Single PSM Manip](https://github.com/enhanced-telerobotics/single_psm_manipulation_dataset) | Single tool retraction/palpation |  Video, Kinematics, Force data | Phantom | N/A | dVRK 1.7 |
 
-## Citaton
+# Citations
+
 If you use the datasets, please cite the below references.
-### JIGSAWS
+
+## JIGSAWS
 ```bibtex
 @inproceedings{gao2014jhu,
   title={Jhu-isi gesture and skill assessment working set (jigsaws): A surgical activity dataset for human motion modeling},
@@ -44,7 +48,7 @@ If you use the datasets, please cite the below references.
   year={2014}
 }
 ```
-### CUHK-JHU MCPeT
+## CUHK-JHU MCPeT
 ```bibtex
 @inproceedings{long2021relational,
   title={Relational graph learning on visual and kinematics embeddings for accurate gesture recognition in robotic surgery},
@@ -55,4 +59,14 @@ If you use the datasets, please cite the below references.
   organization={IEEE}
 }
 ```
-
+## Stanford Single PSM Manip.
+```bibtex
+@inproceedings{chuaForceEstimationRobotAssisted2021,
+ title = {Toward Force Estimation in Robot-Assisted Surgery Using Deep Learning with Vision and Robot State},
+ booktitle = {2021 IEEE International Conference on Robotics and Automation (ICRA)},
+ author = {Chua, Zonghe and Jarc, Anthony M. and Okamura, Allison M.},
+ year = {2021},
+ month = may,
+ pages = {12335--12341},
+ doi = {10.1109/ICRA48506.2021.9560945}
+}
