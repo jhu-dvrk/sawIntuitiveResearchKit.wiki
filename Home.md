@@ -55,11 +55,11 @@ The software applications use some or all of the following [cisst](https://githu
 * [mtsTeleoperation](https://github.com/jhu-saw/sawIntuitiveResearchKit) - Teleoperation components
 * [mtsTextToSpeech](https://github.com/jhu-saw/sawTextToSpeech) - Text to speech component (for warning and error messages)
 
-Github build status ![Ubuntu 18.04 ROS Melodic](https://github.com/jhu-dvrk/dvrk-github-workflow/workflows/Ubuntu%2018.04%20ROS%20Melodic/badge.svg) ![Ubuntu 20.04 ROS Noetic](https://github.com/jhu-dvrk/dvrk-github-workflow/workflows/Ubuntu%2020.04%20ROS%20Noetic/badge.svg)![macOS 10.15](https://github.com/jhu-dvrk/dvrk-github-workflow/workflows/macOS%2010.15/badge.svg)
+Github build status ![Ubuntu 18.04 ROS Melodic](https://github.com/jhu-dvrk/dvrk-github-workflow/workflows/Ubuntu%2018.04%20ROS%20Melodic/badge.svg) ![Ubuntu 20.04 ROS Noetic](https://github.com/jhu-dvrk/dvrk-github-workflow/workflows/Ubuntu%2020.04%20ROS%20Noetic/badge.svg) ![Ubuntu 20.04 ROS Galactiic](https://github.com/jhu-dvrk/dvrk-github-workflow/workflows/Ubuntu%2020.04%20ROS%20Galactic/badge.svg) ![macOS 10.15](https://github.com/jhu-dvrk/dvrk-github-workflow/workflows/macOS%2010.15/badge.svg)
 
-The components are cross-platform, except for mtsRobotIO1394, which relies on a low-level IEEE-1394 interface library (`libraw1394`) that is primarily available on Linux. Thus, the build instructions focus on Linux. For setting up the FireWire interface on Linux, see [this page](/jhu-dvrk/sawIntuitiveResearchKit/wiki/ControllerConnection). _Note: This will change with dVRK Software Version 2.0 and Firmware Rev 7, which will add support for Ethernet (UDP or Raw)._
+The core components are written in C++ and can be compiled on most OSs (Linux, Windows, MacOS).  Before the release of the dVRK software 2.0 and firmware 7, FireWire (more specifically `libraw1394`) was required to communicate with the dVRK controllers so it made little or no sense to compile on dVRK on anything but Linux.  We now support UDP over Ethernet Link Local so it is now possible to control the dVRK using Windows or MacOS. This being said, we rely heavily on ROS for most applications so it makes a lot more sense to keep using Linux and more specifically Ubuntu.
 
-A ROS interface is available via [mtsROSBridge](https://github.com/jhu-cisst/cisst-ros) base class and [dVRK ROS programs and files](https://github.com/jhu-dvrk/dvrk-ros).
+A [ROS 1](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/CatkinBuild) interface is available via [mtsROSBridge](https://github.com/jhu-cisst/cisst-ros) base class and [dVRK ROS programs and files](https://github.com/jhu-dvrk/dvrk-ros).  [ROS 2](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/BuildROS2) is partially supported but not extensively tested.
 
 ## Software Ecosystem
 
