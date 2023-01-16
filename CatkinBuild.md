@@ -28,12 +28,16 @@ This section assumes you already have ROS installed (see https://www.ros.org).  
 * **Ubuntu 18.04** with ROS Melodic: `sudo apt install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev  libbluetooth-dev python-wstool python-catkin-tools`
 * **Ubuntu 20.04** with ROS Noetic:`sudo apt install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev libbluetooth-dev python3-wstool python3-catkin-tools python3-osrf-pycommon`
 
+:warning: for any dVRK software version greater than 2.1
+* Ubuntu 16.04 support has been dropped
+* Ubuntu 18.04 support requires clang instead of gcc.  You will need to install clang with `sudo apt install clang` and configure your workspace using: `catkin config --cmake-args -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++`
+
 ## Catkin workspace, clone and build
 
-If you're using ROS Melodic and the devel branch, you can just copy/paste the following block of commands in a terminal.   For other configurations, make sure your replace `melodic` by `noetic` or whatever version of ROS you're using.  For the `devel` branches, replace `master` by `devel`.
+If you're using ROS Noetic and the master branch, you can just copy/paste the following block of commands in a terminal.   For other configurations, make sure your replace `noetic` by `melodic` or whatever version of ROS you're using.  For the `devel` branches, replace `master` by `devel`.
 
 ```sh
-source /opt/ros/melodic/setup.bash # or use whatever version of ROS is installed!
+source /opt/ros/noetic/setup.bash # or use whatever version of ROS is installed!
 mkdir ~/catkin_ws                  # create the catkin workspace
 cd ~/catkin_ws                     # go in the workspace
 wstool init src                    # we're going to use wstool to pull all the code from github
@@ -44,7 +48,6 @@ wstool merge https://raw.githubusercontent.com/jhu-dvrk/dvrk-ros/master/dvrk_ros
 wstool up                          # now wstool knows which repositories to pull, let's get the code
 catkin build --summary             # ... and finally compile everything
 ```
-
 ## Environment variables
 
 This is recommended if you're going to use a single catkin workspace (as most users do): https://github.com/jhu-cisst/cisst/wiki/Compiling-cisst-and-SAW-with-CMake#setting-up-your-environment-variables-for-ros
