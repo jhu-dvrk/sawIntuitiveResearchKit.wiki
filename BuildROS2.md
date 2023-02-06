@@ -10,22 +10,20 @@ The following has been tested on Ubuntu 20.04 with ROS 2 Galactic and Ubuntu 22.
 
 Install ROS 2 following instructions from www.ros.org.  The following two packages might not be installed by default:
 ```sh
-sudo apt install python3-vcstool python3-colcon-common-extensions
-```
-
-If you plan to use Python, you will also likely need:
-```sh
-sudo apt install python3-pykdl
+sudo apt install python3-vcstool python3-colcon-common-extensions # for colcon
+sudo apt install python3-pykdl # for the CRTK Python client library
 ```
 
 For cisst/SAW and dVRK, you will also need the following Ubuntu packages:
 * Ubuntu 20.04:
   ```sh
   sudo apt install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev libbluetooth-dev
+  sudo apt install sudo apt install ros-galactic-joint-state-publisher*
   ```
 * Ubuntu 22.04:
   ```sh
   sudo apt install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev libbluetooth-dev gfortran-9
+  sudo apt install sudo apt install ros-humble-joint-state-publisher*
   ```
 
 ## Compile cisst/SAW components with ROS dependencies
