@@ -13,6 +13,11 @@ Install ROS 2 following instructions from www.ros.org.  The following two packag
 sudo apt install python3-vcstool python3-colcon-common-extensions
 ```
 
+If you plan to use Python, you will also likely need:
+```sh
+sudo apt install python3-pykdl
+```
+
 For cisst/SAW and dVRK, you will also need the following Ubuntu packages:
 * Ubuntu 20.04:
   ```sh
@@ -43,28 +48,42 @@ source ~/ros2_ws/install/setup.bash
 ```
 **Note:** `colcon build` is not as smart as `catkin build`: you need to be in the top directory of your workspace to build (for example `~/ros2_ws`).  Do not try to build in a sub-directory in your workspace, colcon will create a new set of `build`, `install` and `log` directories.  `catkin build` recursively look in parent directories until it finds the workspace root, `colcon` doesn't.
 
-## :warning: ROS 2 Domain ID
+## :warning:
 
-By default, ROS2 broadcasts messages based on your network mask settings.  If you have multiple computers on the same subnet/mask, they will all share the same "space" by default.  So if you start 2 instances of the dVRK console they will use the same topics, services, tf names...  This is a bit dangerous as you might be controlling someone else's robot by accident.
-To prevent this, you should set a unique ROS Domain ID , either in your own `~/.profile` or for all users with `/etc/profile.d/ros2.sh`.
+By default, ROS2 broadcasts messages based on your network mask settings.  If you have multiple computers on the same subnet/mask, they will all share the same "space" by default.  So if you start 2 instances of the dVRK console they will use the same topics, services, tf names...  This is a bit dangerous as you might be controlling someone else's robot by accident.  There are multiple ways to handle this but here are two simple solutions that should cover most cases:
+* All your ROS node will be on the same computer and nobody else has nodes running on the same computer, use the local host only approach 
+* Your nodes might be spread on multiple computers or there's a chance another user has ROS nodes on any of the computers you're using, domain ID will work (as long as no one uses the same ID) 
+
+### Local host
+
+You can set a unique ROS Domain ID , either in your own `~/.profile` or for all users with `/etc/profile.d/ros2.sh`.
+```sh
+export ROS_LOCALHOST_ONLY
+```
+
+Note that the variable just has to be defined.  Setting it to `0` doesn't turn this feature off, you would have to use `unset` to disable the local host only broadcast. 
+
+### Domain ID
+
+You can set a unique ROS Domain ID , either in your own `~/.profile` or for all users with `/etc/profile.d/ros2.sh`.
+```sh
+export ROS_DOMAIN_ID=33
+```
 
 If your organization uses a centralized authentication server (SSO), one can use the Unix user ID to define the ROS Domain ID.  Unfortunately the domain ID should be between 0 and 101 (see [ROS_DOMAIN_ID](https://docs.ros.org/en/humble/Concepts/About-Domain-ID.html)) so we can't use the full Unix user Id To automatically set the ROS Domain ID.  The following configuration file will generate the domain ID based on the last 2 digits of the user ID.  Create or edit the file `/etc/profile.d/ros2.sh` to contain:
 ```sh
 # set domain id based on last 2 digits of user id
 export ROS_DOMAIN_ID=$(id -u | rev | cut -c 1-2 | rev)
 ```
-
 :warning: Since this relies on the last two digits of the user ID, there is still a strong possibility 2 users will have the same ROS Domain ID.  Make sure you run `ros2 node list` to check nobody is using your domain.
 
-## Python stuff
+## Usage
 
-```sh
-sudo apt install python3-pykdl
-```
+### Example of session
 
-## Useful commands
+* Terminal 1:
+   ```sh
+   ```
+### Useful commands
 
-* Run the dVRK console: `ros2 run dvrk_robot dvrk_console_json`
-* List topics: `ros2 topic list`
-* RViz: `ros2 run rviz2 rviz2`
 * tf2 to pdf: `ros2 run tf2_tools view_frames` (then `evince frames.pdf` to view)
