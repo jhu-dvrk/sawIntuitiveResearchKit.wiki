@@ -80,11 +80,18 @@ export ROS_DOMAIN_ID=$(id -u | rev | cut -c 1-2 | rev)
 ### Example of session
 
 * Terminal 1: starting the dVRK main console
-   ```sh
-   source ~/ros2_ws/install/setup.bash
-   cd ~/ros2_ws/install/dvrk_config_jhu # we assume each group has created their own configuration file repository!
-   ros2 run dvrk_robot dvrk_console_json -j share/jhu-dVRK-Si/console-PSM1.json
-   ```
+  * with a real system:
+     ```sh
+     source ~/ros2_ws/install/setup.bash
+     cd ~/ros2_ws/install/dvrk_config_jhu # we assume each group has created their own configuration file repository!
+     ros2 run dvrk_robot dvrk_console_json -j share/jhu-dVRK-Si/console-PSM1.json
+     ```
+  * with a simulated arm:
+     ```sh
+     source ~/ros2_ws/install/setup.bash
+     cd ~/ros2_ws/install/sawIntuitiveResearchKitAll/share/sawIntuitiveResearchKit
+     ros2 run dvrk_robot dvrk_console_json -j share/console/console-PSM1_KIN_SIMULATED.json
+     ```
 * Terminal 2: using a Python test script to make the arm move
    ```sh
    source ~/ros2_ws/install/setup.bash
