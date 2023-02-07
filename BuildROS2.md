@@ -2,7 +2,7 @@
 
 ## Introduction
 
-As of December 2021, this code hasn't been tested extensively.  We welcome any feedback.
+This code hasn't been tested extensively.  We welcome any feedback.
 
 The following has been tested on Ubuntu 20.04 with ROS 2 Galactic and Ubuntu 22.04 with ROS 2 Humble.
 
