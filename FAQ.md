@@ -21,9 +21,9 @@
 
 Some ISI acronyms:
  * **ISI**: Intuitive Surgical Inc.
- * **Classic**: refers to first generation da Vinci.  The research kit is based on the Classic.  Also know as Standard.
+ * **Classic**: refers to first generation da Vinci.  The original da Vinci research kit is based on the Classic.  Also know as Standard.
  * **S**: second generation da Vinci.  New PSMs/ECM, MTMs arms are similar to first generation.
- * **Si**: third generation da Vinci. New MTMs, dual console, new stereo display, PSMs are similar to second generation.
+ * **Si**: third generation da Vinci. New MTMs, dual console, new stereo display, PSMs are similar to second generation.  Supported by the latest dVRK controller, dRAC based.
  * **Xi**: fourth generation da Vinci.  New setup joints, new arm to replace both PSMs and ECM (now known as USMs) can be used to hold tools or camera.  Surgeon console and stereo display similar to Si.
  * **X**: Similar to Si but with Xi patient side arms.
  * **PSM**: Patient Side Manipulator, 2 to 3 on a full da Vinci system, 2 included in Research Kit: PSM1 and PSM2 - Mechanically identical.
@@ -58,22 +58,37 @@ General:
  * **CRTK**: [Collaborative Robotics ToolKit](https://collaborative-robotics.github.io/).
 
 Some JHU acronyms:
- * **QLA**: quad linear amplifier, JHU designed board with power for up to 4 axis.
- * **FPGA**: logic board designed by JHU, mounted on top of the QLA.  Provides 2 firewire connector to daisy chain and connect to PC. Version 2+ also includes an Ethernet connector.
- * **QLA-FPGA**: board set including a QLA and FPGA board.
+ * **QLA**: quad linear amplifier, JHU designed board with power for up to 4 axis.  Used in Classic controllers.
+ * **dRAC**: 10 PWM power lines, JHU designed board to power up to 7 motors and 3 brakes.  Used in Si controllers.
+ * **FPGA**: logic board designed by JHU, mounted on top of the QLA.  Provides 2 FireWire adapters to daisy chain and connect to PC. Version 2+ also includes an Ethernet adapter.  Version 3+ uses a newer FPGA, 2 FireWire and 2 Ethernet adapters, a dual-core ARM processor boots from a micro-SD card. 
+ * **QLA-FPGA**: board set including a QLA and FPGA board.  Used in the Classic controllers, up to CA9 (see [controller versions](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/Board-Versions)).
+ * **DQLA**: dual QLA setup with a single FPGA board.  Used in the Classic controllers after CA9.
  * **Firmware**: embedded software running on the FPGA logic board.
- * **dMIB**: da Vinci Manipulator Interface Board, board designed to interface between the ISI manipulators using an ITT Cannon plus a foot pedal connector and the QLA-FPGA connectors (SCSI and RS cables)
- * **dSIB**: da Vinci Setup joints Interface Board.
- * **Controller**:
+ * **dMIB**: da Vinci Manipulator Interface Board, board designed to interface between the ISI manipulators using an ITT Cannon plus a foot pedal connector and the QLA-FPGA connectors (SCSI and RS cables).  Used in Classic controllers.
+ * **dSIB**: da Vinci Setup joints Interface Board.  Used in Classic controllers.
+ * **dSIB-Si**: adapter board used to connect the dVRK Si controller to a single arm and its setup joints at the base of the patient cart (either PSM or ECM)
+ * **dESSJ**: dVRK specific board that replaces the original ESSJ on each setup joint of a S/Si patient cart.  The board is a pass-through for the FireWire signal and uses a BlueTooth Arduino to get (A2D) and send the SUJ joint values to the PC.
+ * **dVRK-Si-programmer**: board used to boot a Si PSM or ECM with a custom dVRK firmware.  The firmware is stored on a micro-SD card.
+ * **Classic Controller**:
    * Enclosure
-   * Two QLA-FPGA to control up to 8 axes
+   * Two QLA-FPGA to control up to 8 axes for versions up to CA9, two QLAs + DQLA adapters + single FPGA (v3+) for versions after CA9
    * dMIB: mounted on the back
    * Power supplies: 12V for logic + motor power:
-      * 24 V for all actuators on PSM
-      * 24 V for first 3 actuators and 12 V for last 4 actuators on MTM
-      * 36 V for ECM, mostly to be able to release the brakes
-      * 48 V for SUJ, for brakes and PWM units to lift/lower the PSM3 SUJ
-   * Safety relays
+      * 24V for all actuators on PSM
+      * 24V for first 3 actuators and 12 V for last 4 actuators on MTM
+      * 36V for ECM, mostly to be able to release the brakes
+      * 48V for SUJ, for brakes and PWM units to lift/lower the PSM3 SUJ
+   * Safety relay
+   * Status LEDs
+ * **Si Controller**:
+   * Enclosure (1U)
+   * dRAC
+   * FPGA v3+
+   * Power supplies:
+      * 12V for logic
+      * 48V for motors and brakes
+   * Safety relay
+   * Status LEDs
  * `qladisp`: text based application used to test up to 2 QLA-FPGA boards.  See [testing hardware with `qladisp`](/jhu-dvrk/sawIntuitiveResearchKit/wiki//Hardware#22-testing-with-qladisp)
  * `qlacommand`: text based application used to send commands to all controllers:
    * `qlacommand -c close-relays`: close safety relays for all the controllers connected through FireWire, very useful if you're not using all the controllers connected through the FireWire and e-stop chain and don't want to re-configure all your wiring.
