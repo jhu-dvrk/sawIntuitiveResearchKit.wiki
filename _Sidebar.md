@@ -20,6 +20,7 @@ Getting Started
 
 Advanced
 * [Software Architecture](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Software-Architecture)
+* [Application Development)(/jhu-dvrk/sawIntuitiveResearchKit/wiki/Application-Development)
 * [Config File formats](Configuration-File-Formats)
 * APIs
   * [API 1.x](/jhu-dvrk/sawIntuitiveResearchKit/wiki/API-1.x)
