@@ -56,7 +56,7 @@ By default, ROS2 broadcasts messages based on your network mask settings.  If yo
 
 You can set a unique ROS Domain ID , either in your own `~/.profile` or for all users with `/etc/profile.d/ros2.sh`.
 ```sh
-export ROS_LOCALHOST_ONLY
+export ROS_LOCALHOST_ONLY=1
 ```
 Note that the variable `ROS_LOCALHOST_ONLY` just has to be defined.  Setting it to `0` doesn't turn this feature off, you would have to use `unset` to disable the local host only broadcast. 
 
