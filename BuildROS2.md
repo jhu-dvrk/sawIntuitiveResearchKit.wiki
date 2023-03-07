@@ -51,7 +51,7 @@ source ~/ros2_ws/install/setup.bash
 By default, ROS2 broadcasts messages based on your network mask settings.  If you have multiple computers on the same subnet/mask, they will all share the same "space" by default.  So if you start 2 instances of the dVRK console they will use the same topics, services, tf names...  This is a bit dangerous as you might be controlling someone else's robot by accident.  There are multiple ways to handle this but here are two simple solutions that should cover most cases:
 * All your ROS node will be on the same computer and nobody else has nodes running on the same computer, use the local host only approach 
 * Your nodes might be spread on multiple computers or there's a chance another user has ROS nodes on any of the computers you're using, domain ID will work (as long as no one uses the same ID)
- * :warning: If you use any of the methods below and need to test the results, make sure you stop and restart the ROS 2 daemon since it will cache some of the discovery information: `ros2 daemon stop; ros2 daemon start`
+ * :warning: If you use any of the methods below and need to test the results, make sure you stop and restart the ROS 2 daemon after your `export`/`unset` since it will cache some of the discovery information: `ros2 daemon stop; ros2 daemon start`
 
 ### Local host
 
