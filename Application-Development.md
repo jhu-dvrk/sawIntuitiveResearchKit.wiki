@@ -2,13 +2,15 @@
 
 The dVRK software stack is meant to be as open as possible so it can be integrated in an end-user application.  Once you've configured your subset of dVRK arms to use in your console.json, by default the dVRK console class will automatically setup some Qt widgets for visual debugging as well as some ROS topics, services and tf2 transforms.  This is described in the [Software Architecture](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Software-Architecture) page.
 
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/component-options/dVRK-component-standard.png"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/component-options/dVRK-component-standard.png" width="450"></a>
+
 # Using ROS (1 or 2, sockets, OpenIGTLink)
 
 ## ROS 1
 
 The simplest way to write an application on top of the dVRK console is to use ROS.  The default ROS node `dvrk_robot dvrk_console_json` exposes most of the dVRK features as topics.  The API is described in the [dVRK API 2.x](/jhu-dvrk/sawIntuitiveResearchKit/wiki/API-2.x).
 
-<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/component-options/dVRK-component-standard.png"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/component-options/dVRK-component-standard.png" width="450"></a>
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/component-options/dVRK-component-ROS-teleop.png"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/component-options/dVRK-component-ROS-teleop.png" width="650"></a>
 
 Pros:
 * There is no need to understand the internal dVRK components nor learn anything about [cisst](https://github.com/jhu-cisst/cisst/wiki)
@@ -41,4 +43,10 @@ Cons:
 
 ### Alternate hardware
 
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/component-options/dVRK-component-ForceDimension.png"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/component-options/dVRK-component-ForceDimension.png" width="450"></a>
+
 ### ROS component
+
+Showing PSM over ROS coming from dVRK but could be any other device as long as the ROS topics are the same.  A bit harder to debug since mismatch in topic names are not reported as opposed to dynamically loaded components.
+
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/component-options/dVRK-component-PSM-from-ROS.png"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/component-options/dVRK-component-PSM-from-ROS.png" width="450"></a>
