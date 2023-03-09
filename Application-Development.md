@@ -23,14 +23,14 @@ Pros:
 
 Cons:
 * Since ROS is a middleware, there is a performance drop due to the serialization, sending and de-serialization of your messages.  This is somewhat relative:
-  * You can close the loop at 500Hz or more if your client is written in C++ or Python.  Matlab might not be able to sustain frequencies that high
+  * You can close the loop at 500Hz or more if your client is written in C++ or Python.  Matlab might not be able to sustain frequencies that high.
   * The will be some added latency.  We paid special attention to use ROS messages with a header so you can at least rely on the `timestamp` to figure out when the data was generated.
 
 ## Notes
 
-* By default the dVRK console publishes both synchronous (events) and asynchronous data (state).  Events are published as fast as possible.  State data (such as `measured_js`...) is published periodically.  By default the dVRK console publishes data at 100Hz (10ms).  This can be increased using the `-p` command line argument.  Publishing at a higher rate will reduce the average latency.
+* By default the dVRK console publishes both synchronous (events) and asynchronous data (state).  Events are published as fast as possible.  State data (such as `measured_js`...) is published periodically.  By default the dVRK console publishes data at 100Hz (10ms).  This can be increased using the `-p` command line argument.  Publishing at a higher rate will reduce the average latency.  By default the dVRK arm components are running at 1.5KHz so it doesn't make any sense to publish at a higher rate.
 
-* python and matlab clients - use CRTK directly
+* We provide a full fledge dVRK client API for both Python (`import dvrk`) and Matlab (`dvrk.`).  These are very convenient for quick testing and sending commands from an interpreter but they come at a cost.  To provide all the possible features, these dVRK clients have to subscribe to all the dVRK topics and this will definitely slow down your interpreter.  This is specially true for the Matlab client 
 
 
 ## ROS 2, sockets (JSON), IGTL
