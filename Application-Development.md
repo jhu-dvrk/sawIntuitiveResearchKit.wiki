@@ -54,7 +54,7 @@ One of the drawbacks of ROS 1 is that it is hard to install on Windows or MacOS.
 
 All the messages are serialized in JSON.  This way you can use any existing JSON parser to serialized/de-serialize the messages.  These messages are also somewhat human readable so it makes debugging easier.  The main drawbacks of the text based serialization are the computing coast and lost of accuracy for floating point numbers.  We found that in most cases, the ease of integration outweighs these drawbacks.
 
-To use the _sawSocketStreamer_, clone the repository in your ROS workspace, under `src/`.  Note that the `_sawSocketStreamer_` can run along ROS 1 and ROS 2.  You can then build it using `catkin build` (ROS 1), `colcon build` (ROS 2) or with CMake/make.
+To use the _sawSocketStreamer_, clone the repository in your ROS workspace, under `src/`.  Note that the _sawSocketStreamer_ can run along ROS 1 and ROS 2.  You can then build it using `catkin build` (ROS 1), `colcon build` (ROS 2) or with CMake/make.
 
 Once you have the _sawSocketStreamer_ compiled, you will need at least two files.  The first file is used to tell the dVRK console which components should be dynamically created (by the `cisstMultiTask` component manager).  The command line parameter to indicate which component manager configuration files need to be used is `-m`.  You can use multiple `-m` options.   The second file is a configuration file for the `sawSocketManager` component itself.  It is used to specify which command to bridge (using the name and payload type).
 
@@ -62,6 +62,11 @@ You can find some examples of configuration files, usage and a simple python cli
 
 ### IGTL
 
+We also implemented an [OpenIGTLink](https://github.com/openigtlink/OpenIGTLink) bridge for cisst/SAW components: [_sawOpenIGTLink_](https://github.com/jhu-saw/sawOpenIGTLink).  The main application for IGTL is [Slicer3D](https://www.slicer.org).  If you use ROS 2, you might also consider the [SlicerROS2 module](https://github.com/rosmed/slicer_ros2_module).
+
+The main difference between _sawSocketStreamer_ and _sawOpenIGTLink_ is that we use the OpenIGTLink sockets and serialization instead of UDP with JSON.  You will need to use OpenIGTLink (C++ or Python) on the end-user application side.
+
+You can find some examples of configuration files for the dVRK in [sawIntuitiveResearchKit/share/igtl](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/tree/devel/share/igtl).
 
 # Using cisst/SAW components
 
