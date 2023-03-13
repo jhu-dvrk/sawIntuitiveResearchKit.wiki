@@ -46,7 +46,7 @@ At this point, we strongly recommend you run ROS 1 in parallel to perform all th
 
 To compile the dVRK stack for ROS 2, follow the instructions from the [dVRK Wiki](/jhu-dvrk/sawIntuitiveResearchKit/wiki/BuildROS2).
 
-### Sockets
+### Sockets with JSON
 
 One of the drawbacks of ROS 1 is that it is hard to install on Windows or MacOS.  If your application can't easily run on Ubuntu, for example Unity for HoloLens, you can use the [_sawSocketStreamer_](https://github.com/jhu-saw/sawSocketStreamer).  This cisst/SAW component can be dynamically loaded and configured to connect to any cisst/SAW component to:
 * Get data from the dVRK
@@ -60,7 +60,7 @@ Once you have the _sawSocketStreamer_ compiled, you will need at least two files
 
 You can find some examples of configuration files, usage and a simple python client for the dVRK in [sawIntuitiveResearchKit/share/socket-streamer](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/tree/devel/share/socket-streamer).
 
-### IGTL
+### OpenIGTLink
 
 We also implemented an [OpenIGTLink](https://github.com/openigtlink/OpenIGTLink) bridge for cisst/SAW components: [_sawOpenIGTLink_](https://github.com/jhu-saw/sawOpenIGTLink).  The main application for IGTL is [Slicer3D](https://www.slicer.org).  If you use ROS 2, you might also consider the [SlicerROS2 module](https://github.com/rosmed/slicer_ros2_module).
 
@@ -70,7 +70,18 @@ You can find some examples of configuration files for the dVRK in [sawIntuitiveR
 
 # Using cisst/SAW components
 
+Instead of using a middleware and implement the end-user application's logic in a separate process, you can also add cisst/SAW components, either existing ones or your own, to the dVRK console.  This is actually the mechanism we use for the ROS (1 and 2), _sawSocketStreamer_ and _sawOpenIGTLink_ described above.  The main advantage of this approach is performance.
+
 ## Derived components
+
+Since the dVRK stack relies on _cisstMultiTask_ components (see [tutorial](https://github.com/jhu-cisst/cisst/wiki/cisstMultiTask-concepts)), one can technically replace any existing component by their own.  It's possible but not necessarily easy nor the best approach.  If your changes are modest, it might be easier to start from the existing component and alter it.  The best way to do so is to derive from the default dVRK class.  The main advantages of derived classes are:
+* All the interfaces (provided and required) the console expects are already defined so the console can connect the existing ROS bridge (1 or 2), Qt widget, etc.
+* All the existing configuration parameters will still be there so you can re-use them.
+* The code related the component creation is already defined in the base class so you'll have less code to manage.
+
+As of 2023, the dVRK console supports derived classes for the arm and the PSM teleoperation.  You can find documented examples for:
+* Derived `mtsTeleOperationPSM` in [examples/derivedTeleOperationPSM](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/tree/devel/).  This example hows a single derived C++ class.
+* Derived `mtsIntuitiveResearchKitPSM` in [examples/derivedPSMQtROS](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/tree/devel/).  This example shows a derived C++ class as well as a custom Qt Widget and ROS bridge (ROS 1) so one can communicate with the derived class with custom messages.
 
 ## Generic components
 
@@ -80,6 +91,10 @@ You can find some examples of configuration files for the dVRK in [sawIntuitiveR
 
 ### ROS component
 
-Showing PSM over ROS coming from dVRK but could be any other device as long as the ROS topics are the same.  A bit harder to debug since mismatch in topic names are not reported as opposed to dynamically loaded components.
+The ROS component _dvrk_arm_from_ros_ can be treated as an example of alternate hardware.  When used, the console uses ROS to communicate with the arm (e.g. PSM).  This can be used if you need your tele operation to work across the network.  The black diagram shows the "PSM over ROS" coming from an actual dVRK but could be any other device as long as the ROS topics are the same.
 
 <a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/component-options/dVRK-component-PSM-from-ROS.png"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/component-options/dVRK-component-PSM-from-ROS.png" width="450"></a>
+
+Note: this can be a bit hard to debug since mismatch in topic names are not reported as opposed to dynamically loaded components.  You will likely need to use `rostopic list` and `rostopic info` to find all the existing topics and check which nodes subscribe and publish to them.
+
+You can find an example of dVRK console configuration file in https://github.com/dvrk-config/dvrk_config_jhu/blob/main/jhu-dVRK/console-MTML-PSM1_ROS-Teleop.json
