@@ -1,6 +1,26 @@
 # Introduction
 
-The dVRK teleoperation components (`mtsTeleOperationPSM` and `mtsTeleOperationECM`) are provided as examples of implementation.  As much as we would like to have an implementation as good as the tele-operation provided by Intuitive Surgical on their clinical systems, this is not yet the case.  The current implementation for the PSM tele-operation simply computes the cartesian displacement of the MTM since tele-operation started and attempts to replicate the same motion (with scaling and optional orientation change) on the PSM side.  The know limitations of the current implementation are:
+The dVRK teleoperation components (`mtsTeleOperationPSM` and `mtsTeleOperationECM`) are provided as examples of dVRK applications.  As much as we would like to have an implementation as good as the teleoperation provided by Intuitive Surgical on their clinical systems, this is not (yet) the case.
+
+## PSM teleoperation
+
+### Behavior
+
+The current implementation primarily attempts to mimic the teleoperation implemented on the Intuitive clinical systems. The MTM motion (input) is divided in 3 components:
+* Position: the 3D position of the MTM is used to compute a *relative* translation applied to the PSM position.  Since it is relative, it can be scaled and clutched to compute the PSM position.
+* Orientation: the 3D orientation of the PSM with respect to camera should always match the orientation of MTM with respect to the display.  Therefore the orientation is *absolute* and there is technically no significant rotation to be applied to the MTM orientation to compute the PSM orientation (note that there is a rotation offset that we will describe later).  Maintaining the orientation absolute is possible because the MTM wrist is motorized.  When the user is not driving the PSM (either they're not present or pressing the clutch pedal), the MTM orientation should move to match the PSM one.  When the user is actually teleoperating ("following" or "follow mode"), it's the opposite: the PSM orientation should move to match the MTM one.
+* Gripper and jaw angle: we expect a one-to-one relationship between the MTM gripper and the PSM jaws (if any on the instrument).  Ideally, a zero angle represents closed gripper and jaws.  We maintain a scale to match the maximum opening of the gripper with the jaws.  The scale is hardware dependent and we can't clutch the gripper so this an *absolute* relation between the MTM gripper and the PSM jaws.
+
+### States
+
+
+* When the teleoperation pair is first enabled, the MTM will try to move to the same orientation as the PSM
+* If the operator applies too much force on the MTM and mis-aligns the MTM, the teleoperation will not start (the error threshold can be found in `mtsIntuitiveResearchKit.h`).  A message is displayed in the Qt console indicating that the user should release their grip.
+* When the operator uses the clutch to reposition their hands, the orientation on the MTM is locked so it will stay aligned to the PSM.
+* If there is a camera and the camera can move, since the PSM position is defined with respect to the camera, the MTM orientation will change.
+
+
+The current implementation for the PSM teleoperation simply computes the cartesian displacement of the MTM since tele-operation started and attempts to replicate the same motion (with scaling and optional orientation change) on the PSM side.  The know limitations of the current implementation are:
 * PSM's mechanical limits are not taken into account.  The teleoperation logic just sends a cartesian goal and doesn't check nor track if this position is reachable.
 * There is no force feedback on the MTM to reflect errors in position on the PSM side (e.g. joint limits, obstacles...).
 * The MTM doesn't fully take advantage of the extra degree of freedom to position the MTM arm away from the operator's hand (see issues [#25](/jhu-dvrk/sawIntuitiveResearchKit/issues/25) and [#56](/jhu-dvrk/sawIntuitiveResearchKit/issues/56)).
@@ -15,18 +35,8 @@ This being said, the two current components (PSM and ECM teleoperation) can be u
 * [Header file](/jhu-dvrk/sawIntuitiveResearchKit/blob/master/components/include/sawIntuitiveResearchKit/mtsTeleOperationPSM.h)
 * [Code file](/jhu-dvrk/sawIntuitiveResearchKit/blob/master/components/code/mtsTeleOperationPSM.cpp)
 
-### Behavior
 
-The current implementation primarily attempts to replicate the teleoperation transitions implemented on the Intuitive clinical systems.  The MTM motion (input) is divided in 3 components:
-* Position: the 3D position of the MTM is used to compute a *relative* translation applied to the PSM position.  Since it is relative, it can be scaled and clutched.
-* Orientation: the 3D orientation of the PSM with respect to camera should always match the orientation of MTM with respect to the display.  Therefore the orientation is *absolute* and there is technically no significant rotation to be applied to the MTM orientation to compute the PSM orientation.
-* Gripper and jaw angle: we expect a one-to-one relationship between the MTM gripper and the PSM jaws (if any on the instrument).
 
-Maintaining the orientation absolute is possible because the MTM wrist is motorized.  When the user is not driving the PSM (either they're not present or pressing the clutch pedal), the MTM orientation should match the PSM one.  When the user is actually tele operating ("following" or "follow mode"), it's the opposite: the PSM orientation should match the MTM one.
-* When the teleoperation pair is first enabled, the MTM will try to move to the same orientation as the PSM
-* If the operator applies too much force on the MTM and mis-aligns the MTM, the teleoperation will not start (the error threshold can be found in `mtsIntuitiveResearchKit.h`).  A message is displayed in the Qt console indicating that the user should release their grip.
-* When the operator uses the clutch to reposition their hands, the orientation on the MTM is locked so it will stay aligned to the PSM.
-* If there is a camera and the camera can move, since the PSM position is defined with respect to the camera, the MTM orientation will change.
 
 ### API
 
