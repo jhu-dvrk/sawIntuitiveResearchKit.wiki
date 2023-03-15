@@ -1,17 +1,23 @@
 # Introduction
 
-The dVRK teleoperation components (`mtsTeleOperationPSM` and `mtsTeleOperationECM`) are provided as examples of dVRK applications.  As much as we would like to have an implementation as good as the teleoperation provided by Intuitive Surgical on their clinical systems, this is not (yet) the case.
+The dVRK teleoperation components (`mtsTeleOperationPSM` and `mtsTeleOperationECM`) are provided as examples of dVRK applications.  As much as we would like to have an implementation as good as the teleoperation provided by Intuitive Surgical on their clinical systems, this is not (yet) the case.  If you need to write a new teleoperation logic or build upon the existing one, take a look at the [Application Development page](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Application-Development).
 
 ## PSM teleoperation
 
 ### Behavior
 
-The current implementation primarily attempts to mimic the teleoperation implemented on the Intuitive clinical systems. The MTM motion (input) is divided in 3 components:
+The current implementation primarily attempts to mimic the teleoperation implemented on the Intuitive Surgical Inc (ISI) clinical systems. The MTM motion (input) is divided in 3 components:
 * Position: the 3D position of the MTM is used to compute a *relative* translation applied to the PSM position.  Since it is relative, it can be scaled and clutched to compute the PSM position.
-* Orientation: the 3D orientation of the PSM with respect to camera should always match the orientation of MTM with respect to the display.  Therefore the orientation is *absolute* and there is technically no significant rotation to be applied to the MTM orientation to compute the PSM orientation (note that there is a rotation offset that we will describe later).  Maintaining the orientation absolute is possible because the MTM wrist is motorized.  When the user is not driving the PSM (either they're not present or pressing the clutch pedal), the MTM orientation should move to match the PSM one.  When the user is actually teleoperating ("following" or "follow mode"), it's the opposite: the PSM orientation should move to match the MTM one.
+* Orientation: the 3D orientation of the PSM with respect to camera should always match the orientation of MTM with respect to the surgeon's display.  Therefore the orientation is *absolute* and there is no rotation to be applied to the MTM orientation to compute the PSM orientation (note that there is a rotation offset that we will describe later).  Maintaining the orientation absolute is possible because the MTM wrist is motorized.  When the user is not driving the PSM (either they're not present or pressing the clutch pedal), the MTM orientation should move to match the PSM one.  When the user is actually teleoperating ("following" or "follow mode"), it's the opposite: the PSM orientation should move to match the MTM one.
 * Gripper and jaw angle: we expect a one-to-one relationship between the MTM gripper and the PSM jaws (if any on the instrument).  Ideally, a zero angle represents closed gripper and jaws.  We maintain a scale to match the maximum opening of the gripper with the jaws.  The scale is hardware dependent and we can't clutch the gripper so this an *absolute* relation between the MTM gripper and the PSM jaws.
 
 ### States
+
+The dVRK teleoperation component maintains an internal state corresponding to the different stages of teleoperation:
+* `DISABLED`: 
+* `SETTING_ARMS_STATE`:
+* `ALIGNING_MTM`:
+* `ENABLED`:
 
 
 * When the teleoperation pair is first enabled, the MTM will try to move to the same orientation as the PSM
@@ -27,7 +33,6 @@ The current implementation for the PSM teleoperation simply computes the cartesi
 
 This being said, the two current components (PSM and ECM teleoperation) can be used for simple tasks and as a basis for derived classes implementing user specific teleoperation logic (e.g. applying force feedback or haptic on MTMs).  Using the current implementations as base classes allows the programmers to focus on the teleoperation itself while all the state transitions can be inherited from the base class.
 
-## PSM teleoperation
 
 ### Code
 
@@ -35,22 +40,16 @@ This being said, the two current components (PSM and ECM teleoperation) can be u
 * [Header file](/jhu-dvrk/sawIntuitiveResearchKit/blob/master/components/include/sawIntuitiveResearchKit/mtsTeleOperationPSM.h)
 * [Code file](/jhu-dvrk/sawIntuitiveResearchKit/blob/master/components/code/mtsTeleOperationPSM.cpp)
 
-
-
-
 ### API
 
 In general, see [configuration parameters](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Configuration-File-Formats#teleoperation-components).
 
 * State:
   * The different states for the teleoperation components are defined in: [`mtsTeleOperationPSM.cpp`](/jhu-dvrk/sawIntuitiveResearchKit/blob/master/components/code/mtsTeleOperationPSM.cpp).
-  * ROS topics:
+  * ROS topics: `/MTMx-PSMx/operating_state`
 * Scale:
   * The scale can be set per teleoperation pair or for all teleoperation components simultaneously via the console.   For most applications it probably makes sense to control the scale via the console.
-  * ROS topics:
-* Orientation:
-  * The registration orientation matrix was initially provided so users could provide the rotation between the PSM reference frame and the MTM reference frame.  This rotation is applied to all MTM motions before being sent to the PSM.  It is not the recommended way to register the MTM and PSMs anymore.  Instead, we recommend to use the reference/base frame for all arms so their coordinate systems are properly aligned.  See [console configuration](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Configuration-File-Formats#base-frame)
-  * ROS topics:
+  * ROS topics: `/MTMx-PSMx/scale`, `/MTMx-PSMx/set_scale`
 * Ignoring jaws:
   * In some cases, it might be useful to not control the jaws (e.g. custom tools, tools with attached sensor over the jaws...).   When the user chooses to ignore the jaws, the teleoperation component will not try to match the jaws and gripper angles before engaging the follow mode.
   * Configuration parameter: `ignore-jaws`
@@ -87,6 +86,4 @@ While you’re changing the selected pairs, you should make sure your requests a
 
 ## ECM teleoperation
 
-### Behavior
-
-### API
+...
