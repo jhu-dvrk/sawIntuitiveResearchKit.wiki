@@ -103,4 +103,4 @@ The ROS component _dvrk_arm_from_ros_ can be treated as an example of alternate 
 
 Note: this can be a bit hard to debug since mismatch in topic names are not reported as opposed to dynamically loaded components.  You will likely need to use `rostopic list` and `rostopic info` to find all the existing topics and check which nodes subscribe and publish to them.
 
-You can find an example of dVRK console configuration file in https://github.com/dvrk-config/dvrk_config_jhu/blob/main/jhu-dVRK/console-MTML-PSM1_ROS-Teleop.json
+You can find an example of dVRK console configuration file in [https://github.com/dvrk-config/dvrk_config_jhu](https://github.com/dvrk-config/dvrk_config_jhu/blob/main/jhu-dVRK/console-MTML-PSM1_ROS-Teleop.json).
