@@ -19,13 +19,13 @@ The dVRK teleoperation component maintains an internal state corresponding to th
 * **`DISABLED`**: nothing to do, the teleoperation doesn't need to run
 * **`SETTING_ARMS_STATE`**: in this state the teleoperation tried to "enable" and "home" the two arms, MTM and PSM (`state_command("enable")` and `state_command("home")`) and monitors their operating states (`operating_state`).  If both arms are ready, the teleoperation component moves to the next state, **`ALIGNING_MTM`**.
 * **`ALIGNING_MTM`**: at the point both arms are ready.
-  * The first thing the teleoperation has to do is make sure the MTM orientation matches the PSM one.  The PSM orientation (from `PSM/setpoint_cp`) is used along with the current MTM position (`MTM/setpoint_cp`) to compute the desired pose for the MTM.  We use a `move` command (`MTM/move_cp`).
+  * The first thing the teleoperation has to do is make sure the MTM orientation matches the PSM one.  The PSM orientation (from `PSM/setpoint_cp`) is used along with the current MTM position (`MTM/measured_cp`) to compute the desired pose for the MTM.  We use a `move` command (`MTM/move_cp`).
   * Once the move command has been sent, the teleoperation component uses a set of criterions to decide if we can start teleoperation itself (i.e. go in follow mode).  If this conditions are not met, the dVRK console periodically sends warning telling the user what is wrong.
     1. The MTM must have moved to the desired orientation (`MTM/goal_cp`).  It happens mostly when the user applies too much torque on the wrist and doesn't allow the MTM to move toward the goal.  For this, we compare the orientation goal send previously with the actual MTM orientation (`MTM/measured_cp`).  The difference is converted to an axis/angle representation and we check the angle against a given threshold.
     1. The user must have their fingers on the MTM gripper.  There is no "presence" sensor so the teleoperation component checks the amount of motion on the last two MTM joints (roll and gripper) and compares this to a predefined set of thresholds (configurable in console.json).  The operator has to wiggle their fingers a small amount to signal that they're ready.
 * **`ENABLED`**: We're now in follow mode and the MTM motion will be used to control the PSM.  There are two different steps:
   * When the follow mode starts:
-    1. Both the MTM measured cartesian pose (`MTM/measured_cp` and PSM setpoint cartesian pose `PSM/measured_cp`) are saved as initial poses.
+    1. Both the MTM measured cartesian pose (`MTM/measured_cp` and PSM setpoint cartesian pose `PSM/setpoint_cp`) are saved as initial poses.
     1. The MTM is "freed" (`MTM/servo_cf(zero_wrench)`) and gravity compensation is turned on (`MTM/set_gravity_compensation(true)`).
   * Then, the following "math" is used at each iteration (by default, every millisecond):
     1. `new_mtm_measured_cp = MTM/measured_cp()`
