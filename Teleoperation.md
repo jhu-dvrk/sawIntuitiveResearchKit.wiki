@@ -38,8 +38,6 @@ The dVRK teleoperation component maintains an internal state corresponding to th
   * When the operator uses the clutch to reposition their hands, the orientation on the MTM is locked so it will stay aligned to the PSM.  The first 3 degrees of freedom of the MTM are "freed" (`MTM/servo_cf` and `MTM/use_gravity_compensation`).  The lock command is `lock_orientation`.  It's not a standard CRTK command.
   * When the operator releases the clutch, the teleoperation checks that the MTM orientation still matches the PSM orientation (win case the operator pushes too hard) but it skips the checks to confirm the operator has their fingers on the roll and gripper.
 
-### Gripper and jaws
-
 ### Rotation offset
 
 Ideally the orientation should remain absolute.  In practice the MTM orientation is never exactly equal to the PSM orientation due to floating point errors, mechanical errors and some effort applied by the operator.  The teleoperation is entering in follow mode when the error in orientation is under a certain threshold.  When the error is under that threshold, the teleoperation save the rotational error as a rotation offset.  This offset is then applied to the MTM orientation every time it is sent to the PSM.
@@ -47,6 +45,10 @@ Ideally the orientation should remain absolute.  In practice the MTM orientation
 When turning off `align_mtm` (see below), the orientation becomes relative and the rotation offset reflects the difference of orientation when the teleoperation enters the follow mode.
 
 The rotation offset is display in the Qt widget and published over ROS.
+
+### Gripper and jaws
+
+### Cartesian velocity
 
 ### Main limitations
 
