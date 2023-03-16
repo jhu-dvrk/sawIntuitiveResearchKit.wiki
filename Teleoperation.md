@@ -16,16 +16,37 @@ The current implementation primarily attempts to mimic the teleoperation impleme
 ### States
 
 The dVRK teleoperation component maintains an internal state corresponding to the different stages of teleoperation:
-* `DISABLED`: nothing to do, the teleoperation doesn't need to run
-* `SETTING_ARMS_STATE`: in this state the teleoperation tried to "enable" and "home" the two arms, MTM and PSM (`state_command`) and monitors their operating states (`operating_state`).  If both arms are ready, the teleoperation component moves to the next state, `ALIGNING_MTM`.
-* `ALIGNING_MTM`: at the point both arms are ready and the first thing the teleoperation has to do is make sure the MTM orientation matches the PSM one.  The PSM orientation (from `PSM/setpoint_cp`) is used along with the current MTM position (`MTM/setpoint_cp`) to compute the desired pose for the MTM.  We use a `move` command
-* `ENABLED`:
-* Clutch: 
+* **`DISABLED`**: nothing to do, the teleoperation doesn't need to run
+* **`SETTING_ARMS_STATE`**: in this state the teleoperation tried to "enable" and "home" the two arms, MTM and PSM (`state_command("enable")` and `state_command("home")`) and monitors their operating states (`operating_state`).  If both arms are ready, the teleoperation component moves to the next state, **`ALIGNING_MTM`**.
+* **`ALIGNING_MTM`**: at the point both arms are ready.
+  * The first thing the teleoperation has to do is make sure the MTM orientation matches the PSM one.  The PSM orientation (from `PSM/setpoint_cp`) is used along with the current MTM position (`MTM/setpoint_cp`) to compute the desired pose for the MTM.  We use a `move` command (`MTM/move_cp`).
+  * Once the move command has been sent, the teleoperation component uses a set of criterions to decide if we can start teleoperation itself (i.e. go in follow mode).  If this conditions are not met, the dVRK console periodically sends warning telling the user what is wrong.
+    1. The MTM must have moved to the desired orientation (`MTM/goal_cp`).  It happens mostly when the user applies too much torque on the wrist and doesn't allow the MTM to move toward the goal.  For this, we compare the orientation goal send previously with the actual MTM orientation (`MTM/measured_cp`).  The difference is converted to an axis/angle representation and we check the angle against a given threshold.
+    1. The user must have their fingers on the MTM gripper.  There is no "presence" sensor so the teleoperation component checks the amount of motion on the last two MTM joints (roll and gripper) and compares this to a predefined set of thresholds (configurable in console.json).  The operator has to wiggle their fingers a small amount to signal that they're ready.
+* **`ENABLED`**: We're now in follow mode and the MTM motion will be used to control the PSM.  There are two different steps:
+  * When the follow mode starts:
+    1. Both the MTM measured cartesian pose (`MTM/measured_cp` and PSM setpoint cartesian pose `PSM/measured_cp`) are saved as initial poses.
+    1. The MTM is "freed" (`MTM/servo_cf(zero_wrench)`) and gravity compensation is turned on (`MTM/set_gravity_compensation(true)`).
+  * Then, the following "math" is used at each iteration (by default, every millisecond):
+    1. `new_mtm_measured_cp = MTM/measured_cp()`
+    1. `psm_servo_cp.orientation = new_mtm_measured_cp.orientation`
+    1. `mtm_translation = new_mtm_measured_cp.position - initial_mtm_measured_cp.position`
+    1. `psm_servo_cp.position = scale * mtm_translation + initial_psm_setpoint_cp.position`
+    1. And finally send to PSM: `PSM/servo_cp(psm_servo_cp)`
+  * We can see from the steps above that this is a unilateral teleoperation since at no point it checks on the PSM pose (neither `measured` nor `setpoint` once the teleoperation has started.
+* **Clutch**: 
+  * When the operator uses the clutch to reposition their hands, the orientation on the MTM is locked so it will stay aligned to the PSM.  The first 3 degrees of freedom of the MTM are "freed" (`MTM/servo_cf` and `MTM/use_gravity_compensation`).  The lock command is `lock_orientation`.  It's not a standard CRTK command.
+  * When the operator releases the clutch, the teleoperation checks that the MTM orientation still matches the PSM orientation (win case the operator pushes too hard) but it skips the checks to confirm the operator has their fingers on the roll and gripper.
 
+### Gripper and jaws
 
-* If the operator applies too much force on the MTM and mis-aligns the MTM, the teleoperation will not start (the error threshold can be found in `mtsIntuitiveResearchKit.h`).  A message is displayed in the Qt console indicating that the user should release their grip.
-* When the operator uses the clutch to reposition their hands, the orientation on the MTM is locked so it will stay aligned to the PSM.
-* If there is a camera and the camera can move, since the PSM position is defined with respect to the camera, the MTM orientation will change.
+### Rotation offset
+
+Ideally the orientation should remain absolute.  In practice the MTM orientation is never exactly equal to the PSM orientation due to floating point errors, mechanical errors and some effort applied by the operator.  The teleoperation is entering in follow mode when the error in orientation is under a certain threshold.  When the error is under that threshold, the teleoperation save the rotational error as a rotation offset.  This offset is then applied to the MTM orientation every time it is sent to the PSM.
+
+When turning off `align_mtm` (see below), the orientation becomes relative and the rotation offset reflects the difference of orientation when the teleoperation enters the follow mode.
+
+The rotation offset is display in the Qt widget and published over ROS.
 
 ### Main limitations
 
@@ -46,21 +67,32 @@ In general, see [configuration parameters (2.1)](https://dvrk.lcsr.jhu.edu/docum
 
 * State:
   * The different states for the teleoperation components are defined in: [`mtsTeleOperationPSM.cpp`](/jhu-dvrk/sawIntuitiveResearchKit/blob/master/components/code/mtsTeleOperationPSM.cpp).
+  * Widget: yes
   * ROS topics: `MTMx_PSMy/operating_state`, `MTMx_PSMy/state_command`
 * Scale:
   * The scale can be set per teleoperation pair or for all teleoperation components simultaneously via the console.   For most applications it probably makes sense to control the scale via the console.
+  * Configuration parameter: `scale`
+  * Widget: yes
   * ROS topics: `MTMx_PSMy/scale`, `MTMx_PSMy/set_scale`
 * Ignoring jaws:
   * In some cases, it might be useful to not control the jaws (e.g. custom tools, tools with attached sensor over the jaws...).   When the user chooses to ignore the jaws, the teleoperation component will not try to match the jaws and gripper angles before engaging the follow mode.
   * Configuration parameter: `ignore-jaws`
+  * Widget: no
+  * ROS: no
 * Lock translation:
   * This setting allows to lock the translation.  In this mode, the translation part of the MTM motion is ignored, the orientation is sent to the PSM.
+  * Configuration parameter: `translation-locked`
+  * Widget: yes
   * ROS topics: `MTMx_PSMy/lock_translation` (`std_msgs::Bool`)
 * Lock rotation:
   * This setting allows to lock the rotation.  In this mode, the orientation part of the MTM motion is ignored, the translation is sent to the PSM.  Furthermore the MTM rotation is locked (wrist).
+  * Configuration parameter: `rotation-locked`
+  * Widget: yes
   * ROS topics: `MTMx_PSMy/lock_orientation` (`std_msgs::Bool`)
 * Align MTM:
   * This setting allows to disable/enable the absolute orientation.  When set to true, the teleoperation tries to align the MTM orientation to the PSM orientation (default on dVRK and and da Vinci clinical system).  When set to false, it allows *relative* orientation between the MTM and PSM.  This allows to clutch the orientation and can be used if the input devices doesn't have a large rotational space (e.g. when using a Phantom Omni as an alternate MTM). 
+  * Configuration parameter: `mtm-align`
+  * Widget: yes
   * ROS topics: `MTMx_PSMy/align_mtm` (`std_msgs::Bool`)
 
 ### Selecting teleoperation pairs
