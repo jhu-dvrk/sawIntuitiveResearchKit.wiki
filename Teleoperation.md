@@ -1,6 +1,8 @@
 # Introduction
 
-The dVRK teleoperation components (`mtsTeleOperationPSM` and `mtsTeleOperationECM`) are provided as examples of dVRK applications.  As much as we would like to have an implementation as good as the teleoperation provided by Intuitive Surgical on their clinical systems, this is not (yet) the case.  If you need to write a new teleoperation logic or build upon the existing one, take a look at the [Application Development page](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Application-Development).
+The dVRK teleoperation components (`mtsTeleOperationPSM` and `mtsTeleOperationECM`) are provided as examples of dVRK applications.  As much as we would like to have an implementation as good as the teleoperation provided by Intuitive Surgical on their clinical systems, this is not (yet) the case.
+
+If you need to write a new teleoperation logic or build upon the existing one, take a look at the [Application Development page](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Application-Development).  Using the current implementations as base classes will allow you to focus on the teleoperation itself while all the state transitions can be inherited from the base class but you can also write one from scratch.
 
 ## PSM teleoperation
 
@@ -14,24 +16,22 @@ The current implementation primarily attempts to mimic the teleoperation impleme
 ### States
 
 The dVRK teleoperation component maintains an internal state corresponding to the different stages of teleoperation:
-* `DISABLED`: 
-* `SETTING_ARMS_STATE`:
-* `ALIGNING_MTM`:
+* `DISABLED`: nothing to do, the teleoperation doesn't need to run
+* `SETTING_ARMS_STATE`: in this state the teleoperation tried to "enable" and "home" the two arms, MTM and PSM (`state_command`) and monitors their operating states (`operating_state`).  If both arms are ready, the teleoperation component moves to the next state, `ALIGNING_MTM`.
+* `ALIGNING_MTM`: at the point both arms are ready and the first thing the teleoperation has to do is make sure the MTM orientation matches the PSM one.  The PSM orientation (from `PSM/setpoint_cp`) is used along with the current MTM position (`MTM/setpoint_cp`) to compute the desired pose for the MTM.  We use a `move` command
 * `ENABLED`:
+* Clutch: 
 
 
-* When the teleoperation pair is first enabled, the MTM will try to move to the same orientation as the PSM
 * If the operator applies too much force on the MTM and mis-aligns the MTM, the teleoperation will not start (the error threshold can be found in `mtsIntuitiveResearchKit.h`).  A message is displayed in the Qt console indicating that the user should release their grip.
 * When the operator uses the clutch to reposition their hands, the orientation on the MTM is locked so it will stay aligned to the PSM.
 * If there is a camera and the camera can move, since the PSM position is defined with respect to the camera, the MTM orientation will change.
 
+### Main limitations
 
-The current implementation for the PSM teleoperation simply computes the cartesian displacement of the MTM since tele-operation started and attempts to replicate the same motion (with scaling and optional orientation change) on the PSM side.  The know limitations of the current implementation are:
-* PSM's mechanical limits are not taken into account.  The teleoperation logic just sends a cartesian goal and doesn't check nor track if this position is reachable.
+* PSM's mechanical limits are not taken into account.  The teleoperation logic just sends a cartesian goal and doesn't check nor track if this position is reachable.  This leads to unexpected motion and PID tracking errors on the PSM when operating past the joint limits.
 * There is no force feedback on the MTM to reflect errors in position on the PSM side (e.g. joint limits, obstacles...).
 * The MTM doesn't fully take advantage of the extra degree of freedom to position the MTM arm away from the operator's hand (see issues [#25](/jhu-dvrk/sawIntuitiveResearchKit/issues/25) and [#56](/jhu-dvrk/sawIntuitiveResearchKit/issues/56)).
-
-This being said, the two current components (PSM and ECM teleoperation) can be used for simple tasks and as a basis for derived classes implementing user specific teleoperation logic (e.g. applying force feedback or haptic on MTMs).  Using the current implementations as base classes allows the programmers to focus on the teleoperation itself while all the state transitions can be inherited from the base class.
 
 
 ### Code
@@ -42,22 +42,26 @@ This being said, the two current components (PSM and ECM teleoperation) can be u
 
 ### API
 
-In general, see [configuration parameters](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Configuration-File-Formats#teleoperation-components).
+In general, see [configuration parameters (2.1)](https://dvrk.lcsr.jhu.edu/documentation/schemas/v2.1/dvrk-console.html#psm-teleops_items_configure-parameter).
 
 * State:
   * The different states for the teleoperation components are defined in: [`mtsTeleOperationPSM.cpp`](/jhu-dvrk/sawIntuitiveResearchKit/blob/master/components/code/mtsTeleOperationPSM.cpp).
-  * ROS topics: `/MTMx-PSMx/operating_state`
+  * ROS topics: `MTMx_PSMy/operating_state`, `MTMx_PSMy/state_command`
 * Scale:
   * The scale can be set per teleoperation pair or for all teleoperation components simultaneously via the console.   For most applications it probably makes sense to control the scale via the console.
-  * ROS topics: `/MTMx-PSMx/scale`, `/MTMx-PSMx/set_scale`
+  * ROS topics: `MTMx_PSMy/scale`, `MTMx_PSMy/set_scale`
 * Ignoring jaws:
   * In some cases, it might be useful to not control the jaws (e.g. custom tools, tools with attached sensor over the jaws...).   When the user chooses to ignore the jaws, the teleoperation component will not try to match the jaws and gripper angles before engaging the follow mode.
   * Configuration parameter: `ignore-jaws`
 * Lock translation:
-  * This setting allows to lock the translation.  In this mode, the translation part of the MTM motion is ignored, the orientation is sent to the PSM.  Furthermore the MTM position is locked (first 3 degrees of freedom).
-  * ROS topics:
-* Lock orientation:
+  * This setting allows to lock the translation.  In this mode, the translation part of the MTM motion is ignored, the orientation is sent to the PSM.
+  * ROS topics: `MTMx_PSMy/lock_translation` (`std_msgs::Bool`)
+* Lock rotation:
+  * This setting allows to lock the rotation.  In this mode, the orientation part of the MTM motion is ignored, the translation is sent to the PSM.  Furthermore the MTM rotation is locked (wrist).
+  * ROS topics: `MTMx_PSMy/lock_orientation` (`std_msgs::Bool`)
 * Align MTM:
+  * This setting allows to disable/enable the absolute orientation.  When set to true, the teleoperation tries to align the MTM orientation to the PSM orientation (default on dVRK and and da Vinci clinical system).  When set to false, it allows *relative* orientation between the MTM and PSM.  This allows to clutch the orientation and can be used if the input devices doesn't have a large rotational space (e.g. when using a Phantom Omni as an alternate MTM). 
+  * ROS topics: `MTMx_PSMy/align_mtm` (`std_msgs::Bool`)
 
 ### Selecting teleoperation pairs
 
