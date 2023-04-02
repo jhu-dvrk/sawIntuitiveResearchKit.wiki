@@ -41,6 +41,7 @@ vcs import --input https://raw.githubusercontent.com/jhu-dvrk/dvrk_robot_ros2/ma
 
 Compile using `colcon`:
 ```sh
+cd ~/ros2_ws
 colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
 source ~/ros2_ws/install/setup.bash
 ```
