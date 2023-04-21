@@ -29,3 +29,7 @@ Start `bluetoothctl`.  When using `bluetoothctl` shell, note that autocomplete w
 * `read` should return the binary result as well as the human readable string.  You can repeat this command multiple times or you can use `notify on` and `notify off` to get new values automatically
 * `back` to get back to previous menu
 * `disconnect 68:7E:57:32:FD:63` to disconnect
+
+### Firmware
+
+See https://github.com/jhu-dvrk/dESSJ-firmware
