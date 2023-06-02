@@ -92,10 +92,10 @@ For this procedure we will use the [sawRobotIO1394QtConsole](/jhu-dvrk/sawIntuit
 ![sawRobotIO1394QtConsole with brakes](/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/gui/dvrk-gui-ecm-console.png)
 
 1. The first step is to determine the `ReleaseCurrent`.
-   * In the XML file, set all the `ReleasedCurrent` (NOTE: **releaseD** current) to zero and the `ReleaseTime` to 60 seconds.  Start from a low value for the 3 `ReleaseCurrent` values (~0.1 for 100 mA).
+   * In the XML file, set all the `ReleasedCurrent` (NOTE: **releaseD** current) to zero and the `ReleaseTime` to 10 seconds.  Start from a low value for the 3 `ReleaseCurrent` values (~0.1 for 100 mA).
    * Start the `sawRobotIO1394QtConsole` and `Enable All` to power the actuators and brakes.
-   * Press the `Release` button for the brakes.  You should see the requested current move to the value set in the XML file and a current feedback close to it.  After 60 seconds (or whatever `ReleaseTime` you've set in the XML file), current should go back to `ReleasedCurrent` value (i.e. 0 for now).
-   * During these 60 seconds, try to move the ECM, joint by joint.  If you stand close to the arm, you should even hear a click if the brakes get released.
+   * Press the `Release` button for the brakes.  You should see the requested current move to the value set in the XML file and a current feedback close to it.  After 10 seconds (or whatever `ReleaseTime` you've set in the XML file), current should go back to `ReleasedCurrent` value (i.e. 0 for now).
+   * During these 10 seconds, try to move the ECM, joint by joint.  If you stand close to the arm, you should even hear a click if the brakes get released.
    * If a given brake is not released, quit the application, increase the value of `ReleaseCurrent` (and `MaximumCurrent`) for the corresponding joint in the XML file and try again.
    * You can increase the requested current to an extent, i.e. the hardware is limited by the power supply so make sure you always check the current feedback.  If the current feedback doesn't increase as you're increasing the requested current (and software maximum current), it means that you have reach the maximum possible with your power supply.
 
@@ -114,6 +114,8 @@ We are not totally sure how much variability there is between systems.  In order
 | PU  |0.250|2.0  |0.130|0.180|2.0  |0.100|1.100|2.0  |0.200|
  
 **Important note for older dVRK controllers:** We found that the power requirements are close to the maximum amount of power a 24V power supply can deliver.  There is some variability between different systems and brakes so you might need to upgrade the power supply to 36V in the controller enclosure.  To check if you have reached the maximum deliverable power, keep an eye on the current feedback.  These values should be close to the required current.  If the current feedback seems to plateau while you increase the requested current, you'll likely need to upgrade your power supply.
+
+**Maximum values:** Based on specification sheets that we believe correspond to the solenoid used for the 3rd brake (insertion) on the Classic and S/Si ECMs, we should not exceed 13W for 7 seconds or 1.3W for continuous drive.  That would translate to 1.48A for the `ReleaseCurrent` and 0.465A for the `ReleasedCurrent`.
 
 ## dMIB modification for setup joints switch
 
