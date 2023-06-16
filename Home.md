@@ -39,10 +39,11 @@ For posters and videos, please include the [dVRK logo](https://github.com/jhu-dv
 * [Videos](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Videos) of the dVRK in action
 * [Publications](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Publications)
 * Resources:
-  * Intuitive Surgical hardware wiki: http://research.intusurg.com/dvrk
   * Intuitive Foundation: http://www.intuitive-foundation.org/dvrk/ (includes online applications to get retired da Vinci components from Intuitive Surgical)
-  * Private Slack channel JHU dVRK: https://jhudvrk.slack.com/
-  * Private Google group: https://groups.google.com/d/forum/research-kit-for-davinci and research-kit-for-davinci@googlegroups.com (**for dVRK users only**; use the Google group web page to request membership, don't forget to mention your group/university so the group admin can identify you)
+  * github discussions: https://github.com/jhu-dvrk/sawIntuitiveResearchKit/discussions
+  * Private Google group: https://groups.google.com/d/forum/research-kit-for-davinci and research-kit-for-davinci@googlegroups.com (**for dVRK owners only**; use the Google group web page to request membership, don't forget to mention your group/university so the group admin can identify you)
+  * Private Intuitive Surgical hardware wiki: http://research.intusurg.com/dvrk (**for dVRK owners only**)
+  * Private Slack channel JHU dVRK: https://jhudvrk.slack.com/ (deprecated)
   * *cisst* libraries: http://github.com/jhu-cisst/cisst/wiki
   * Johns Hopkins University Mechatronics: http://jhu-cisst.github.io/mechatronics
   * List of all JHU LCSR Software: http://jhu-lcsr.github.io/software/
@@ -58,7 +59,6 @@ The software applications use some or all of the following [cisst](https://githu
 Github build status:
 * ROS 1: ![Ubuntu 20.04 ROS Noetic](https://github.com/jhu-dvrk/dvrk-github-workflow/workflows/Ubuntu%2020.04%20ROS%20Noetic/badge.svg) ![macOS 10.15](https://github.com/jhu-dvrk/dvrk-github-workflow/workflows/macOS%2010.15/badge.svg)
 * ROS 2: ![Ubuntu 20.04 ROS Galactiic](https://github.com/jhu-dvrk/dvrk-github-workflow/workflows/Ubuntu%2020.04%20ROS%20Galactic/badge.svg) [![Ubuntu 22.04 ROS Humble](https://github.com/jhu-dvrk/dvrk-github-workflow/actions/workflows/ubuntu-22-04-ros-humble.yaml/badge.svg)](https://github.com/jhu-dvrk/dvrk-github-workflow/actions/workflows/ubuntu-22-04-ros-humble.yaml)
-
 
 The core components are written in C++ and can be compiled on most OSs (Linux, Windows, MacOS).  Before the release of the dVRK software 2.0 and firmware 7, FireWire (more specifically `libraw1394`) was required to communicate with the dVRK controllers so it made little or no sense to compile on dVRK on anything but Linux.  We now support UDP over Ethernet Link Local so it is now possible to control the dVRK using Windows or MacOS. This being said, we rely heavily on ROS for most applications so it makes a lot more sense to keep using Linux and more specifically Ubuntu.
 
