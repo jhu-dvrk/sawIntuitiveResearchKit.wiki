@@ -99,8 +99,8 @@ Several groups have developed software modules that integrate with the dVRK and 
 
 ## Firmware
 
-Firmware version 6 or 7 is now required (dVRK 2.0+), please upgrade your firmware to 7 unless you want to use the software versions 1.7.x and 2.x simultaneously.  Version 7 adds support for Ethernet/UDP for [FPGA 2+](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/Board-Versions) and many [other changes](https://github.com/jhu-cisst/mechatronics-firmware/compare/Rev6...Rev7). See
-https://github.com/jhu-cisst/mechatronics-firmware/wiki/FPGA-Program for step-by-step instructions to upgrade your firmware.
+Firmware version 6, 7 or 8 is now required (dVRK 2.0+), please upgrade your firmware to 7 or 8 unless you want to use the software versions 1.7.x and 2.x simultaneously.  Version 7 adds support for Ethernet/UDP for [FPGA 2+](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/Board-Versions) and many [other changes](https://github.com/jhu-cisst/mechatronics-firmware/compare/Rev6...Rev7). Version 8 adds support for [FPGA 3+](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/Board-Versions) and for other controllers (DQLA and DRAC in addition to QLA).
+See https://github.com/jhu-cisst/mechatronics-firmware/wiki/FPGA-Program for step-by-step instructions to upgrade your firmware.
 
 ## Software
 
