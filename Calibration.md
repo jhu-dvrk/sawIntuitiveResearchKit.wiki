@@ -163,8 +163,8 @@ For the calibration procedure, we use the fully opened position and the closed-b
 The gripper calibration program uses the same parameters as the current calibration program.  A typical run looks like:
 
    ```
-  > sawIntuitiveResearchKitGripperCalibration -c sawRobotIO1394-MTML-00000.xml 
-  Configuration file: sawRobotIO1394-MTML-00000.xml
+  > sawIntuitiveResearchKitGripperCalibration -c sawRobotIO1394-MTML-gripper-00000.xml 
+  Configuration file: sawRobotIO1394-MTML-gripper-00000.xml
   Port: 0
   Make sure:
    - your computer is connected to the firewire controller.
@@ -195,9 +195,9 @@ The gripper calibration program uses the same parameters as the current calibrat
   NOTE: It is very important to not close the gripper all the way; stop when you feel some resistance from the second spring.
   + indicates a new maximum, - indicates a new minimum.
   Press any key to stop collecting data.
-  +-+++++----++++++++++-----------------------------------------------------------------------------------------------------------
-  --------------------------------------------------------------------------------------------------------------------------------
-  ----------------------------------------------------------------------------------------------------
+
+   Counter:   394, range: [   22.256 -   29.272 ]
+ 
   Status: found range [64.5983, 89.7076] degrees using 12210 samples.
 
   Do you want to update the config file with these values? [Y/y]
