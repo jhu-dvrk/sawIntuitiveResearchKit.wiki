@@ -2,14 +2,19 @@ Tentative TOC for future read the doc dVRK
 
 * Introduction
   * What is it?
+  * How to get it?
+  * Disclaimers
   * Groups
-  * How to get it
   * How to use this manual
-    If you have the hardware setup, go to...  If you have the PC and config files, go to...
+    If you have the hardware setup, go to...  If you have the PC and config files, go to...  Label section as "reference" or "user guide"
 
-* Hardware Standard
+* Hardware Standard (reference)
+  * Introduction
+    * History
+    * Overall components, console, video rack, patient cart
+    * Most electronics in console
   * PSM
-    * Arm
+    * Arm, description, buttons
     * Adapter
     * Cannula holder
   * ECM
@@ -23,29 +28,33 @@ Tentative TOC for future read the doc dVRK
     * Focus controller
     * Head sensor
 
-* Hardware Si
+* Hardware Si (reference)
   * See standard for layout
 
-* dVRK Standard Controllers
+* dVRK Standard Controllers (reference)
   * Introduction
-    Controller is IO + linear amps for 8 dofs 
+    Controller is IO + linear amps for 8 dofs
+    Use of FireWire and Ethernet
   * Hardware description
-    * FPGA + dMIB + dSIB
+    * QLA
+    * FPGA + board ID
+    * dMIB + dSIB
   * Revisions
     * Dallas chip
     * QLA1 vs DQLA
 
-* dVRK Si Controllers
+* dVRK Si Controllers (reference)
   * Introduction
     * vs Standard, uses IO from ESPM + LVDS + PWM amps
     * For each subsection, specify audience (user, software developer, hardware debug...)
   * dRAC
+  * FPGA, link to Standard Controllers
   * ESPM programmer
   * dESSJ
     Hardware description + links
-  * dSIB-Si
+  * dSIB-Si, adapter + brake controllers
     
-* Hardware setup for the dVRK
+* Hardware setup for the dVRK (user guide)
   * E-stop
     * Normal setup
     * Upgrading older controllers
@@ -112,7 +121,7 @@ Tentative TOC for future read the doc dVRK
     * dvrk-reset-teleoperation
 
 * Application development
-  * Core components
+  * Core components details
   * Options (using mts or ROS...)
   * ROS interfaces API description
 
@@ -126,3 +135,6 @@ Tentative TOC for future read the doc dVRK
     * Software to use?
   * Console
     * ?
+  * Calibration
+    * 3D 
+    * Hand-eye
