@@ -8,7 +8,7 @@ Tentative TOC for future read the doc dVRK
   * How to use this manual
     If you have the hardware setup, go to...  If you have the PC and config files, go to...  Label section as "reference" or "user guide"
 
-* Hardware Standard (reference)
+* Mechanical Hardware Standard (reference)
   * Introduction
     * History
     * Overall components, console, video rack, patient cart
@@ -28,7 +28,7 @@ Tentative TOC for future read the doc dVRK
     * Focus controller
     * Head sensor
 
-* Hardware Si (reference)
+* Mechanical Hardware Si (reference)
   * See standard for layout
 
 * dVRK Standard Controllers (reference)
@@ -75,7 +75,7 @@ Tentative TOC for future read the doc dVRK
     Describe physical connection, ref to later section to test connection
   * Video
 
-* Firmwares
+* Firmwares -- move this later
   * FPGA 1 and 2
   * FPGA 3
   * ESPM
@@ -89,6 +89,7 @@ Tentative TOC for future read the doc dVRK
     * ROS1
     * ROS2
     * Just AmpIO
+    * Just CMake?
 
 * Testing communication
   * OS setup (udev rules, link-local...)
@@ -96,7 +97,7 @@ Tentative TOC for future read the doc dVRK
   * Eth
 
 * Configuration files
-  * Shared configuration files vs 
+  * Shared configuration files vs system-specific
   * IO
     * Introduction
     * Create
@@ -120,7 +121,7 @@ Tentative TOC for future read the doc dVRK
     * dvrk-remove-logs
     * dvrk-reset-teleoperation
 
-* Application development
+* Application development (Programmer Guide)
   * Core components details
   * Options (using mts or ROS...)
   * ROS interfaces API description
