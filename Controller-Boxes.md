@@ -21,21 +21,23 @@ For all acronyms see [FAQ](/jhu-dvrk/sawIntuitiveResearchKit/wiki/FAQ).
 
 # da Vinci Classic Active Arm Controllers (MTM, PSM, ECM)
 
-Each da Vinci arm (MTM, PSM, ECM) is controlled by a single box, shown below. A similar controller box is used for the Setup Joint controller (see below).  The controllers are built around 2 QLA/FPGA stacks.  They are designed to interface with the da Vinci Classic (first generation) active arms, both on the patient and surgeon's side.  They provide inputs for the potentiometers and encoders as well as miscellaneous digital IOs (foot pedals, buttons...).  For motor control they use linear amplifiers with current feedback.  All controllers come with FireWire interfaces so they can be daisy chained and communicate with a computer.  Later controllers came with an Ethernet adapter (supported with firmware 7+ and software 2+).  See also [controller versions](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Board-Versions). 
+Each da Vinci arm (MTM, PSM, ECM) is controlled by a single box, shown below. A similar controller box is used for the Setup Joint controller (see below).  There are three major versions of controller, based on the FPGA version used (V1, V2 or V3). This section documents the V1 and V2 controllers; documentation for the V3 controllers is forthcoming.
+
+The V1 and V2 controllers are built around 2 QLA/FPGA stacks.  They are designed to interface with the da Vinci Classic (first generation) active arms, both on the patient and surgeon's side.  They provide inputs for the potentiometers and encoders as well as miscellaneous digital IOs (foot pedals, buttons...).  For motor control they use linear amplifiers with current feedback.  All controllers come with FireWire interfaces so they can be daisy chained and communicate with a computer.  The V2 controllers also come with an Ethernet adapter (supported by Firmware Rev 7+ and Software V2+).  See also [controller versions](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Board-Versions). 
 
 ## Exterior Connectors
 
 * One AC power connector, with on/off switch
 * One 156-pin connector (for the MTM, PSM, or ECM)
 * Two FireWire connectors
-* Two Ethernet connectors (later versions)
+* Two Ethernet connectors (V2 controllers)
 * One or two 4 or 5-pin safety chain connectors (depending on version); see [ESTOP page](/jhu-dvrk/sawIntuitiveResearchKit/wiki/ESTOP)
 * One DB15 footpedal connector; see [dMIB I/O page](/jhu-dvrk/sawIntuitiveResearchKit/wiki/dMIB-IOs)
 * Seven HD15 expansion connectors and one HD26 expansion connector; see [dMIB I/O page](/jhu-dvrk/sawIntuitiveResearchKit/wiki/dMIB-IOs)
 
 ## Internal Components
 
-Internally, each controller box contains two FPGA/QLA board sets, one dMIB (da Vinci Manipulator Interface Board), LED boards, power supplies and relays.
+Internally, each V1 or V2 controller box contains two FPGA/QLA board sets, one dMIB (da Vinci Manipulator Interface Board), LED boards, power supplies and relays.
 
   ![Controller layout](/jhu-dvrk/sawIntuitiveResearchKit/wiki/controller-layout.jpg)
 
