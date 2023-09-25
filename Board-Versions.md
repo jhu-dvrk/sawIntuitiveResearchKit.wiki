@@ -23,11 +23,11 @@ All controllers come with FireWire adapters.  Ethernet adapters were introduced 
 | CA8   | 2020 | 2.1  | 6547 | 1.4b | 6557 | F    |
 | CA9   | 2023 | 3.1  | 7589 | 1.6  | 7561 | F    |
 
-# dVRK S Arm controllers
+# dVRK-Si Arm controllers
 
 | Build | Year | FPGA | S/N  | dRAC  | S/N  | 
 | ----- | ---- | ---- | ---- | ----  | ---  |
-| SA1   | 2022 | 1.5  | xxxx | x.x   | xxxx |
+| SA1   | 2023 | 3.1  | 7589 | 3.3   | 7565 |
 
 # dVRK Classic SUJ controllers
 
