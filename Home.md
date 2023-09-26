@@ -5,6 +5,7 @@
       * [Community](#community)
       * [Core Software](#core-software)
       * [Software Ecosystem](#software-ecosystem)
+      * [Hardware Ecosystem](#hardware-ecosystem)
    * [Updates](#updates)
       * [Firmware](#firmware)
       * [Software](#software)
@@ -94,6 +95,17 @@ Several groups have developed software modules that integrate with the dVRK and 
 ### Computer Vision - TBD
 * Instrument tracking
 * Stereo reconstruction
+
+## Hardware Ecosystem
+
+Several groups have developed hardware components that integrate with the dVRK and may be useful to others in the community.
+
+### Force Sensors
+
+* [Instrument force sensor](https://github.com/enhanced-telerobotics/RMIS_force_sensor/) - Force sensor for instrument, described [here](https://www.mdpi.com/1424-8220/23/11/5230), developed at Stanford University.
+
+* [MTM force sensor](https://bitbucket.org/RoboticsControlLab/davincimtmforcesensor/src/master/) - Force sensor for MTM, described [here](https://doi.org/10.1109/LRA.2020.2970944), developed at University of British Columbia.
+
 
 # Updates
 
