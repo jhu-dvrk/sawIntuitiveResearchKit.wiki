@@ -1,8 +1,10 @@
-# 2023 PI meeting
+# 2023 PI meetings
 
-Held online on January 25 2023.
+* Held online on September 26 2023.
+  * [PowerPoint presentation](https://dvrk.lcsr.jhu.edu/downloads/presentations/dVRK-Update-Sept-2023.pptx)
 
-* [PowerPoint presentation](https://dvrk.lcsr.jhu.edu/downloads/presentations/dVRK-Update-Jan-2023.pptx)
+* Held online on January 25 2023.
+  * [PowerPoint presentation](https://dvrk.lcsr.jhu.edu/downloads/presentations/dVRK-Update-Jan-2023.pptx)
 
 # 2022 PI meeting
 
