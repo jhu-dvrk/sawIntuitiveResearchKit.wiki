@@ -16,12 +16,20 @@ Sample files with nominal values are in the [share sub-directory](/jhu-dvrk/sawI
 
 For a specific da Vinci manipulator, Intuitive Surgical provides manipulator-specific calibration data in a `cal` file.  The sample files in the repository can be used to get started but the calibrations values are quite different between systems so it is important to generate a configuration file per arm using the `cal` file provided by Intuitive Surgical.  We provide a MATLAB-based GUI to read the `cal` file and generate the corresponding XML file.
 
+## Up to version 2.1
+
 To start the config generator, open Matlab and then type:
 ```
 >> cd ~/catkin_ws/src/cisst-saw/sawIntuitiveResearchKit/share/
 >> configGUI
 ```
 The previous example assumes you are building the code with [ROS/catkin python tool](/jhu-dvrk/sawIntuitiveResearchKit/wiki/CatkinBuild).  The first command will differ if you checked out the cisst/SAW code in a different directory (i.e. not `~/catkin/src`).  You can also browse through your directories using the `Current Folder` panel in Matlab.  Once you're in the `sawIntuitiveResearchKit/share` folder, right click on `configGUI.m` and select `Run`.  Do not open the `configGUI.fig` file.
+
+## Version 2.2 and higher
+
+You should use the Python based application `dvrk-config-generator.py`.   The script should be in your path after your build and source your `devel/setup.bash` (ROS 1) or `install/setup.bash` (ROS 2).  The script requires two new settings:
+* generation: either Classic or Si
+* hardware: this depends on the controllers you have.  All controllers for Classic arms delivered before 2022 are `QLA1` based.  All controllers for Classic arms delivered after 2022 are `DQLA` based.  All controllers for Si arms (PSMs and ECMs) are `dRAC` based.  The hardware type should match the output of `qladisp`.
 
 ## Default Board IDs
 
@@ -32,6 +40,7 @@ We strongly recommend to use the following mapping for the board IDs and control
 | Board ID 1 | 0    | 2    | 4   | 6    | 8    | 10 (A) | 12 (C) |
 | Board ID 2 | 1    | 3    | 5   | 7    | 9    | 11 (B) |        |
 
+For Si Arms and DQLA based controllers, we only use the ID of the first board.  For example, Si PSM uses the single board ID 6.
 
 ## How to generate XML configuration file
 
