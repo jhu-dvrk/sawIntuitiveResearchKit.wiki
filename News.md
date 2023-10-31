@@ -1,3 +1,4 @@
+* _October 2023_: [Happy Halloween!!](/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/general/HalloweenJHU-2023.jpg)
 * _August 2023_: [Firmware Rev 8](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki#firmware) released
 * _August 2021_: [dVRK Version 2.1.0](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki#software) released
 * _May 2021_: dVRK in the [New York Times](https://www.nytimes.com/2021/04/30/technology/robot-surgery-surgeon.html)

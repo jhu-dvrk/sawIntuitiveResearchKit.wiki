@@ -23,6 +23,10 @@ The da Vinci Research Kit (**dVRK**) is an “open-source mechatronics” system
 
 The sawIntuitiveResearchKit folder provides several example applications for controlling the Research Kit for the da Vinci System using the [IEEE-1394 (FireWire) controller](http://jhu-cisst.github.io/mechatronics/). The picture above shows a full da Vinci system at JHU that uses the dVRK controllers.
 
+October 31, 2023: The picture below shows some Halloween fun!
+
+![Happy Halloween!!](/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/general/HalloweenJHU-2023.jpg)
+
 # Credit / Citation
 
 If you use the dVRK in your research, please cite the following paper:
