@@ -21,7 +21,7 @@ For each individual arm, the cartesian positions are based on:
 * DH parameters: defined in JSON file, used to compute the forward kinematics using joint positions
 * Kinematic chain offsets (optional):
   * Defined in JSON file
-    * `base-offset`: constant offset prepended to the kinematic chain (all arms)
+    * **deprecated** `base-offset`: constant offset prepended to the kinematic chain (all arms)
     * `tooltip-offset`: constant offset appended to the kinematic chain (PSM and ECM only, not MTM)
   * Most users should never deal with these, they are predefined for given PSM tools and ECM endoscopes
 * Base Frame (`base-frame`):
