@@ -51,7 +51,7 @@ catkin build --summary             # ... and finally compile everything
 If you want to use the release 2.1, replace the vcs command with:
 ```sh
 vcs import --input https://raw.githubusercontent.com/jhu-dvrk/dvrk-ros/devel/dvrk-2.1.vcs --recursive
-``
+```
 
 For the development branches, use:
 ```sh
