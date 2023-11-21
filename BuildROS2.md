@@ -29,13 +29,16 @@ For cisst/SAW and dVRK, you will also need the following Ubuntu packages:
 ## Compile cisst/SAW components with ROS dependencies
 
 Create your ROS 2 workspace and clone all repositories using `vcs`:
-```sh
+```bash
 source /opt/ros/galactic/setup.bash
 mkdir -p ~/ros2_ws/src
 cd ~/ros2_ws/src
-vcs import --input https://raw.githubusercontent.com/jhu-dvrk/dvrk_robot_ros2/main/dvrk.vcs --recursive
+vcs import --input https://raw.githubusercontent.com/jhu-dvrk/dvrk_robot_ros2/devel/dvrk-2.2.vcs --recursive
 ```
-:warning: The URL used as input for `vcs import` might be different based on which branches you're using.
+:warning: The URL used as input for `vcs import` might be different based on which branches you're using.  For the development branches, use:
+```bash
+vcs import --input https://raw.githubusercontent.com/jhu-dvrk/dvrk_robot_ros2/devel/dvrk-devel.vcs --recursive
+```
 
 :warning: if you forgot the `--recursive` option, go in `~/ros2_ws/src/cisst-saw/sawRobotIO1394` and run `git submodule init; git submodule update` (this is to pull the "AmpIO" code).
 
