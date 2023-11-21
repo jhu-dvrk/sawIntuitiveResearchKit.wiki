@@ -24,9 +24,9 @@ The `rosinstall` configuration file is provided in dVRK 2.x and higher but can a
 ## Debian packages
 
 This section assumes you already have ROS installed (see https://www.ros.org).  You will need to install a few more packages for the dVRK software:
-* **Ubuntu 16.04** with ROS Kinetic: `sudo apt-get install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig flite sox espeak cmake-curses-gui cmake-qt-gui libopencv-dev git subversion gfortran libcppunit-dev qt5-default python-wstool python-catkin-tools`
-* **Ubuntu 18.04** with ROS Melodic: `sudo apt install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev  libbluetooth-dev python-wstool python-vcstool python-catkin-tools`
-* **Ubuntu 20.04** with ROS Noetic:`sudo apt install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev libbluetooth-dev python3-pyudev python3-wstool python3-vcstool python3-catkin-tools python3-osrf-pycommon`
+* **Ubuntu 16.04** with ROS Kinetic: `sudo apt-get install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig flite sox espeak cmake-curses-gui cmake-qt-gui libopencv-dev git subversion gfortran libcppunit-dev qt5-default python-vcstool python-catkin-tools`
+* **Ubuntu 18.04** with ROS Melodic: `sudo apt install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev  libbluetooth-dev python-vcstool python-catkin-tools`
+* **Ubuntu 20.04** with ROS Noetic:`sudo apt install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev libbluetooth-dev python3-pyudev python3-vcstool python3-catkin-tools python3-osrf-pycommon`
 
 :warning: for any dVRK software version greater than 2.1
 * Ubuntu 16.04 support has been dropped
@@ -40,14 +40,24 @@ If you're using ROS Noetic and the master branch, you can just copy/paste the fo
 source /opt/ros/noetic/setup.bash # or use whatever version of ROS is installed!
 mkdir ~/catkin_ws                  # create the catkin workspace
 cd ~/catkin_ws                     # go in the workspace
-wstool init src                    # we're going to use wstool to pull all the code from github
 catkin init                        # create files for catkin build tool
 catkin config --cmake-args -DCMAKE_BUILD_TYPE=Release # all code should be compiled in release mode
+mkdir src
 cd src                             # go in source directory to pull code
-wstool merge https://raw.githubusercontent.com/jhu-dvrk/dvrk-ros/master/dvrk_ros.rosinstall # or replace master by devel
-wstool up                          # now wstool knows which repositories to pull, let's get the code
+vcs import --input https://raw.githubusercontent.com/jhu-dvrk/dvrk-ros/devel/dvrk-2.2.vcs --recursive
 catkin build --summary             # ... and finally compile everything
 ```
+
+If you want to use the release 2.1, replace the vcs command with:
+```sh
+vcs import --input https://raw.githubusercontent.com/jhu-dvrk/dvrk-ros/devel/dvrk-2.1.vcs --recursive
+``
+
+For the development branches, use:
+```sh
+vcs import --input https://raw.githubusercontent.com/jhu-dvrk/dvrk-ros/devel/dvrk-devel.vcs --recursive
+```
+
 ## Environment variables
 
 This is recommended if you're going to use a single catkin workspace (as most users do): https://github.com/jhu-cisst/cisst/wiki/Compiling-cisst-and-SAW-with-CMake#setting-up-your-environment-variables-for-ros
