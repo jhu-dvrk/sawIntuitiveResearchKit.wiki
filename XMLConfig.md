@@ -16,21 +16,6 @@ Sample files with nominal values are in the [share sub-directory](/jhu-dvrk/sawI
 
 For a specific da Vinci manipulator, Intuitive Surgical provides manipulator-specific calibration data in a `cal` file.  The sample files in the repository can be used to get started but the calibrations values are quite different between systems so it is important to generate a configuration file per arm using the `cal` file provided by Intuitive Surgical.  We provide a MATLAB-based GUI to read the `cal` file and generate the corresponding XML file.
 
-## Up to version 2.1
-
-To start the config generator, open Matlab and then type:
-```
->> cd ~/catkin_ws/src/cisst-saw/sawIntuitiveResearchKit/share/
->> configGUI
-```
-The previous example assumes you are building the code with [ROS/catkin python tool](/jhu-dvrk/sawIntuitiveResearchKit/wiki/CatkinBuild).  The first command will differ if you checked out the cisst/SAW code in a different directory (i.e. not `~/catkin/src`).  You can also browse through your directories using the `Current Folder` panel in Matlab.  Once you're in the `sawIntuitiveResearchKit/share` folder, right click on `configGUI.m` and select `Run`.  Do not open the `configGUI.fig` file.
-
-## Version 2.2 and higher
-
-You should use the Python based application `dvrk-config-generator.py`.   The script should be in your path after your build and source your `devel/setup.bash` (ROS 1) or `install/setup.bash` (ROS 2).  The script requires two new settings:
-* generation: either Classic or Si
-* hardware: this depends on the controllers you have.  All controllers for Classic arms delivered before 2022 are `QLA1` based.  All controllers for Classic arms delivered after 2022 are `DQLA` based.  All controllers for Si arms (PSMs and ECMs) are `dRAC` based.  The hardware type should match the output of `qladisp`.
-
 ## Default Board IDs
 
 We strongly recommend to use the following mapping for the board IDs and controllers.  Many shared configuration files assume the following convention.
@@ -42,7 +27,20 @@ We strongly recommend to use the following mapping for the board IDs and control
 
 For Si Arms and DQLA based controllers, we only use the ID of the first board.  For example, Si PSM uses the single board ID 6.
 
-## How to generate XML configuration file
+## Version 2.2 and higher
+
+You should use the Python based application `dvrk-config-generator.py`.   The script should be in your path after your build and source your `devel/setup.bash` (ROS 1) or `install/setup.bash` (ROS 2).  The script requires two new settings:
+* generation: either Classic or Si
+* hardware: this depends on the controllers you have.  All controllers for Classic arms delivered before 2022 are `QLA1` based.  All controllers for Classic arms delivered after 2022 are `DQLA` based.  All controllers for Si arms (PSMs and ECMs) are `dRAC` based.  The hardware type should match the output of `qladisp`.
+
+## Up to version 2.1
+
+To start the config generator, open Matlab and then type:
+```
+>> cd ~/catkin_ws/src/cisst-saw/sawIntuitiveResearchKit/share/
+>> configGUI
+```
+The previous example assumes you are building the code with [ROS/catkin python tool](/jhu-dvrk/sawIntuitiveResearchKit/wiki/CatkinBuild).  The first command will differ if you checked out the cisst/SAW code in a different directory (i.e. not `~/catkin/src`).  You can also browse through your directories using the `Current Folder` panel in Matlab.  Once you're in the `sawIntuitiveResearchKit/share` folder, right click on `configGUI.m` and select `Run`.  Do not open the `configGUI.fig` file.
 
 1. Choose the calibration file provided by Intuitive Surgical, mXXXX.cal or pXXXX.cal. The naming convention is that the first letter indicates device type with 'm' for master tool manipulator and 'p' for patient-side manipulator, followed by the device serial number. The serial number can be found on the mechanical arm itself, on a silver label with multiple bar codes.   Look for the 'TRK ID'.
 
@@ -88,6 +86,12 @@ You can also set advanced parameters or overwrite the default settings using:
 1. Choose drive direction.  You can hit the 'Default' button to restore the default values.  This multipliers (1 or -1) allow to change the direction of each axis.  This flag is used to make sure that the software uses the axis directions as defined in the Intuitive Research Kit User Manual.  It is important check the direction of each axis for each arm to make sure it corresponds to the documentation using the `sawIntuitiveResearchKitQtPID` or any other applications that allows you to monitor the potentiometers and encoder directions as well as torque directions.  If you find that the default directions don't match your hardware, please let us know. 
 
 # Source Code
+
+## Python version
+
+The code can be found in the sawIntuitiveResearchKit repository, under `application/config-generator`.  The Python scripts contains all the data used to create the `sawRobotIO1394.xml` files, including gear ratios, encoder resolutions, motor maximum currents, actuator position limits...
+
+## Matlab version 
 
 This configuration generator consists of three files: 
 * `configGUI.m`: GUI logic 
