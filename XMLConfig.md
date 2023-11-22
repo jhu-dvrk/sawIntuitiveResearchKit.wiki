@@ -1,11 +1,14 @@
 <!--ts-->
    * [XML configuration file](#xml-configuration-file)
       * [Default Board IDs](#default-board-ids)
-      * [How to generate XML configuration file](#how-to-generate-xml-configuration-file)
+      * [Version 2.2 and higher](#version-22-and-higher)
+      * [Up to version 2.1](#up-to-version-21)
       * [Advanced parameters](#advanced-parameters)
    * [Source Code](#source-code)
+      * [Python version](#python-version)
+      * [Matlab version](#matlab-version)
 
-<!-- Added by: anton, at: 2021-01-28T16:09-05:00 -->
+<!-- Added by: anton, at:  -->
 
 <!--te-->
 
