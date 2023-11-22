@@ -3,7 +3,8 @@
       * [Default Board IDs](#default-board-ids)
       * [Version 2.2 and higher](#version-22-and-higher)
       * [Up to version 2.1](#up-to-version-21)
-      * [Advanced parameters](#advanced-parameters)
+         * [Normal use](#normal-use)
+         * [Advanced parameters](#advanced-parameters)
    * [Source Code](#source-code)
       * [Python version](#python-version)
       * [Matlab version](#matlab-version)
@@ -45,6 +46,8 @@ To start the config generator, open Matlab and then type:
 ```
 The previous example assumes you are building the code with [ROS/catkin python tool](/jhu-dvrk/sawIntuitiveResearchKit/wiki/CatkinBuild).  The first command will differ if you checked out the cisst/SAW code in a different directory (i.e. not `~/catkin/src`).  You can also browse through your directories using the `Current Folder` panel in Matlab.  Once you're in the `sawIntuitiveResearchKit/share` folder, right click on `configGUI.m` and select `Run`.  Do not open the `configGUI.fig` file.
 
+### Normal use
+
 1. Choose the calibration file provided by Intuitive Surgical, mXXXX.cal or pXXXX.cal. The naming convention is that the first letter indicates device type with 'm' for master tool manipulator and 'p' for patient-side manipulator, followed by the device serial number. The serial number can be found on the mechanical arm itself, on a silver label with multiple bar codes.   Look for the 'TRK ID'.
 
     ![TRK ID on MTL](/jhu-dvrk/sawIntuitiveResearchKit/wiki/trk-id-mtm.jpg)
@@ -66,7 +69,7 @@ The previous example assumes you are building the code with [ROS/catkin python t
 
     ![XML config generator screenshot](/jhu-dvrk/sawIntuitiveResearchKit/wiki/matlab-config-generator.png)
 
-## Advanced parameters
+### Advanced parameters
 
 The following section is only for very specific cases.  Most users should ignore this!
 
