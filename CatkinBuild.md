@@ -23,8 +23,8 @@ The `rosinstall` configuration file is provided in dVRK 2.x and higher but can a
  
 ## Debian packages
 
-This section assumes you already have ROS installed (see https://www.ros.org).  You will need to install a few more packages for the dVRK software:
-* **Ubuntu 16.04** with ROS Kinetic: `sudo apt-get install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig flite sox espeak cmake-curses-gui cmake-qt-gui libopencv-dev git subversion gfortran libcppunit-dev qt5-default python-vcstool python-catkin-tools`
+This section assumes you already have ROS installed (see https://www.ros.org).  You will need to install a few more packages for the dVRK software.  This has to be done once per computer.
+* **Ubuntu 16.04** with ROS Kinetic (not supported for release 2.2 and up): `sudo apt-get install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig flite sox espeak cmake-curses-gui cmake-qt-gui libopencv-dev git subversion gfortran libcppunit-dev qt5-default python-vcstool python-catkin-tools`
 * **Ubuntu 18.04** with ROS Melodic: `sudo apt install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev  libbluetooth-dev python-vcstool python-catkin-tools`
 * **Ubuntu 20.04** with ROS Noetic:`sudo apt install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev libbluetooth-dev python3-pyudev python3-vcstool python3-catkin-tools python3-osrf-pycommon`
 
