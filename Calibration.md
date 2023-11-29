@@ -1,3 +1,5 @@
+:warning: This page is for daVinci Classic (aka Standard) arms only.  These instructions don't apply to Si arms!
+
 <!--ts-->
    * [Calibration](#calibration)
    * [Current offsets](#current-offsets)
