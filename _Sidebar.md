@@ -16,8 +16,11 @@ Getting Started
 * [XML Configuration](/jhu-dvrk/sawIntuitiveResearchKit/wiki/XMLConfig)
 * [Hardware Setup](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Hardware)
 * Calibration
-  * [General Calibration](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Calibration)
-  * [PSM 3rd Joint Calibration](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Potentiometer-calibration-for-PSM-insertion)
+  * Classic/Standard
+    * [MTM, PSM, ECM](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Calibration)
+    * [PSM 3rd Joint](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Potentiometer-calibration-for-PSM-insertion)
+  * Si
+    * [PSM, ECM](/jhu-dvrk/sawIntuitiveResearchKit/wiki/SiCalibration)
 * [Examples](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Examples)
 
 Advanced
