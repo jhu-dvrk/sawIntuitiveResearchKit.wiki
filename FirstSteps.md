@@ -14,7 +14,7 @@ You will need to create two accounts to access some privates resources:
 * Google group https://groups.google.com/d/forum/research-kit-for-davinci and research-kit-for-davinci@googlegroups.com We strongly encourage users to send questions using this google group.
   * How to add new user: 
     1. Go to https://groups.google.com/forum/#!forum/research-kit-for-davinci
-    2. Use the *Apply for membership* link to request membership, don't forget to mention your group/university so the group admin can identify you.
+    2. Use the *Apply for membership* link to request membership.  **Don't forget to mention your group/university so the group admin can identify you**.
 
 # Documentation
 
@@ -27,5 +27,9 @@ You can browse the dVRK wiki using the side menu.  The main steps are:
 * [Controller Connectivity](/jhu-dvrk/sawIntuitiveResearchKit/wiki/ControllerConnection) - This has to be performed once per computer.  The goal is to make sure you have the proper hardware and OS configuration to communicate with the controllers over FireWire.
 * [XML Configuration](/jhu-dvrk/sawIntuitiveResearchKit/wiki/XMLConfig) - This step has to be performed once per robotic arm.  Once the configuration has been generated, we strongly recommend to save the files in a safe place (e.g. github, feel free to contact Anton Deguet @ JHU for help)
 * [Hardware Setup](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Hardware) - This section describes the few hardware modifications required  and physical connections between the controllers and the arms as well as between the controllers and the PC.
-* [Calibration](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Calibration) - Once the controllers are physically connected, the software has been compiled and you have the base configuration files, you can proceed to the calibration to identify some values specific to each arm and controller pair.  This should be a one time step and we strongly recommend you save all your configurations files to share between the users in your group. 
+* Calibration - Once the controllers are physically connected, the software has been compiled and you have the base configuration files, you can proceed to the calibration to identify some values specific to each arm and controller pair.  The process depends on the generation of arms:
+  * [Classic/Standard arms](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Calibration)
+  * [Si arms](/jhu-dvrk/sawIntuitiveResearchKit/wiki/SiCalibration)
+
+  This should be a one time step and we strongly recommend you save all your configurations files to share between the users in your group.  We maintain a [GitHub organization](https://github.com/dvrk-config) to host the configuration files of different groups, let us know if you want a repository for your files!
 * [Examples](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Examples) - This section shows how to run the different examples provided with the dVRK.  The first 3 examples are used to test the system when you receive it.  Once your system is set up and calibrated, you will mostly use the ROS `dvrk_robot dvrk_console_json` application.
