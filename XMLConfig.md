@@ -37,6 +37,8 @@ You should use the Python based application `dvrk-config-generator.py`.   The sc
 * generation: either Classic or Si
 * hardware: this depends on the controllers you have.  All controllers for Classic arms delivered before 2022 are `QLA1` based.  All controllers for Classic arms delivered after 2022 are `DQLA` based.  All controllers for Si arms (PSMs and ECMs) are `dRAC` based.  The hardware type should match the output of `qladisp`.
 
+:warning: There's a bug in the configuration generator 2.2 for PSMs and ECMs using `DQLA` controllers.  If you have these controllers, you should use the latest `devel` branch for sawIntuitiveResearchKit.
+
 ## Up to version 2.1
 
 To start the config generator, open Matlab and then type:
