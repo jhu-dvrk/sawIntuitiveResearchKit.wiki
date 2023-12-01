@@ -31,6 +31,7 @@ Advanced
   * [dVRK 2.x](/jhu-dvrk/sawIntuitiveResearchKit/wiki/API-2.x)
   * [dVRK 1.x](/jhu-dvrk/sawIntuitiveResearchKit/wiki/API-1.x)
   * [Coordinate Systems](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Coordinate-Systems)
+  * [Python over ROS](/jhu-dvrk/sawIntuitiveResearchKit/wiki/PythonOverROS)
 * [UI Customization](/jhu-dvrk/sawIntuitiveResearchKit/wiki/UI-Customization)
 * [Teleoperation](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Teleoperation)
 * [Kinematics Simulation](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Kinematics-Simulation)
