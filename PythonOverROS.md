@@ -4,7 +4,7 @@ The goal of the dVRK Python package is to be able to write a simple application 
 
 There are two versions of the dVRK Python package, one for ROS 1 and one for ROS 2.  If you installed the dVRK software stack using `vcs`, the correct dVRK Python package will already be in your workspace.
 
-The dVRK Python packages are based on the CRTK Python client libraries: [ROS 1](https://github.com/collaborative-robotics/crtk_python_client), [ROS 2](https://github.com/collaborative-robotics/ros2_crtk_python_client).  The API is following the CRTK convention: https://crtk-robotics.readthedocs.io.
+The dVRK Python packages are based on the CRTK Python client libraries: [ROS 1](https://github.com/collaborative-robotics/crtk_python_client), [ROS 2](https://github.com/collaborative-robotics/ros2_crtk_python_client).  The API follows the CRTK naming convention: https://crtk-robotics.readthedocs.io.
 
 The Python packages main features are:
 * Wrappers around the ROS Python libraries (either `rospy` or `rclpy`) so the user doesn't have to deal with creating ROS publishers, subscribers...
@@ -13,32 +13,12 @@ The Python packages main features are:
 * **New in 2.2**, a ROS version independent API (`crtk.ral` for ROS Abstraction Layer) so you can use the same script for the dVRK with ROS 1 **or** ROS 2.  This can be useful if you're starting with ROS 1 and plan to move to ROS 2 later or want to share your code with someone using a different version of ROS
 
 Both the ROS 1 and ROS 2 packages contain:
-* `dvrk` Python module: This modules defines the base class `dvrk.arm` as well as classes for the PSMs, MTMs, ECMs, console, foot pedals... which uses the dVRK ROS topics to communicate with the `dvrk_console_json` application included in the `dvrk_robot` ROS package
+* `dvrk` Python module: defines the base class `dvrk.arm` as well as classes for the PSMs, MTMs, ECMs, console, foot pedals... which uses the dVRK ROS topics to communicate with the `dvrk_console_json` application included in the `dvrk_robot` ROS package
 * scripts: collection of scripts used to calibrate and test the dVRK as well as examples
 
-## Repositories
+## Usage
 
-These are provided for reference as they are automatically cloned when you use the `vcs` files provided for the dVRK
-
-### ROS 1
-
-| Directory in workspace | repository |
-| ---------------------- | ---------- |
-| crtk/crtk_msgs | https://github.com/collaborative-robotics/crtk_msgs |
-| crtk/crtk_python_client |https://github.com/collaborative-robotics/crtk_python_client |
-| dvrk/dvrk-ros<br>/dvrk_python | https://github.com/jhu-dvrk/dvrk-ros |
-
-### ROS 2
-
-| Directory in workspace | repository |
-| ---------------------- | ---------- |
-| crtk/crtk_msgs | https://github.com/collaborative-robotics/ros2_crtk_msgs |
-| crtk/crtk_python_client | https://github.com/collaborative-robotics/ros2_crtk_python_client |
-|dvrk/dvrk_python | https://github.com/jhu-dvrk/ros2_dvrk_python |
-
-## Runtime
-
-You first need to start the dVRK console application. For ROS 1:
+You will first need to start the dVRK console application. For ROS 1:
 ```sh
   rosrun dvrk_robot dvrk_console_json -j your_console_config_file.json
 ```
@@ -67,6 +47,10 @@ ral = crtk.ral('dvrk_python_node')
 
 # create a Python proxy for PSM1, name must match ROS namespace
 p = dvrk.psm(ral, 'PSM1')
+
+# wait and check until all the topics are connected
+# default timeout is 5 seconds
+ral.check_connections()
 
 # spin to make sure subscribers callbacks are called
 # this is required for ROS 2 and does nothing on ROS 1
@@ -123,6 +107,7 @@ import crtk
 
 ral = crtk.ral('mtm_node')
 m = mtm(ral, 'MTML')
+ral.check_connections()
 ral.spin()
 
 # When True, force direction is constant.  Otherwise force direction defined in gripper coordinate system
@@ -141,3 +126,23 @@ m.set_gravity_compensation(True)
 self.arm.body.servo_cf(numpy.array([0.0, 0.0, 0.0, 0.0, 0.0, 0.0]))
 ```
 To access arm specific features (e.g. PSM, MTM, ...), you can use the derived classes `psm` or `mtm`.   For example `from dvrk.psm import *`.
+
+## Repositories
+
+These are provided for reference as they are automatically cloned when you use the `vcs` files provided for the dVRK
+
+### ROS 1
+
+| Directory in workspace | repository |
+| ---------------------- | ---------- |
+| crtk/crtk_msgs | https://github.com/collaborative-robotics/crtk_msgs |
+| crtk/crtk_python_client |https://github.com/collaborative-robotics/crtk_python_client |
+| dvrk/dvrk-ros<br>/dvrk_python | https://github.com/jhu-dvrk/dvrk-ros |
+
+### ROS 2
+
+| Directory in workspace | repository |
+| ---------------------- | ---------- |
+| crtk/crtk_msgs | https://github.com/collaborative-robotics/ros2_crtk_msgs |
+| crtk/crtk_python_client | https://github.com/collaborative-robotics/ros2_crtk_python_client |
+|dvrk/dvrk_python | https://github.com/jhu-dvrk/ros2_dvrk_python |
