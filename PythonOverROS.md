@@ -18,7 +18,9 @@ Both the ROS 1 and ROS 2 packages contain:
 
 ## Usage
 
-You will first need to start the dVRK console application. For ROS 1:
+You will first need to start the dVRK console application.
+
+For ROS 1:
 ```sh
   rosrun dvrk_robot dvrk_console_json -j your_console_config_file.json
 ```
@@ -27,7 +29,9 @@ For ROS 2:
   ros2 run dvrk_robot dvrk_console_json -j your_console_config_file.json
 ```
 
-Once the console is running, you can check which arms are available by listing the available ROS topics.  For ROS 1:
+Once the console is running, you can check which arms are available by listing the available ROS topics.
+
+For ROS 1:
 ```sh
   rostopic list
 ```
