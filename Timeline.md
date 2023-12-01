@@ -6,7 +6,7 @@ Details regarding the different builds can be found in the [board versions page]
 
 |     | Year | University | PI(s) | System(s) | Arm<br>batch(es) | SUJ<br>batch(es) |
 | :-: | :--: | ---------- | --- | :-----: | :-: | :-: |
-| 1 | 2004 | [Johns Hopkins University](https://lcsr.jhu.edu) | Peter Kazanzides<br>Russell Taylor | dVRK<br>da Vinci<br>PSM-S | CA0 CA1<br> CA3<br>SA0 | CS0 | 
+| 1 | 2004 | [Johns Hopkins University](https://lcsr.jhu.edu) | Peter Kazanzides<br>Russell Taylor | dVRK<br>da Vinci<br>daVinci-Si | CA0 CA1<br> CA3<br>SA1 CA9 | CS0 | 
 | 2 | 2012 | [Worcester Polytechnic Inst.](http://aimlab.wpi.edu/research/projects/daVinci_Robot_Research_System) | Greg Fischer | dVRK<br>da Vinci | CA1 | CS1 |  
 | 3 | 2012 | [Stanford University](http://charm.stanford.edu) | Allison Okamura | dVRK | CA1 | | 
 | 4 | 2012 | University of British Columbia | Tim Salcudean | da Vinci | CA1 | | 
@@ -46,5 +46,6 @@ Details regarding the different builds can be found in the [board versions page]
 | 38 | 2021 | University of Twente | Sarthak Misra | dVRK | CA8 | |
 | 39 | 2021 | University of Torino | Alberto Arezzo | da Vinci | CA8 | CS1 |
 | 40 | 2022 | [New York University](https://wp.nyu.edu/meriit/) | S. Farokh Atashzar | dVRK | CA8 | |
-| 41 | 2022 | [The University of Utah](https://arm.cs.utah.edu) | Alan Kuntz | dVRK | CA8 | |
-| 42 | 2022 | [Vanderbilt University _MAPLE_](https://my.vanderbilt.edu/maple-lab/) | Jie Ying Wu | dVRK-S | SA1 | |
+| 41 | 2022 | [The University of Utah](https://arm.cs.utah.edu) | Alan Kuntz | dVRK | CA8 CA9 | |
+| 42 | 2022 | [Vanderbilt University _MAPLE_](https://my.vanderbilt.edu/maple-lab/) | Jie Ying Wu | dVRK-Si | CA9 SA1 | |
+| 43 | 2023 | Max Planck Institute | Guido Caccianiga | daVinci<br>daVinci-Si | CA9<br>CA9 SA1 | |
