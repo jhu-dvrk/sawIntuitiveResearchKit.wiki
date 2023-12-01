@@ -127,6 +127,12 @@ self.arm.body.servo_cf(numpy.array([0.0, 0.0, 0.0, 0.0, 0.0, 0.0]))
 ```
 To access arm specific features (e.g. PSM, MTM, ...), you can use the derived classes `psm` or `mtm`.   For example `from dvrk.psm import *`.
 
+## Performance
+
+For the dVRK, one can use the classes `dvrk.arm`, `dvrk.psm`, `dvrk.mtm`... that use the `crtk.utils` to provide as many features as possible. This is convenient for general purpose testing, for example in combination with iPython to test snippets of code.
+
+:warning: BUT, there is a significant performance penalty when using the `dvrk.xxx` classes since they subscribe to more topics than generally needed. For your application, it is recommended to use your own class and only add the features you need to reduce the number of ROS messages and callbacks. See examples in the directory `scripts`, e.g. `dvrk-bag-replay.py`.
+
 ## Repositories
 
 These are provided for reference as they are automatically cloned when you use the `vcs` files provided for the dVRK
