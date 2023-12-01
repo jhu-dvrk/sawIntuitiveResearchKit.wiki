@@ -48,4 +48,4 @@ Details regarding the different builds can be found in the [board versions page]
 | 40 | 2022 | [New York University](https://wp.nyu.edu/meriit/) | S. Farokh Atashzar | dVRK | CA8 | |
 | 41 | 2022 | [The University of Utah](https://arm.cs.utah.edu) | Alan Kuntz | dVRK | CA8 CA9 | |
 | 42 | 2022 | [Vanderbilt University _MAPLE_](https://my.vanderbilt.edu/maple-lab/) | Jie Ying Wu | dVRK-Si | CA9 SA1 | |
-| 43 | 2023 | Max Planck Institute | Guido Caccianiga | daVinci<br>daVinci-Si | CA9<br>CA9 SA1 | |
+| 43 | 2023 | [Max Planck Institute](https://hi.is.mpg.de) | Guido Caccianiga | daVinci<br>daVinci-Si | CA9<br>CA9 SA1 | |
