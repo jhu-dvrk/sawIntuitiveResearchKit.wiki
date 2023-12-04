@@ -83,9 +83,13 @@ You can also set advanced parameters or overwrite the default settings using:
 
       ![Board ID selector](/jhu-dvrk/sawIntuitiveResearchKit/wiki/board-id-selector.jpg)
 
-   * Looking from the front of the enclosure, the first board is on the left and the second is on the right.  While you have the enclosure open, you should check that the QLA-FPGA sets are properly connected to the dMIB on the back of the controller: first board connected to bottom connectors, second board to top connectors.
+   * Looking from the front of the enclosure for a QLA1 based controller, the first board is on the left and the second is on the right.  While you have the enclosure open, you should check that the QLA-FPGA sets are properly connected to the dMIB on the back of the controller: first board connected to bottom connectors, second board to top connectors.
 
-      ![Controller layout](/jhu-dvrk/sawIntuitiveResearchKit/wiki/controller-layout.jpg)
+      ![Controller layout](/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/qla1-controller-layout.jpg)
+
+ * Looking from the front of the enclosure for a DQLA based controller, the FPGA is located in the back left corner.  While you have the enclosure open, you should check that the QLA-FPGA sets are properly connected to the dMIB on the back of the controller: first board connected to bottom connectors, second board to top connectors.
+
+      ![Controller layout](/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/dqla-controller-layout.png)
 
    * If your configuration is unusual, you can overwrite the default IDs and specify the board IDs manually using the drop down menu to choose the board ID.  Make sure these two board IDs are different, otherwise the configuration file will not be generated. Also, if you plan to daisy chain multiple controllers, make sure you don't have two boards with the same ID on a single firewire port. 
 
