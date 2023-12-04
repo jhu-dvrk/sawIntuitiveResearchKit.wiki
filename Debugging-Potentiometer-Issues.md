@@ -12,6 +12,8 @@
 
 # Introduction
 
+:warning: This page is for the first generation daVinci arms (aka Classic, Standard).  If you have Si arms (ECM, PSM), this page is irrelevant.
+
 The dVRK uses the analog potentiometers on the robotic arms to:
   * Home the arms.  The encoders are relative encoders so we use the potentiometers to find and pre-load the zero value.  See [potentiometer calibration](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Calibration#4-potentiometers).
   * Perform safety checks.  Once the arms are powered, the dVRK software continuously monitors the joint (or actuator based on each type of arm) positions reported by both the encoders and the potentiometers.
@@ -36,7 +38,7 @@ For each connection (i.e. ITT connector and both ends of the DB68 cable):
   * Clean the connectors, we recommend both compressed air (canned) and contact cleaner (e.g. [WD Contact Cleaner](https://www.amazon.com/WD-40-Specialist-Electrical-Contact-Cleaner/dp/B07H8VFTST)).  You should clean both the cable ends and the connectors on the PCBs
   * Make sure all screws are tight
 
-![Controller](/jhu-dvrk/sawIntuitiveResearchKit/wiki/controller-layout.jpg)
+![Controller](/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/qla1-controller-layout.jpg)
 
 # Visual checks
 
