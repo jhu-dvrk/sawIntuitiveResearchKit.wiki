@@ -46,7 +46,15 @@ Otherwise, you can modify your controller as described in the next section (dMIB
 
 The above figure illustrates the tool interface using the Dallas driver chip (DS2480B) that is located on dMIB Rev F or greater, with yellow highlight on the active wires. The POSLIM3 and DOUT3 signals from QLA #2 (which become POSLIM7 and DOUTB6 on the dMIB) provide a serial interface to the DS2480B, which then drives the bidirectional 1-wire interface to the DS2505 chip inside the da Vinci instrument.
 
-Note that it is necessary to install a jumper  on J42, which is located between the two SCSI-68 cables on the internal face of the dMIB (see image below). You do not need to remove the dMIB from the controller to access the jumper. To use the dMIB Dallas driver, it is necessary to jump pins 2 and 3 (right-most two pins).
+Note that it is necessary to install a jumper on J42, which is located between the two SCSI-68 cables on the internal face of the dMIB.  The dMIB is mounted vertically near the center of the back of the controller (see image below).  You do not need to remove the dMIB from the controller to access the jumper.
+
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dmib-tool-jumper-in-controller.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dmib-tool-jumper-in-controller.jpg" width="350"></a>
+
+To get a better access to the jumper, you can disconnect the SCSI 68 connector but this is not required.
+
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dmib-tool-jumper-locate.png"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dmib-tool-jumper-locate.png" width="350"></a>
+
+To use the dMIB Dallas driver instead of the one-wire interface, it is necessary to jump pins 2 and 3 (right-most two pins).
 
 <a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dmib-tool-jumper-empty.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/tool-detection/dmib-tool-jumper-empty.jpg" width="350"></a>
 
