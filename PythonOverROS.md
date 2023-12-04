@@ -1,3 +1,15 @@
+<!--ts-->
+      * [Introduction](#introduction)
+      * [Usage](#usage)
+      * [Performance](#performance)
+      * [Repositories](#repositories)
+         * [ROS 1](#ros-1)
+         * [ROS 2](#ros-2)
+
+<!-- Added by: anton, at:  -->
+
+<!--te-->
+
 ## Introduction
 
 The goal of the dVRK Python package is to be able to write a simple application in Python that communicates with the dVRK console using ROS as middleware.
