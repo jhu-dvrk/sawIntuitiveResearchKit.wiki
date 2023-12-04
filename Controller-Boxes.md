@@ -37,14 +37,19 @@ The V1 and V2 controllers are built around 2 QLA/FPGA stacks.  They are designed
 
 ## Internal Components
 
-Internally, each V1 or V2 controller box contains two FPGA/QLA board sets, one dMIB (da Vinci Manipulator Interface Board), LED boards, power supplies and relays.
+Internally, each V1 or V2 QLA1-based controller box contains two FPGA/QLA board sets, one dMIB (da Vinci Manipulator Interface Board), LED boards, power supplies and relays.
 
-  ![Controller layout](/jhu-dvrk/sawIntuitiveResearchKit/wiki/controller-layout.jpg)
+  ![Controller layout](/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/qla1-controller-layout.jpg)
+
+The V3 DQLA1-based controllers contain one FPGA V3 and 2 QLA boards, a set of DQLA-Q/DQLA-F (connected using 2 flat ribbons), one dMIB (da Vinci Manipulator Interface Board), LED boards, power supplies and relays.
+
+  ![Controller layout](/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/dqla-controller-layout.png)
 
 ### Custom Boards (PCBs)
 * [Component versions](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Board-Versions) by build/date.
-* The FPGA and QLA designs are open source and available via this [GitHub page](http://jhu-cisst.github.io/mechatronics/).
-* The dMIB is provided by Intuitive Surgical. The designs, including schematics and BOM, are available via this [GitHub page](https://github.com/jhu-dvrk/dvrk-pcb-dMIB).
+* The FPGA and QLA designs are open source and available on [GitHub](http://jhu-cisst.github.io/mechatronics/).
+* For the DQLA based controller, the DQLA-Q and DQLA-F designs are open source and available on [GitHub](https://github.com/jhu-dvrk/dvrk-DQLA)
+* The dMIB is provided by Intuitive Surgical. The designs, including schematics and BOM, are available on [GitHub](https://github.com/jhu-dvrk/dvrk-pcb-dMIB).
 
 ### Power Supplies
 * All boxes contain a 12V (50W) logic power supply that provides power to the FPGA boards and the safety chain.
