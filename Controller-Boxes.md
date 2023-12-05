@@ -23,14 +23,14 @@ For all acronyms see [FAQ](/jhu-dvrk/sawIntuitiveResearchKit/wiki/FAQ).
 
 Each da Vinci arm (MTM, PSM, ECM) is controlled by a single box, shown below. A similar controller box is used for the Setup Joint controller (see below).  There are three major versions of controller, based on the FPGA version used (V1, V2 or V3). This section documents the V1 and V2 controllers; documentation for the V3 controllers is forthcoming.
 
-The V1 and V2 controllers are built around 2 QLA/FPGA stacks.  They are designed to interface with the da Vinci Classic (first generation) active arms, both on the patient and surgeon's side.  They provide inputs for the potentiometers and encoders as well as miscellaneous digital IOs (foot pedals, buttons...).  For motor control they use linear amplifiers with current feedback.  All controllers come with FireWire interfaces so they can be daisy chained and communicate with a computer.  The V2 controllers also come with an Ethernet adapter (supported by Firmware Rev 7+ and Software V2+).  See also [controller versions](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Board-Versions). 
+The V1 and V2 controllers are built around 2 QLA/FPGA stacks.  They are designed to interface with the da Vinci Classic (first generation) active arms, both on the patient and surgeon's side.  They provide inputs for the potentiometers and encoders as well as miscellaneous digital IOs (foot pedals, buttons...).  For motor control they use linear amplifiers with current feedback.  All controllers come with FireWire interfaces so they can be daisy chained and communicate with a computer.  The V2 controllers also come with an Ethernet adapter (supported by Firmware Rev 7+ and Software V2+).  The V3 controllers are based on 2 QLAs but use a single FPGA board (V3) to reduce the cost and complexity of wiring inside the controller.  See also [controller versions](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Board-Versions). 
 
 ## Exterior Connectors
 
 * One AC power connector, with on/off switch
 * One 156-pin connector (for the MTM, PSM, or ECM)
 * Two FireWire connectors
-* Two Ethernet connectors (V2 controllers)
+* Two Ethernet connectors (V2 and V3 controllers)
 * One or two 4 or 5-pin safety chain connectors (depending on version); see [ESTOP page](/jhu-dvrk/sawIntuitiveResearchKit/wiki/ESTOP)
 * One DB15 footpedal connector; see [dMIB I/O page](/jhu-dvrk/sawIntuitiveResearchKit/wiki/dMIB-IOs)
 * Seven HD15 expansion connectors and one HD26 expansion connector; see [dMIB I/O page](/jhu-dvrk/sawIntuitiveResearchKit/wiki/dMIB-IOs)
@@ -39,11 +39,15 @@ The V1 and V2 controllers are built around 2 QLA/FPGA stacks.  They are designed
 
 Internally, each V1 or V2 QLA1-based controller box contains two FPGA/QLA board sets, one dMIB (da Vinci Manipulator Interface Board), LED boards, power supplies and relays.
 
-  ![Controller layout](/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/qla1-controller-layout.jpg)
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/qla1-controller-diagram.png"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/qla1-controller-diagram.png" width="500"></a>
+
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/qla1-controller-layout.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/qla1-controller-layout.jpg" width="500"></a>
 
 The V3 DQLA1-based controllers contain one FPGA V3 and 2 QLA boards, a set of DQLA-Q/DQLA-F (connected using 2 flat ribbons), one dMIB (da Vinci Manipulator Interface Board), LED boards, power supplies and relays.
 
-  ![Controller layout](/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/dqla-controller-layout.png)
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/dqla-controller-diagram.png"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/dqla-controller-diagram.png" width="500"></a>
+
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/dqla-controller-layout.png"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/dqla-controller-layout.png" width="500"></a>
 
 ### Custom Boards (PCBs)
 * [Component versions](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Board-Versions) by build/date.
@@ -71,6 +75,20 @@ The V3 DQLA1-based controllers contain one FPGA V3 and 2 QLA boards, a set of DQ
 * QLAs:
   * [Heat sink and fan](/jhu-dvrk/sawIntuitiveResearchKit/wiki/QLA-Heat-Sink)
 
+# da Vinci Si Active Arms Controllers (PSM, ECM)
+
+## Exterior Connectors
+
+## Internal Components
+
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/drac-controller-diagram.png"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/drac-controller-diagram.png" width="500"></a>
+
+### Custom Boards (PCBs)
+* [Component versions](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Board-Versions) by build/date.
+* The FPGA and QLA designs are open source and available on [GitHub](http://jhu-cisst.github.io/mechatronics/).
+
+### Power Supplies
+
 # da Vinci Classic Setup Joint Controller
 
 The dVRK SUJ controller supports all the features available on the daVinci patient cart, i.e.:
@@ -88,7 +106,7 @@ For more details regarding the software features and configuration, see the [SUJ
 * One Ethernet connector
 * Two 5-pin safety chain connectors; see [ESTOP page](/jhu-dvrk/sawIntuitiveResearchKit/wiki/ESTOP)
 
- ![SUJ controller exterior](/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/suj/suj-controller-exterior.png)
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/suj/suj-controller-exterior.png"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/suj/suj-controller-exterior.png" width="500"></a>>
 
 ## Internal Components
 
@@ -96,7 +114,7 @@ Internally, each controller box contains one FPGA/QLA board set, one dSIB (da Vi
 * 12V (50W) logic power supply that provides power to the FPGA board
 * Brake power supply connected to the QLA (48V)
 
-  ![SUJ controller interior](/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/suj/suj-controller-interior.png)
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/suj/suj-controller-interior.png"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/suj/suj-controller-interior.png" width="500"></a>>
 
 ## Installation
 
@@ -106,7 +124,7 @@ The dVRK SUJ controller should be mounted on the back of the vertical column of 
 * Use spacers between the column and the dVRK SUJ controller to prevent crushing the cables
 * Connect the SUJ connectors.  There should be enough space below the controller to run the SUJ-PSM1 and SUJ-ECM cables under it.  ⚠️ **Do not use the very long cables that were originally used between the patient's cart and the surgeon's console, connect the SUJs directly to the dVRK SUJ controller!** 
 
-  <a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/suj/suj-controller-mount.jpgg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/suj/suj-controller-mount.jpg" width="350"></a>
+  <a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/suj/suj-controller-mount.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/suj/suj-controller-mount.jpg" width="350"></a>
 
 # LEDs
 
