@@ -48,7 +48,7 @@ Internally, each V1 or V2 QLA1-based controller box contains two FPGA/QLA board 
 
 <a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/qla1-controller-layout.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/qla1-controller-layout.jpg" width="500"></a>
 
-The V3 DQLA1-based controllers contain one FPGA V3 and 2 QLA boards, a set of DQLA-Q/DQLA-F (connected using 2 flat ribbons), one dMIB (da Vinci Manipulator Interface Board), LED boards, power supplies and relays.
+The V3 DQLA1-based controllers contain one FPGA V3 and 2 QLA boards, a set of DQLA-Q/DQLA-F (connected using 2 flat ribbons), one dMIB (da Vinci Manipulator Interface Board), LED boards, power supplies and relays.  The FPGA is mounted against the controller's back panel so we can use the FireWire and Ethernet ports directly.  Compared to the QLA1-based controllers, this greatly reduced the amount of internal wiring (Ethernet and Firewire pass-through cables).
 
 <a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/dqla-controller-diagram.png"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/dqla-controller-diagram.png" width="500"></a>
 
@@ -83,14 +83,26 @@ The V3 DQLA1-based controllers contain one FPGA V3 and 2 QLA boards, a set of DQ
 # da Vinci Si Active Arms Controllers (PSM, ECM)
 
 ## Exterior Connectors
+* One AC power connector, with on/off switch
+* One SD card slot for the firmware and user applications
+* Two connectors for the arm or dSIB-Si
+  * D-sub for data (LVDS)
+  * D-sub for motor power (10 lines for 7 motors and 3 brakes)
+* Two FireWire connectors
+* Two Ethernet connectors
+* One 4 and one 5-pin safety chain connectors; see [ESTOP page](/jhu-dvrk/sawIntuitiveResearchKit/wiki/ESTOP)
 
 ## Internal Components
+
+Internally, a dRAC V3 controller box contains one FPGA/dRAC board set, a LED board, 2 power supplies (logic and motor).  The FPGA is mounted against the controller's front panel so we can use the FireWire and Ethernet ports directly.
 
 <a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/drac-controller-diagram.png"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/drac-controller-diagram.png" width="500"></a>
 
 ### Custom Boards (PCBs)
 * [Component versions](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Board-Versions) by build/date.
-* The FPGA and QLA designs are open source and available on [GitHub](http://jhu-cisst.github.io/mechatronics/).
+* The FPGA design is open source and available on [GitHub](http://jhu-cisst.github.io/mechatronics/).
+* The dRAC design is open source and available on [GitHub](https://github.com/jhu-dvrk/drac).
+* The LED board design is open source and available on [GitHub](https://github.com/jhu-dvrk/dvrk-si-front-panel-led)
 
 ### Power Supplies
 
