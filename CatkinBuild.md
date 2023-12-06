@@ -30,7 +30,7 @@ This section assumes you already have ROS installed (see https://www.ros.org).  
 
 :warning: for any dVRK software version greater than 2.1
 * Ubuntu 16.04 support has been dropped
-* Ubuntu 18.04 support requires clang instead of gcc.  You will need to install clang with `sudo apt install clang` and configure your workspace using: `catkin config --cmake-args -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++`
+* Ubuntu 18.04 support requires clang instead of gcc.  You will need to install clang with `sudo apt install clang` and configure your workspace using: `catkin config --cmake-args -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Release`
 
 ## Catkin workspace, clone and build
 
