@@ -1,16 +1,16 @@
 <!--ts-->
-      * [Introduction](#introduction)
-      * [Usage](#usage)
-      * [Performance](#performance)
-      * [Repositories](#repositories)
-         * [ROS 1](#ros-1)
-         * [ROS 2](#ros-2)
+  * [Introduction](#introduction)
+  * [Usage](#usage)
+  * [Performance](#performance)
+  * [Repositories](#repositories)
+    * [ROS 1](#ros-1)
+    * [ROS 2](#ros-2)
 
 <!-- Added by: anton, at:  -->
 
 <!--te-->
 
-## Introduction
+# Introduction
 
 The goal of the dVRK Python package is to be able to write a simple application in Python that communicates with the dVRK console using ROS as middleware.
 
@@ -28,7 +28,7 @@ Both the ROS 1 and ROS 2 packages contain:
 * `dvrk` Python module: defines the base class `dvrk.arm` as well as classes for the PSMs, MTMs, ECMs, console, foot pedals... which uses the dVRK ROS topics to communicate with the `dvrk_console_json` application included in the `dvrk_robot` ROS package
 * scripts: collection of scripts used to calibrate and test the dVRK as well as examples
 
-## Usage
+# Usage
 
 You will first need to start the dVRK console application.
 
@@ -149,11 +149,11 @@ For the dVRK, one can use the classes `dvrk.arm`, `dvrk.psm`, `dvrk.mtm`... that
 
 :warning: BUT, there is a significant performance penalty when using the `dvrk.xxx` classes since they subscribe to more topics than generally needed. For your application, it is recommended to use your own class and only add the features you need to reduce the number of ROS messages and callbacks. See examples in the directory `scripts`, e.g. `dvrk-bag-replay.py`.
 
-## Repositories
+# Repositories
 
 These are provided for reference as they are automatically cloned when you use the `vcs` files provided for the dVRK
 
-### ROS 1
+## ROS 1
 
 | Directory in workspace | repository |
 | ---------------------- | ---------- |
@@ -161,7 +161,7 @@ These are provided for reference as they are automatically cloned when you use t
 | crtk/crtk_python_client |https://github.com/collaborative-robotics/crtk_python_client |
 | dvrk/dvrk-ros<br>/dvrk_python | https://github.com/jhu-dvrk/dvrk-ros |
 
-### ROS 2
+## ROS 2
 
 | Directory in workspace | repository |
 | ---------------------- | ---------- |
