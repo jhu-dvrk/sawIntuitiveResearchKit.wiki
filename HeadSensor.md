@@ -104,10 +104,11 @@ Once you have build your custom cable, you can connect it to the da Vinci head s
 
 The HD-15 connector can be plugged on one of the "DOF" connectors on the back of the dVRK controller.   For the following section, we assume the head sensor is connected to "DOF 1" on a PSM3 controller.   This means that it will be interfaced using the IOs for a the first axis on the first board on the PSM3 controller, i.e. board ID is 10.   To test the head sensor, start `qladisp 10`.  You can test your head sensor on any controller, just replace the `10` by the first board ID in the controller you're using.
 
-Then, one can turn on/off the LEDs using the key '0' to toggle.   The value of `DigOut` in `qladisp` should toggle between `0xF` (off) and `0xE` (on).   Then turned on, motion between the LEDs and the sensors should be displayed in the `Home`, `PosLim` and `NegLim` fields.  When the light is blocked, the values should go up by one (e.g. `0xC` to `0xD` or `0xE` to `0xF`):
+Then, one can turn on/off the LEDs using the key '0' to toggle.   The least significant bit of `DigOut` in `qladisp` should toggle between `1` (off) and `0` (on).   When turned on, motion between the LEDs and the sensors should be displayed as the least significant bit in the `Home`, `PosLim`, `NegLim` and `EncI` fields.  When the light is blocked, the value should be `1`:
   * Sensor 1: `Home`, Bit Id 0
-  * Sensor 2: `PosLim`, Bit Id 4
-  * Sensor 3: `NegLim`, Bit Id 8
+  * Sensor 2: `PosLim`, Bit Id 0
+  * Sensor 3: `NegLim`, Bit Id 0
+  * Sensor 4: `EncI`, Bit Id 0
 
 ## Software configuration
 
