@@ -16,6 +16,7 @@
   - [Support for ROS MoveIt!](#support-for-ros-moveit)
 - [Video](#video)
   - [RViz console](#rviz-console)
+  - [AR RViz console](#ar-rviz-console)
   - [Calibration/registration](#calibrationregistration)
   - [Stereo endoscope focus](#stereo-endoscope-focus)
   - [Motorized 3D camera](#motorized-3d-camera)
@@ -95,6 +96,19 @@ Create a virtual console with:
 * Icons for dVRK status: tool need re-align, clutch pressed, ...
 * Custom 3D widgets, maybe text viewers, drop tags, ...
 **[New feature, ROS/RViz, maybe C++ RViz module]**
+
+## AR RViz console
+Create an augmented reality (AR) console based on rViz. The first phase of the project is to implement and evaluate the following two measurement tools:
+* PSM-based measurement: Move one or more PSMs and use robot kinematics to indicate distances:
+  * If one PSM, can press a button or footpedal to place a reference marker and then display distance from that marker
+  * If two PSMs, can display distance between them
+* MTM-based measurement: Press the clutch pedal to enter a "Masters as Mice" (MaM) mode, where the MTMs move cursors on the display:
+  * If one MTM, can press a button or footpedal to place a reference marker and then display distance from the cursor to that marker
+  * If two MTMs, can display distance between the two cursors
+
+The advantage of the PSM-based measurement is that it does not require camera (endoscope) calibration, but the disadvantages are that the instruments must be moved inside the patient and that it relies on robot kinematics, which have some error. The advantage of the MTM-based measurement is that it does not move anything inside the patient, but it has the disadvantage that it requires calibration of the endoscope camera.
+
+Once the AR console is implemented, it can be evaluated in a user study, where subjects are asked to measure lengths of 3D objects. As a baseline, the objects can be measured using a ruler; this may be difficult for many 3D objects.
 
 ## Calibration/registration
 For dVRK users, tools to:
