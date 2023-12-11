@@ -21,6 +21,7 @@
   - [Stereo endoscope focus](#stereo-endoscope-focus)
   - [Motorized 3D camera](#motorized-3d-camera)
 - [Applications](#applications)
+  - [Graphical Launcher](#graphical-launcher)
   - [Potentiometer and DH calibration](#potentiometer-and-dh-calibration)
   - [Dynamic simulation](#dynamic-simulation)
     - [Gazebo](#gazebo)
@@ -129,6 +130,14 @@ For dVRK users (i.e. users who don't have a full da Vinci), alternative arm with
 Maybe a simple pan/tilt camera with ROS interface controllable from MTMs?  In any case, we should include a mechanism to report the position of the PSMs with respect to the camera.  In the case of a pan/tilt, the orientation is really what we are after.
 
 # Applications
+
+## Graphical Launcher
+Currently, it is necessary to specify a rather lengthly command line to start the dVRK. One alternative would be to have a graphical launcher. An initial implementation could be:
+* Select the bus (Firewire or Ethernet)
+* Scan the bus to identify which arms are connected (e.g., MTMs, PSMs)
+* Display a GUI with radio buttons to select which arms to use
+* Perhaps include options to select footpedals, etc.
+In the next stage, the launcher could be configured to include simulated robot arms (e.g., PSMs in AMBF). In that case, there could also be options to select a simulated scene, such as a simulated peg transfer or the surgical robotics challenge scene.
 
 ## Potentiometer and DH calibration
 We have a procedure to calibrate the scales but we're missing many offsets, the only one handled for now are the last 4 on PSMs.  Can we find a way to calibrate the pots on MTMs, ECM and first 3 on PSMs?<br>
