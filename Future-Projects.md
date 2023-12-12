@@ -99,7 +99,7 @@ Create a virtual console with:
 **[New feature, ROS/RViz, maybe C++ RViz module]**
 
 ## AR RViz console
-Create an augmented reality (AR) console based on rViz, building on an REU 2022 project [GitHub link](https://github.com/yubink2/rvinci). The first phase of the project is to implement and evaluate the following two measurement tools:
+Create an augmented reality (AR) console based on rViz, building on an REU 2022 project ([GitHub link](https://github.com/yubink2/rvinci)). The first phase of the project is to implement and evaluate the following two measurement tools:
 * PSM-based measurement: Move one or more PSMs and use robot kinematics to indicate distances:
   * If one PSM, can press a button or footpedal to place a reference marker and then display distance from that marker
   * If two PSMs, can display distance between them
