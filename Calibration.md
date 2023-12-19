@@ -219,6 +219,11 @@ Notes:
 * To verify your calibration file, re-run the program and it should display a found range from 0 to the maximum value you provided (suggested is 60).
 * Since the closed-but-not-tight position depends on the user, it is not perfectly repeatable.  You will need some trials and errors to fine tune the calibration.
 
+## Validation
+
+Once you calibrated your MTM gripper, you can visually check the results using the dVRK console application (either `sawIntuitiveResearchKitQtConsoleJSON` or ROS `dvrk_robot dvrk_console_json`.  Open the GUI tab for your MTM gripper and in the **Service** section, select **Plot position**.  At that point, the graph should show the current gripper angle.  Open and close the gripper while observing the graph.  When fully open, the value should be close to 60.  When you're hitting the second spring, the values should be close to zero and finally, when the gripper is fully closed, you should reach low negative values (-40 degrees or less).
+
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/mtm/GUI-gripper-calibration-validation.png"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/mtm/GUI-gripper-calibration-validation.png" width="450"></a>
 
 # Potentiometers
 
@@ -244,10 +249,10 @@ The problem is that these values are partially based on the electronics used dur
 As for the other calibration steps, you need to have all the configuration files generated, the C++ code compiled and the current calibration performed.  Furthermore, the current implementation requires the ROS bridges and Python.  Make sure you compiled your dVRK software stack using `catkin build`.  See [build with ROS](/jhu-dvrk/sawIntuitiveResearchKit/wiki/CatkinBuild).
 
 For the offsets, we need a physical mechanism to maintain the arm in zero position (or any known position).  We currently have a fairly easy solution for the last 4 joints of the PSM.  The four metal bars/gears are in zero positions when aligned.  We tried different methods and got similar results so you should use whatever is the most convenient for you:
- * Calibration template made of plexiglass plate with holes for the pins on the 4 wheels.
-  ![Plexiglass plate to calibrate PSM pots](/jhu-dvrk/sawIntuitiveResearchKit/wiki/psm-pot-calib-plate-in-place.jpg)
- * Two vertical bars pushing on the sides using Lego pieces.  One can probably use a rubber band to pull the two vertical bars against the gears.
-  ![Lego bars to calibrate PSM pots](/jhu-dvrk/sawIntuitiveResearchKit/wiki/psm-pot-calib-lego-in-place.jpg)
+ * Calibration template made of plexiglass plate with holes for the pins on the 4 wheels.<br>
+  <a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/psm-pot-calib-plate-in-place.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/psm-pot-calib-plate-in-place.jpg" width="400"></a>
+ * Two vertical bars pushing on the sides using Lego pieces.  One can probably use a rubber band to pull the two vertical bars against the gears.<br>
+  <a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/psm-pot-calib-lego-in-place.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/psm-pot-calib-lego-in-place.jpg" width="400"></a>
 
 CAD/STL files for templates to hold the last 4 joints can be found in different repositories:
 * Laser cut: [DWG](https://github.com/hamlyn-centre/dVRK/blob/master/calibration_template.DWG), [Solidwork Part](https://github.com/hamlyn-centre/dVRK/blob/master/calibration_template.SLDPRT)
