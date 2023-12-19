@@ -40,9 +40,9 @@ Removing the tray from the console is a bit tricky.  You will first need to unpl
 
 Then you should open the cable management bar to free the cable.  Remove the screw at the pivot point, flip the bar upside-down and remove the small philips screws.  At that point, you can remove the black round grommet so you can push the round connector inside the base.  The grommet is glued so you'll need to pry it out using a flat head screw driver.  Make sure you don't damage the cable.
 
-The next step is to remove the metal  cover placed under the console.  There is a cavity under the base but it as a cover holding with 4 9/64 hex screws.  You will need to reach out under the console and find the four screws by touch.  There is just enough space between the floor and the bottom to use a small allen wrench.  This is the trickiest part of the process.
+The next step is to remove the metal  cover placed under the console.  There is a cavity under the base but it has a cover holding with 4 9/64 hex screws.  You will need to reach out under the console and find the four screws by touch.  There is just enough space between the floor and the bottom to use a small allen wrench.  Removing these 4 screws is the trickiest part of the process.
 
-Once the plate is removed, push the round connector in the round opening, push the rectangular connector in the rectangular opening and you'll be able to pull the cable from under.
+Once the cover plate is removed, push the round connector in the round opening, push the rectangular connector in the rectangular opening and you'll be able to pull the cable from under.
 
 # dVRK controller compatible foot pedals
 
