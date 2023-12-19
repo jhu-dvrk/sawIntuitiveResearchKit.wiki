@@ -34,6 +34,8 @@ The original da Vinci foot pedal tray has 5 pedals.  From left to right: CLUTCH,
 
 ## Removing the foot pedal tray
 
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/foot/removing-footpedals-console.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/foot/removing-footpedals-console.jpg" width="450"></a>
+
 Removing the tray from the console is a bit tricky.  You will first need to unplug the cable from both the foot pedal and the console.  On the console side, the connector is hidden under the plastic cover under the stereo display.  This plastic cover is holding with clips so you just have to pull it away.
 
 Then you should open the cable management bar to free the cable.  Remove the screw at the pivot point, flip the bar upside-down and remove the small philips screws.  At that point, you can remove the black round grommet so you can push the round connector inside the base.  The grommet is glued so you'll need to pry it out using a flat head screw driver.  Make sure you don't damage the cable.
@@ -48,7 +50,7 @@ The goal of this section is to show how to build some dVRK compatible foot pedal
 
 The design described below is based on up to 3 pairs of foot pedals.  One can use one, two or three pairs as needed.  The wiring allows to swap the pedals without any software reconfiguration.  This configuration is also pin compatible with the real da Vinci foot pedals.  By default, the first pair of foot pedals is wired as the right two pedals on the daVinci (from left to right: bi-coag and coag) and the second pair of pedals is wired as the left two pedals (from left to right: clutch and camera):
 
-   ![](/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/foot/dVRK-foot-pedals.jpg)
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/foot/dVRK-foot-pedals.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/foot/dVRK-foot-pedals.jpg" width="450"></a>
 
 ## Material
 
@@ -59,7 +61,7 @@ The design described below is based on up to 3 pairs of foot pedals.  One can us
 
 To minimize the amount of soldering we simply cut one DB 15 extension cable in two (one cable per foot pedal).  The wiring for two foot pedals (i.e., without the optional 3rd foot pedal for camera +/-) can be seen in the following picture (credit: Christian Hernandez):
 
-   ![](/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/foot/dVRK-foot-pedal-wiring.jpg)
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/foot/dVRK-foot-pedal-wiring.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/foot/dVRK-foot-pedal-wiring.jpg" width="450"></a>
 
 The complete wiring can be found in this [PDF file](/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/foot/dVRK-foot-pedal-wiring.pdf) or in [Altium Designer format](/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/foot/Footpedal-Wiring.SchDoc).
 
