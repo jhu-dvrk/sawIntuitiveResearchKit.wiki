@@ -9,6 +9,7 @@
    * [Gripper on MTMs](#gripper-on-mtms)
       * [Introduction](#introduction-1)
       * [Procedure](#procedure-1)
+      * [Validation](#validation)
    * [Potentiometers](#potentiometers)
       * [Introduction](#introduction-2)
       * [Requirements](#requirements)
@@ -17,7 +18,7 @@
       * [Errors during the potentiometer calibration](#errors-during-the-potentiometer-calibration)
    * [Testing calibration](#testing-calibration)
 
-<!-- Added by: anton, at: 2021-07-13T09:35-04:00 -->
+<!-- Added by: adeguet1, at: 2023-12-19T15:14-05:00 -->
 
 <!--te-->
 
