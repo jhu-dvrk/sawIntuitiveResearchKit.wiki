@@ -222,7 +222,9 @@ Notes:
 
 ## Validation
 
-Once you calibrated your MTM gripper, you can visually check the results using the dVRK console application (either `sawIntuitiveResearchKitQtConsoleJSON` or ROS `dvrk_robot dvrk_console_json`.  Open the GUI tab for your MTM gripper and in the **Service** section, select **Plot position**.  At that point, the graph should show the current gripper angle.  Open and close the gripper while observing the graph.  When fully open, the value should be close to 60.  When you're hitting the second spring, the values should be close to zero and finally, when the gripper is fully closed, you should reach low negative values (-40 degrees or less).
+Once you calibrated your MTM gripper, you can visually check the results using the dVRK console application (either `sawIntuitiveResearchKitQtConsoleJSON` or ROS `dvrk_robot dvrk_console_json`).  Open the GUI tab for your MTM gripper and in the **Service** section, select **Plot position**.
+
+At that point, the graph should show the current gripper angle.  Open and close the gripper while observing the graph.  When fully open, the value should be close to 60.  When you're hitting the second spring, the values should be close to zero and finally, when the gripper is fully closed, you should reach low negative values (-40 degrees or less).
 
 <a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/mtm/GUI-gripper-calibration-validation.png"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/mtm/GUI-gripper-calibration-validation.png" width="450"></a>
 
