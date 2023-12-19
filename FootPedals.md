@@ -1,5 +1,8 @@
 <!--ts-->
    * [Introduction](#introduction)
+   * [Orginal da Vinci foot pedals](#orginal-da-vinci-foot-pedals)
+      * [Description](#description)
+      * [Removing the foot pedal tray](#removing-the-foot-pedal-tray)
    * [dVRK controller compatible foot pedals](#dvrk-controller-compatible-foot-pedals)
       * [Material](#material)
       * [Wiring](#wiring)
@@ -8,7 +11,7 @@
       * [Compilation](#compilation)
       * [Configuration](#configuration)
 
-<!-- Added by: adeguet1, at: 2021-03-16T13:02-04:00 -->
+<!-- Added by: anton, at:  -->
 
 <!--te-->
 
@@ -22,6 +25,22 @@ This page presents alternative foot pedals that can be used the dVRK controllers
 We present two different options that are supported with the dVRK controllers and/or software:
 * Foot pedals that connect to the dVRK controllers
 * USB foot pedals with joystick emulation (most cheap foot pedals)
+
+# Orginal da Vinci foot pedals
+
+## Description
+
+The original da Vinci foot pedal tray has 5 pedals.  From left to right: CLUTCH, CAMERA, Focus +/-, GOAG and BI-COAG.  The pedals CLUTCH and CAMERA are used to clutch the MTMs and swith to-from PSM vs ECM teleoperation.  The Focus +/- is used to control the endoscope focus (there is a custom cable for the dVRK) and cauterization (mono-polar and bi-polar).  For the dVRK, we tend to use the COAG pedal as a dead-man switch in lieu of the head sensor.
+
+## Removing the foot pedal tray
+
+Removing the tray from the console is a bit tricky.  You will first need to unplug the cable from both the foot pedal and the console.  On the console side, the connector is hidden under the plastic cover under the stereo display.  This plastic cover is holding with clips so you just have to pull it away.
+
+Then you should open the cable management bar to free the cable.  Remove the screw at the pivot point, flip the bar upside-down and remove the small philips screws.  At that point, you can remove the black round grommet so you can push the round connector inside the base.  The grommet is glued so you'll need to pry it out using a flat head screw driver.  Make sure you don't damage the cable.
+
+The next step is to remove the metal  cover placed under the console.  There is a cavity under the base but it as a cover holding with 4 9/64 hex screws.  You will need to reach out under the console and find the four screws by touch.  There is just enough space between the floor and the bottom to use a small allen wrench.  This is the trickiest part of the process.
+
+Once the plate is removed, push the round connector in the round opening, push the rectangular connector in the rectangular opening and you'll be able to pull the cable from under.
 
 # dVRK controller compatible foot pedals
 
