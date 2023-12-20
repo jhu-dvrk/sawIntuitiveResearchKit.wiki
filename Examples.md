@@ -37,10 +37,10 @@ There are three ways to run the software.  The first one is the most common (_an
   * `sawIntuitiveResearchKitQtConsoleJSON` -- requires a console.json configuration file
   * `rosrun dvrk_robot dvrk_console_json` -- same as sawIntuitiveResearchKitQtConsoleJSON but with ROS topics
 
-1. Using the `cisstComponentManager` to process a [script file](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/master/share/sawIntuitiveResearchKitQtPID.cisst) that creates and connects the components (requires shared libraries):
+1. Using the `cisstComponentManager` to process a [script file](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/main/share/sawIntuitiveResearchKitQtPID.cisst) that creates and connects the components (requires shared libraries):
   * `cisstComponentManager -e sawIntuitiveResearchKitQtPID.cisst`
 
-1. Using Python to process a [script file](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/master/share/sawIntuitiveResearchKitQtPID.py) that creates and connects the components (requires shared libraries and Python wrapping):
+1. Using Python to process a [script file](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/main/share/sawIntuitiveResearchKitQtPID.py) that creates and connects the components (requires shared libraries and Python wrapping):
   * `python -i sawIntuitiveResearchKitQtPID.py`
 
 The latter two options require the software to be built using `shared` libraries (see CMake options, set by default if you build the dVRK software using ROS catkin build). The last option also requires that cisst be built with Python support, which adds a dependency on SWIG, Python, and numpy. Note that the script files and the XML files are in the `sawIntuitiveResearchKit/share` sub-directory.
@@ -160,7 +160,7 @@ This program uses the IO, Buttons and PID widgets.
 
 The PID Widget doesn't provide any direct access to all the IO features.   Before you enable the PID, make sure you use the IO widget to:
 * Power the boards.
-* Bias the encoders based on potentiometers.   Important note re. the PSM joint 7:  place the last joint near the middle before you set the encoders based on potentiometers!  Please note that the full tele-operation examples performs this step during homing. 
+* Bias the encoders based on potentiometers.   Important note re. the PSM joint 7:  place the last joint near the middle before you set the encoders based on potentiometers!  Please note that the full tele-operation examples performs this step during homing.
 
 Once you have configure the IO, you can enable the PID.
 * `Maintain position` is the safest option.  This triggers a read of the current position and uses it as target position for the controller.  Ideally, you should hold the arm close to it's home position and then click the `Maintain position` button.
@@ -190,7 +190,7 @@ The file `console.json` contains a description of your system, i.e. how many arm
 
 ## Widgets
 
-The application introduces a few new widgets.   Please note that all the homing logic is implemented in the high level components so the IO and PID widgets should only be used for monitoring and debugging.   You do not need to use the IO widget to power the boards, reset the encoders or bias the current based on current feedback.   These steps are all triggered in sequence when you hit the `Home` button on the console widget.      
+The application introduces a few new widgets.   Please note that all the homing logic is implemented in the high level components so the IO and PID widgets should only be used for monitoring and debugging.   You do not need to use the IO widget to power the boards, reset the encoders or bias the current based on current feedback.   These steps are all triggered in sequence when you hit the `Home` button on the console widget.
 
 ![Console messages GUI](/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/gui/dvrk-gui-console-messages.png)
 

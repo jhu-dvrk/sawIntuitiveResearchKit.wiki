@@ -59,16 +59,16 @@ The rotation offset is display in the Qt widget and published over ROS.
 
 ### Code
 
-* [dVRK constants](/jhu-dvrk/sawIntuitiveResearchKit/blob/master/components/include/sawIntuitiveResearchKit/mtsIntuitiveResearchKit.h) (some related to PSM teleoperation)
-* [Header file](/jhu-dvrk/sawIntuitiveResearchKit/blob/master/components/include/sawIntuitiveResearchKit/mtsTeleOperationPSM.h)
-* [Code file](/jhu-dvrk/sawIntuitiveResearchKit/blob/master/components/code/mtsTeleOperationPSM.cpp)
+* [dVRK constants](/jhu-dvrk/sawIntuitiveResearchKit/blob/main/components/include/sawIntuitiveResearchKit/mtsIntuitiveResearchKit.h) (some related to PSM teleoperation)
+* [Header file](/jhu-dvrk/sawIntuitiveResearchKit/blob/main/components/include/sawIntuitiveResearchKit/mtsTeleOperationPSM.h)
+* [Code file](/jhu-dvrk/sawIntuitiveResearchKit/blob/main/components/code/mtsTeleOperationPSM.cpp)
 
 ### API
 
 In general, see [configuration parameters (2.1)](https://dvrk.lcsr.jhu.edu/documentation/schemas/v2.1/dvrk-console.html#psm-teleops_items_configure-parameter).
 
 * State:
-  * The different states for the teleoperation components are defined in: [`mtsTeleOperationPSM.cpp`](/jhu-dvrk/sawIntuitiveResearchKit/blob/master/components/code/mtsTeleOperationPSM.cpp).
+  * The different states for the teleoperation components are defined in: [`mtsTeleOperationPSM.cpp`](/jhu-dvrk/sawIntuitiveResearchKit/blob/main/components/code/mtsTeleOperationPSM.cpp).
   * Widget: yes
   * ROS topics: `MTMx_PSMy/operating_state`, `MTMx_PSMy/state_command`
 * Scale:
@@ -104,7 +104,7 @@ On a clinical da Vinci system, there are usually 3 PSMs and only 2 MTMs.  So the
 In practice, for the dVRK, you can swap using the “Clutch” foot pedal if there are two PSMs controlled by a single MTM.  This is done using a “quick tap”, i.e. about 1/10 of a second tap on the clutch. This is similar to the Intuitive implementation on the clinical first two generations of daVincis.
 
 To do a full swap, say from MTMR/PSM1 & MTML/PSM2 to MTMR/PSM2 & MTML/PSM1 you will need to use ROS topics.
-The ROS topics are defined in https://github.com/jhu-dvrk/dvrk-ros/blob/master/dvrk_robot/src/dvrk_add_topics_functions.cpp#L41
+The ROS topics are defined in https://github.com/jhu-dvrk/dvrk-ros/blob/main/dvrk_robot/src/dvrk_add_topics_functions.cpp#L41
 
 We use the `diagnostic_msgs::KeyValue` which is a pair of strings to represent the MTM/PSM pair.
 

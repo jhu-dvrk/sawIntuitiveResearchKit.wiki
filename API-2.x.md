@@ -27,9 +27,9 @@
 
 # Introduction
 
-Each component of the dVRK described in the [software architecture](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Software-Architecture) provides a set of functionalities, i.e. commands/events for a [cisstMultiTask](https://github.com/jhu-cisst/cisst/wiki/cisstMultiTask-tutorial) component or topic/service for a ROS node (see [`dvrk_ros`](https://github.com/jhu-dvrk/dvrk-ros)`/dvrk_robot`).
+Each component of the dVRK described in the [software architecture](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Software-Architecture) provides a set of functionalities, i.e. commands/events for a [cisstMultiTask](https://github.com/jhu-cisst/cisst/wiki/cisstMultiTask-tutorial) component or topic/service for a ROS node (see ROS 1 [`dvrk_ros`](https://github.com/jhu-dvrk/dvrk-ros)`/dvrk_robot` or ROS 2 [`dvrk_robot`](https://github.com/jhu-dvrk/ros2_dvrk_robot)).
 
-In general, we try to expose most C++ commands and events as ROS topics or services under the same name.  Starting with the dVRK release 2.0, we are using the [CRTK naming convention](https://github.com/collaborative-robotics/documentation/wiki/Robot-API).  There are also some commands very specific to the dVRK not covered by CRTK.  ROS bridge for the dVRK specific commands can be found in [`dvrk_console.cpp`](https://github.com/jhu-dvrk/dvrk-ros/blob/master/dvrk_robot/src/dvrk_console.cpp).  For the CRTK commands, the [cisst to ROS CRTK bridge](https://github.com/jhu-cisst/cisst-ros) is used.
+In general, we try to expose most C++ commands and events as ROS topics or services under the same name.  Starting with the dVRK release 2.0, we are using the [CRTK naming convention](https://crtk-robotics.readthedocs.io).  There are also some commands very specific to the dVRK not covered by CRTK.  ROS bridge for the dVRK specific commands can be found in [`dvrk_console.cpp`](https://github.com/jhu-dvrk/dvrk-ros/blob/main/dvrk_robot/src/dvrk_console.cpp) for ROS 1.  For ROS 2, see [`dvrk_console.cpp`](https://github.com/jhu-dvrk/ros2_dvrk_robot/blob/main/src/dvrk_console.cpp).  For the CRTK commands, the cisst to ROS CRTK bridge ([ROS 1](https://github.com/jhu-cisst/cisst-ros), [ROS 2](https://github.com/jhu-cisst/cisst_ros2_crtk)) is used.
 
 If you are migrating your *cisstMultiTask* or ROS code from the dVRK 1.7, you can find some porting information in the [`crtk-port`](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/tree/devel/crtk-port).
 
@@ -37,18 +37,18 @@ If you are migrating your *cisstMultiTask* or ROS code from the dVRK 1.7, you ca
 
 ## All
 
-C++ class is `mtsIntuitiveResearchKitArm`.  Arm names are typically all upper case and follow the da Vinci naming convention: MTML and MTMR for MTM left and right, PSM1, PSM2 and PSM3 for PSMs and finally ECM.  ROS topics are organized in a namespace using the arm's name (e.g. `MTMR/setpoint_cp`). 
+C++ class is `mtsIntuitiveResearchKitArm`.  Arm names are typically all upper case and follow the da Vinci naming convention: MTML and MTMR for MTM left and right, PSM1, PSM2 and PSM3 for PSMs and finally ECM.  ROS topics are organized in a namespace using the arm's name (e.g. `MTMR/setpoint_cp`).
 
 ### Operating state
 
 * `state_command`
   * *cisst*: write command `std::string`
   * *ROS*: subscriber `crtk_msgs/StringStamped`
-  * [CRTK](https://github.com/collaborative-robotics/documentation/wiki/Robot-API-status)
+  * [CRTK](https://crtk-robotics.readthedocs.io)
 * `operating_state`
   * *cisst*: write event and read command `prmOperatingState`
   * *ROS*: publisher `crtk_msgs/operating_state`
-  * [CRTK](https://github.com/collaborative-robotics/documentation/wiki/Robot-API-status)
+  * [CRTK](https://crtk-robotics.readthedocs.io)
 * `desired_state`
   * *cisst*: write event `std::string`
   * *ROS*: publisher `std_msgs/String`
@@ -75,23 +75,23 @@ C++ class is `mtsIntuitiveResearchKitArm`.  Arm names are typically all upper ca
 * `measured_cp`
   * *cisst*: read command `prmPositionCartesianGet`
   * *ROS*: publisher `geometry_msgs/TransformStamped`
-  * [CRTK](https://github.com/collaborative-robotics/documentation/wiki/Robot-API-motion).  Measured cartesian position.
+  * [CRTK](https://crtk-robotics.readthedocs.io).  Measured cartesian position.
 * `measured_cv`
   * *cisst*: read command `prmVelocityCartesianGet`
   * *ROS*: publisher `geometry_msgs/TwistStamped`
-  * [CRTK](https://github.com/collaborative-robotics/documentation/wiki/Robot-API-motion).  Measured cartesian velocity.
+  * [CRTK](https://crtk-robotics.readthedocs.io).  Measured cartesian velocity.
 * `measured_js`
   * *cisst*: read command `prmStateJoint`
   * *ROS*: publisher `sensor_msgs/JointState`
-  * [CRTK](https://github.com/collaborative-robotics/documentation/wiki/Robot-API-motion).  Measured joint state (position, velocity, effort).
+  * [CRTK](https://crtk-robotics.readthedocs.io).  Measured joint state (position, velocity, effort).
 * `setpoint_cp`
   * *cisst*: read command `prmPositionCartesianGet`
   * *ROS*: publisher `geometry_msgs/TransformStamped`
-  * [CRTK](https://github.com/collaborative-robotics/documentation/wiki/Robot-API-motion).  Cartesian position setpoint.
+  * [CRTK](https://crtk-robotics.readthedocs.io).  Cartesian position setpoint.
 * `setpoint_js`
   * *cisst*: read command `prmStateJoint`
   * *ROS*: publisher `sensor_msgs/JointState`
-  * [CRTK](https://github.com/collaborative-robotics/documentation/wiki/Robot-API-motion).  Joint setpoint (either position or effort).
+  * [CRTK](https://crtk-robotics.readthedocs.io).  Joint setpoint (either position or effort).
 * `local/measured_cp`
   * *cisst*: read command `prmPositionCartesianGet`
   * *ROS*: publisher `geometry_msgs/TransformStamped`
@@ -107,7 +107,7 @@ C++ class is `mtsIntuitiveResearchKitArm`.  Arm names are typically all upper ca
 * `body/measured_cf`
   * *cisst*: read command `prmForceCartesianGet`
   * *ROS*: publisher `geometry_msgs/WrenchStamped`
-  * dVRK specific.  Estimated forces on the end effector.  These are computed using the current feedback on the actuators.  From there, the joint efforts are estimated using the actuator to joint coupling matrix.  See also `body/set_cf_orientation_absolute` and [cisstRobot](https://github.com/jhu-cisst/cisst/wiki/cisstRobot-robManipulator).  Finally, the cartesian effort is computed using the jacobian.  This is a rough cartesian force emulation as the computations don't take into account gravity compensation nor any other dynamic model or the arm. 
+  * dVRK specific.  Estimated forces on the end effector.  These are computed using the current feedback on the actuators.  From there, the joint efforts are estimated using the actuator to joint coupling matrix.  See also `body/set_cf_orientation_absolute` and [cisstRobot](https://github.com/jhu-cisst/cisst/wiki/cisstRobot-robManipulator).  Finally, the cartesian effort is computed using the jacobian.  This is a rough cartesian force emulation as the computations don't take into account gravity compensation nor any other dynamic model or the arm.
 * `spatial/jacobian`
   * *cisst*: read command `vctDoubleMat`
   * *ROS*: publisher `std_msgs/Float64MultiArray`
@@ -138,19 +138,19 @@ C++ class is `mtsIntuitiveResearchKitArm`.  Arm names are typically all upper ca
 * `servo_cp`
   * *cisst*: write command `prmPositionCartesianSet`
   * *ROS*: subscriber `geometry_msgs/TransformStamped`
-  * [CRTK](https://github.com/collaborative-robotics/documentation/wiki/Robot-API-motion).  Set cartesian position goal for low-level controller (PID).  **Use with caution**, goals should be reachable within a single clock tick (< 1 ms).  Use `move_cp` for large motions.
+  * [CRTK](https://crtk-robotics.readthedocs.io).  Set cartesian position goal for low-level controller (PID).  **Use with caution**, goals should be reachable within a single clock tick (< 1 ms).  Use `move_cp` for large motions.
 * `servo_jf`
   * *cisst*: write command `prmForceTorqueJointSet`
   * *ROS*: subscriber `sensor_msgs/JointState`
-  * [CRTK](https://github.com/collaborative-robotics/documentation/wiki/Robot-API-motion).  Set joint effort goal for low-level controller (direct current control).  **Use with caution**, the only safety mechanism built in is the cap on maximum motor current.
+  * [CRTK](https://crtk-robotics.readthedocs.io).  Set joint effort goal for low-level controller (direct current control).  **Use with caution**, the only safety mechanism built in is the cap on maximum motor current.
 * `servo_jp`
   * *cisst*: write command `prmPositionJointSet`
   * *ROS*: subscriber `sensor_msgs/JointState`
-  * [CRTK](https://github.com/collaborative-robotics/documentation/wiki/Robot-API-motion).  Set joint position goal for low-level controller (PID).  **Use with caution**, goals should be reachable within a single clock tick (< 1 ms).  Use `move_jp` or `move_jr` for large motions.
+  * [CRTK](https://crtk-robotics.readthedocs.io).  Set joint position goal for low-level controller (PID).  **Use with caution**, goals should be reachable within a single clock tick (< 1 ms).  Use `move_jp` or `move_jr` for large motions.
 * `servo_jr`
   * *cisst*: write command `prmPositionJointSet`
   * *ROS*: subscriber `sensor_msgs/JointState`
-  * [CRTK](https://github.com/collaborative-robotics/documentation/wiki/Robot-API-motion). Set joint relative position goal for low-level controller (PID).  The goal is defined as an increment that will be added to the current `setpoint_jp`.  See also notes for `servo_jp`.
+  * [CRTK](https://crtk-robotics.readthedocs.io). Set joint relative position goal for low-level controller (PID).  The goal is defined as an increment that will be added to the current `setpoint_jp`.  See also notes for `servo_jp`.
 * `spatial/servo_cf`
   * *cisst*: write command `prmForceCartesianSet`
   * *ROS*: subscriber `geometry_msgs/WrenchStamped`
@@ -158,7 +158,7 @@ C++ class is `mtsIntuitiveResearchKitArm`.  Arm names are typically all upper ca
 * `body/servo_cf`
   * *cisst*: write command `prmForceCartesianSet`
   * *ROS*: subscriber `geometry_msgs/WrenchStamped`
-  * dVRK specific.  Set cartesian effort goal for low-level controller using `body/jacobian` (direct current control).  **Use with caution**, the only safety mechanism built in is the cap on maximum motor current.  Useful for haptic on MTM.  By default direction of force is defined by the orientation of the end effector.  To use the absolute orientation, toggle on/off using `body/set_cf_orientation_absolute`.  Gravity compensation will be added based on last call to `use_gravity_compensation` (for MTMs and ECM).  See [cisstRobot](https://github.com/jhu-cisst/cisst/wiki/cisstRobot-robManipulator).  
+  * dVRK specific.  Set cartesian effort goal for low-level controller using `body/jacobian` (direct current control).  **Use with caution**, the only safety mechanism built in is the cap on maximum motor current.  Useful for haptic on MTM.  By default direction of force is defined by the orientation of the end effector.  To use the absolute orientation, toggle on/off using `body/set_cf_orientation_absolute`.  Gravity compensation will be added based on last call to `use_gravity_compensation` (for MTMs and ECM).  See [cisstRobot](https://github.com/jhu-cisst/cisst/wiki/cisstRobot-robManipulator).
 * `set_cartesian_impedance_gains`
   * *cisst*: write command `prmCartesianImpedanceGains`
   * *ROS*: subscriber `cisst_msgs/prmCartesianImpedanceGains`
@@ -166,26 +166,26 @@ C++ class is `mtsIntuitiveResearchKitArm`.  Arm names are typically all upper ca
 * `move_cp`
   * *cisst*: write command `prmPositionCartesianSet`
   * *ROS*: subscriber `geometry_msgs/TransformStamped`
-  * [CRTK](https://github.com/collaborative-robotics/documentation/wiki/Robot-API-motion).  Set cartesian trajectory goal.  The current implementation converts the cartesian goal into a joint trajectory goal and then execute the trajectory in joint space.  Therefore the current controller doesn't generate straight lines in cartesian space. See `move_jp`.
+  * [CRTK](https://crtk-robotics.readthedocs.io).  Set cartesian trajectory goal.  The current implementation converts the cartesian goal into a joint trajectory goal and then execute the trajectory in joint space.  Therefore the current controller doesn't generate straight lines in cartesian space. See `move_jp`.
 * `move_jp`
   * *cisst*: write command `prmPositionJointSet`
   * *ROS*: subscriber `sensor_msgs/JointState`
-  * [CRTK](https://github.com/collaborative-robotics/documentation/wiki/Robot-API-motion).  Set joint trajectory goal.
+  * [CRTK](https://crtk-robotics.readthedocs.io).  Set joint trajectory goal.
     * Goal can be changed before the trajectory is completed.  The trajectory generator will use the current joint velocities and accelerations to smooth the trajectory.
-    * User can check if the trajectory is completed using `is_busy` from the `operating_state` 
+    * User can check if the trajectory is completed using `is_busy` from the `operating_state`
     * The current implementation assumes the final velocity is zero.  Sending a fast succession of goals can generate a stop-and-go motion
-    * Internally, the dVRK code uses the class `robReflexxes` from [*cisstRobot*](https://github.com/jhu-cisst/cisst/tree/master/cisstRobot) (wrapper for [Reflexxes Type II Library](www.reflexxes.com))
+    * Internally, the dVRK code uses the class `robReflexxes` from [*cisstRobot*](https://github.com/jhu-cisst/cisst/tree/main/cisstRobot) (wrapper for [Reflexxes Type II Library](www.reflexxes.com))
 * `move_jr`
   * *cisst*: write command `prmPositionJointSet`
   * *ROS*: subscriber `sensor_msgs/JointState`
-  * [CRTK](https://github.com/collaborative-robotics/documentation/wiki/Robot-API-motion).  Set relative joint trajectory goal.  See `move_jp`.
+  * [CRTK](https://crtk-robotics.readthedocs.io).  Set relative joint trajectory goal.  See `move_jp`.
 
 ### Configuration
 
 * `use_gravity_compensation`
   * *cisst*: write command `bool`
   * *ROS*: subscriber `std_msgs/Bool`
-  * dVRK specific.  Turn on or off gravity compensation.  As of dVRK 1.7, gravity compensation is well supported for [MTMs](/jhu-dvrk/dvrk-gravity-compensation/blob/master/README.md).  ECM gravity compensation has been introduced in dVRK 2.0 but is roughly tuned.  It is used to help the low level controller (PID) and when the arm is in manual mode ("clutched"). 
+  * dVRK specific.  Turn on or off gravity compensation.  As of dVRK 1.7, gravity compensation is well supported for [MTMs](/jhu-dvrk/dvrk-gravity-compensation/blob/devel/README.md).  ECM gravity compensation has been introduced in dVRK 2.0 but is roughly tuned.  It is used to help the low level controller (PID) and when the arm is in manual mode ("clutched").
 * `body/set_cf_orientation_absolute`
   * *cisst*: write command `bool`
   * *ROS*: subscriber `std_msgs/Bool`
@@ -239,7 +239,7 @@ C++ class is `mtsIntuitiveResearchKitArmMTM`.
 * `gripper/measured_js`
   * *cisst*: read command `prmStateJoint`
   * *ROS*: publisher `sensor_msgs/JointState`
-  * [CRTK](https://github.com/collaborative-robotics/documentation/wiki/Robot-API-motion).  `measured_js` for the MTM gripper.  The only field available is the position of the gripper.  These is no measurement available for velocity or effort.  
+  * [CRTK](https://crtk-robotics.readthedocs.io).  `measured_js` for the MTM gripper.  The only field available is the position of the gripper.  These is no measurement available for velocity or effort.
 * `gripper/closed`:
   * *cisst*: event write `bool`
   * *ROS*: publisher `std_msgs/Bool`
@@ -247,7 +247,7 @@ C++ class is `mtsIntuitiveResearchKitArmMTM`.
 * `gripper/pinch`
   * *cisst*: event void
   * *ROS*: publisher `std_msgs/Empty`
-  * dVRK specific.  Provided for backward compatibility.  Same as `gripper/closed` is `true`. 
+  * dVRK specific.  Provided for backward compatibility.  Same as `gripper/closed` is `true`.
 * `orientation_locked`
   * *cisst*: event write `bool`
   * *ROS*: publisher `std_msgs/Bool`
@@ -268,23 +268,23 @@ C++ class is `mtsIntuitiveResearchKitArmPSM`.
 * `jaw/measured_js`
   * *cisst*: read command `prmStateJoint`
   * *ROS*: publisher `sensor_msgs/JointState`
-  * [CRTK](https://github.com/collaborative-robotics/documentation/wiki/Robot-API-motion).  `measured_js` for the PSM jaws.  Position, velocity and effort are provided.  Effort is based on the current feedback and can be affected by multiple factors so it is not an exact torque applied on the jaws.
+  * [CRTK](https://crtk-robotics.readthedocs.io).  `measured_js` for the PSM jaws.  Position, velocity and effort are provided.  Effort is based on the current feedback and can be affected by multiple factors so it is not an exact torque applied on the jaws.
 * `jaw/setpoint_js`
   * *cisst*: read command `prmStateJoint`
   * *ROS*: publisher `sensor_msgs/JointState`
-  * [CRTK](https://github.com/collaborative-robotics/documentation/wiki/Robot-API-motion).  `setpoint_js` for the PSM jaws.  
+  * [CRTK](https://crtk-robotics.readthedocs.io).  `setpoint_js` for the PSM jaws.
 * `jaw/servo_jf`
   * *cisst*: write command `prmForceTorqueJointSet`
   * *ROS*: subscriber `sensor_msgs/JointState`
-  * [CRTK](https://github.com/collaborative-robotics/documentation/wiki/Robot-API-motion).  `servo_jf` for the PSM jaws.
+  * [CRTK](https://crtk-robotics.readthedocs.io).  `servo_jf` for the PSM jaws.
 * `jaw/servo_jp`
   * *cisst*: write command `prmPositionJointSet`
   * *ROS*: subscriber `sensor_msgs/JointState`
-  * [CRTK](https://github.com/collaborative-robotics/documentation/wiki/Robot-API-motion).  `servo_jp` for the PSM jaws.
+  * [CRTK](https://crtk-robotics.readthedocs.io).  `servo_jp` for the PSM jaws.
 * `jaw/move_jp`
   * *cisst*: write command `prmPositionJointSet`
   * *ROS*: subscriber `sensor_msgs/JointState`
-  * [CRTK](https://github.com/collaborative-robotics/documentation/wiki/Robot-API-motion).  `move_jp` for the PSM jaws.
+  * [CRTK](https://crtk-robotics.readthedocs.io).  `move_jp` for the PSM jaws.
 * `tool_type`
   * *cisst*: event write `std::string`
   * *ROS*: publisher `std_msgs/String`
@@ -355,7 +355,7 @@ C++ class is `mtsTeleOperationPSM`.  Tele-operation components names are typical
   * *ROS*: subscriber `std_msgs/Float64`
   * dVRK specific.  Set the scaling factor between the MTM and PSM translations.  This command changes the scale for this tele-operation component only.  **Use with caution**, it might be confusing for a user if both hands are not using the same scale.  User should most likely use the `console/teleop/set_scale` command instead.  This setting can also be changed using the GUI.
 * `align_mtm`
-  * *cisst*: event write `bool` 
+  * *cisst*: event write `bool`
   * *ROS*: publisher `std_msgs/Bool`
   * dVRK specific.  Indicates if the tele-operation component will attempt to align the MTM orientation (with respect to the stereo display) to the orientation of the PSM end effector (with respect to the camera).  See `set_align_mtm`.
 * `alignment_offset`
@@ -382,7 +382,7 @@ C++ class is `mtsTeleOperationPSM`.  Tele-operation components names are typical
   * *cisst*: write command `bool`
   * *ROS*: subscriber `std_msgs/Bool`
   * dVRK specific.  Lock the orientation.  On the PSM side, the tele-operation component will only send rotation commands and will not change the position of the tool tip.  There is no effect on the MTM side.  This setting can also be changed using the GUI.
-* `set_registration_rotation` (obsolete): 
+* `set_registration_rotation` (obsolete):
 
 ## ECM Tele-operation
 
@@ -426,7 +426,7 @@ C++ class is `mtsIntuitiveResearchKitConsole`.
 * `console/power_on`
   * *cisst*: void command
   * *ROS*: subscriber `std_msgs/Empty`
-  * dVRK specific.  Trigger power on sequence for the whole system.  If some arms are in `FAULT` state, this method will first `disable` them. 
+  * dVRK specific.  Trigger power on sequence for the whole system.  If some arms are in `FAULT` state, this method will first `disable` them.
 * `console/home`
   * *cisst*: void command
   * *ROS*: subscriber `std_msgs/Empty`
@@ -462,7 +462,7 @@ C++ class is `mtsIntuitiveResearchKitConsole`.
 * `console/set_volume`
   * *cisst*: write command `double`
   * *ROS*: subscriber `std_msgs/Float64`
-  * dVRK specific.  Set the 
+  * dVRK specific.  Set the
 * `console/string_to_speech`
   * *cisst*: write command `std::string`
   * *ROS*: subscriber `std_msgs/String`
@@ -477,7 +477,7 @@ C++ class is `mtsIntuitiveResearchKitConsole`.
 * `console/teleop/enabled`
   * *cisst*: event write `bool`
   * *ROS*: publisher `std_msgs/Bool`
-  * dVRK specific.  Indicates if the tele-operation is enabled at the console level. 
+  * dVRK specific.  Indicates if the tele-operation is enabled at the console level.
 * `console/teleop/enable`
   * *cisst*: write command `bool`
   * *ROS*: subscriber `std_msgs/Bool`

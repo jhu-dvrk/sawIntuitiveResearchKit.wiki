@@ -83,7 +83,7 @@ See Ikegami HD section, most of the system is similar except the cameras.  Some 
 ## Custom cameras
 
 Contributions from the dVRK community can go here.
- 
+
 # Displays
 
 At the other end of the video pipeline, we have the stereo viewer.  It can be either the HRSV provided by Intuitive or your own display (3D or not).
@@ -91,7 +91,7 @@ At the other end of the video pipeline, we have the stereo viewer.  It can be ei
 ## ISI SD HRSV
 
 The da Vinci Classic came with two SD CRT (Cathodic Ray Tube) monitors, their resolution is 640x480.  The connectors on the back of the monitor is not totally standard and each group will have to build a custom cable to provide a VGA interface.   One can find instructions on the [ISI Research Wiki](https://research.intusurg.com/index.php/DVRK:Topics:StereoViewer) **[Password protected]**.
- 
+
 ## ISI HD HRSV
 
 The da Vinci S consoles came with two higher resolution CRTs (1024x768).  These monitors have a standard VGA input and you don't need any special adapter.
@@ -116,7 +116,7 @@ You will need some standard cables as well as a pair of video converters (one fo
  * S-Video to VGA, one could use: --- find suggestion from community
  * SDI to VGA, one could use: --- find suggestion from community
 
-# Software based pipeline 
+# Software based pipeline
 
 If you need to process the video inputs (e.g. camera calibration, filtering, 3D reconstruction...) or modify the videos being displayed (camera distortion compensation, overlays, messages...) you will need to put a PC in the middle of the video pipeline.   In this case, the main 3 "components" on the PC are:
  * Frame grabbers
@@ -125,4 +125,4 @@ If you need to process the video inputs (e.g. camera calibration, filtering, 3D 
 
 ![Software based video pipeline](/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/video/video-pipeline-software.png)
 
-For the frame grabbers and software, you can find some documentation on the [dVRK ROS GitHub repository](https://github.com/jhu-dvrk/dvrk-ros/blob/master/dvrk_robot/video.md).
+For the frame grabbers and software, you can find some documentation on the [dVRK ROS GitHub repository](https://github.com/jhu-dvrk/dvrk-ros/blob/main/dvrk_robot/video.md).

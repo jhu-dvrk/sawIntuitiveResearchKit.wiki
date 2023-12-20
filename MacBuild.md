@@ -63,7 +63,7 @@ Then in CMake, configure and generate.   In the build tree, build using `make` a
 
 In CMake, use the generator "Unix Makefiles" and the source tree should be `/Users/you/dVRK/cisst-saw`.
 
-In CMake, change the following settings (for reference, the [GitHub workflow](https://github.com/jhu-dvrk/dvrk-github-workflow/tree/master/.github/workflows) uses a CMake config file):
+In CMake, change the following settings (for reference, the [GitHub workflow](https://github.com/jhu-dvrk/dvrk-github-workflow/tree/main/.github/workflows) uses a CMake config file):
  * `CMAKE_BUILD_TYPE` to `Release`
  * `CMAKE_INSTALL_PREFIX` to `/Users/you/dVRK/install`
  * `CISSTNETLIB_DIR` to `/Users/you/dVRK/install`

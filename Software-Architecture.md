@@ -94,7 +94,7 @@ The class `mtsRobotIO1394` is part of the [sawRobotIO1394](https://github.com/jh
 * velocity estimation based on encoder counts and time since last change
 * actuator/joint coupling for positions and efforts
 * extra safety checks (consistency between potentiometers and encoders, compare required and measured current)
-* configuration using XML, see `sawRobotIO*.xml` files in sawIntuitiveResearchKit [shared directory](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/tree/master/share/jhu-daVinci)
+* configuration using XML, see `sawRobotIO*.xml` files in sawIntuitiveResearchKit [shared directory](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/tree/main/share/jhu-daVinci)
 * support for motors and brakes (e.g. dVRK ECM)
 * _cisstMultiTask_ interfaces
 
@@ -104,7 +104,7 @@ The class `mtsPID` is part of the [sawControllers](https://github.com/jhu-saw/sa
 * a PID controller
 * clamp requested position within joint limits
 * check for PID tracking errors
-* configuration using XML, see `sawControllersPID*.xml` files in sawIntuitiveResearchKit [shared directory](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/tree/master/share)
+* configuration using XML, see `sawControllersPID*.xml` files in sawIntuitiveResearchKit [shared directory](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/tree/main/share)
 * _cisstMultiTask_ interfaces
 
 ## Arm classes
@@ -126,7 +126,7 @@ Each of these instantiates some virtual methods to reflect each arm characterist
 * kinematics
 * homing procedure including different states (e.g. sterile adapter and tool for PSMs)
 
-ECM and MTM classes currently use a text based configuration file which defines the DH parameters, see `dv*.rob` files in sawIntuitiveResearchKit [shared directory](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/tree/master/share).  PSMs use a different file format (JSON based) containing the DH parameters as well as actuator/joint coupling matrices, joint limits, ... This file format centralizes all the parameters specific to a given tool (e.g. large needle driver).  See `psm*.json` in the [shared directory](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/tree/master/share).
+ECM and MTM classes currently use a text based configuration file which defines the DH parameters, see `dv*.rob` files in sawIntuitiveResearchKit [shared directory](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/tree/main/share).  PSMs use a different file format (JSON based) containing the DH parameters as well as actuator/joint coupling matrices, joint limits, ... This file format centralizes all the parameters specific to a given tool (e.g. large needle driver).  See `psm*.json` in the [shared directory](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/tree/main/share).
 
 Most application should communicate with the arm classes to make sure that state of the system is consistent.  IO and PID components should be used in "read only" mode.
 
@@ -134,9 +134,9 @@ Most application should communicate with the arm classes to make sure that state
 
 The class `mtsTeleOperation` is part of the [sawControllers](https://github.com/jhu-saw/sawControllers) library.  It provides:
 * a naive position based tele-operation
-* API to set orientation between master and slave
+* API to set orientation between the MTM and the PSM
 * handles operator present and clutch
-* options to lock position or orientation of slave arm
+* options to lock position or orientation of the PSM
 * _cisstMultiTask_ interfaces
 
 ## Console
@@ -157,7 +157,7 @@ The console class, `mtsIntuitiveResearchKitConsole` is part of the [sawIntuitive
 
 The console class also manages all the connections between the _cisstMultiTask_ components which can be tedious when done manually.  The console class is used in `sawIntuitiveResearchKitQtConsoleJSON` and in the ROS application `dvrk_robot/dvrk_console_json`.  Using one of these two applications and a custom console configuration file, one should be able to configure pretty much any system without any C++ programming nor compilation; e.g. just one arm, one pair of arms with or without tele-operation, all arms...
 
-The configuration files are JSON based, see `console*.json` files in sawIntuitiveResearchKit [shared directory](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/tree/master/share).  The subdirectory `jhu-dVRK` contains files for a research kit (i.e. just MTMs and PSMs) while the directory `jhu-daVinci` contains examples for a full system, including setup joints and ECM.
+The configuration files are JSON based, see `console*.json` files in sawIntuitiveResearchKit [shared directory](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/tree/main/share).  The subdirectory `jhu-dVRK` contains files for a research kit (i.e. just MTMs and PSMs) while the directory `jhu-daVinci` contains examples for a full system, including setup joints and ECM.
 
 # Qt widgets
 
@@ -203,12 +203,12 @@ The class `mtsIntuitiveResearchKitConsoleQtWidget` is part of the [sawIntuitiveR
 
 To interface with ROS, we use the `mtsROSBridge` class from the _cisst_ros_bridge_ library (part of the [dvrk_ros](https://github.com/jhu-cisst/cisst-ros) package).  This class allows to interface ROS topics (subscribers and publishers) to _cisstMultiTask_ commands and events.  This library also provides conversion methods between _cisst_ data types and ROS messages.  Finally, we can forward the dVRK messages (status, warning and errors) to the ROS log system.
 
-The main ROS executable is `dvrk_console_json`, part of the _dvrk_ros_/_dvrk_robot_ ROS package.  This simple program uses the `mtsIntuitiveResearchKitConsole` and `dvrk_console` class to configure an application (with Qt Widgets optional) from a JSON console configuration file (see [code](https://github.com/jhu-dvrk/dvrk-ros/blob/master/dvrk_robot/src/dvrk_console_json.cpp)).  The ROS bridge is based on the [cisst CRTK ROS bridge](https://github.com/jhu-cisst/cisst-ros).
+The main ROS executable is `dvrk_console_json`, part of the _dvrk_ros_/_dvrk_robot_ ROS package.  This simple program uses the `mtsIntuitiveResearchKitConsole` and `dvrk_console` class to configure an application (with Qt Widgets optional) from a JSON console configuration file (see [code](https://github.com/jhu-dvrk/dvrk-ros/blob/main/dvrk_robot/src/dvrk_console_json.cpp)).  The ROS bridge is based on the [cisst CRTK ROS bridge](https://github.com/jhu-cisst/cisst-ros).
 
 ## Python
 
-One can use the dVRK ROS topics directly from Python using the ROS Python package.  For simple applications, we also provide a lightweight wrapper with high level methods.  This wrapper hides some of the details of implementation (specially event handling) and convert the (idiotic) ROS messages to usable data types (e.g. KDL frames).   The source code and examples are provided in _dvrk_ros_ in the [`dvrk_python/src`](https://github.com/jhu-dvrk/dvrk-ros/tree/master/dvrk_python/src) directory.  The dVRK Python client library is based on the [CRTK Python client](https://github.com/collaborative-robotics/crtk_python_client).
+One can use the dVRK ROS topics directly from Python using the ROS Python package.  For simple applications, we also provide a lightweight wrapper with high level methods.  This wrapper hides some of the details of implementation (specially event handling) and convert the (idiotic) ROS messages to usable data types (e.g. KDL frames).   The source code and examples are provided in _dvrk_ros_ in the [`dvrk_python/src`](https://github.com/jhu-dvrk/dvrk-ros/tree/main/dvrk_python/src) directory.  The dVRK Python client library is based on the [CRTK Python client](https://github.com/collaborative-robotics/crtk_python_client).
 
 ## Matlab
 
-One can use the dVRK ROS topics directly from Matlab using the Robotics System Toolbox for Matlab 2015a or later.   You need to buy this toolbox from MathWorks if you don't already have it.   One nice aspect of this approach is that you can develop your application on any OS supported by Matlab, including Linux, Windows, Mac OS.  For simple applications, we also provide a lightweight wrapper with high level methods.  This wrapper hides some of the details of implementation (specially event handling) and convert the (idiotic) ROS messages to usable data types (e.g. 4x4 homogeneous matrix).   The source code is provided in _dvrk_ros_ in the [`dvrk_matlab`](https://github.com/jhu-dvrk/dvrk-ros/tree/master/dvrk_matlab) directory.  The dVRK Matlab client library is based on the [CRTK Matlab client](https://github.com/collaborative-robotics/crtk_matlab_client).
+One can use the dVRK ROS topics directly from Matlab using the Robotics System Toolbox for Matlab 2015a or later.   You need to buy this toolbox from MathWorks if you don't already have it.   One nice aspect of this approach is that you can develop your application on any OS supported by Matlab, including Linux, Windows, Mac OS.  For simple applications, we also provide a lightweight wrapper with high level methods.  This wrapper hides some of the details of implementation (specially event handling) and convert the (idiotic) ROS messages to usable data types (e.g. 4x4 homogeneous matrix).   The source code is provided in _dvrk_ros_ in the [`dvrk_matlab`](https://github.com/jhu-dvrk/dvrk-ros/tree/main/dvrk_matlab) directory.  The dVRK Matlab client library is based on the [CRTK Matlab client](https://github.com/collaborative-robotics/crtk_matlab_client).

@@ -51,7 +51,7 @@ For ROS, you will need these extra repositories
 * http://github.com/jhu-dvrk/dvrk-ros.git - ROS bridge, data files, ... specific to the dVRK/ROS integration	
 
 We provide two ways to build the software:
-* Automatically download and build using the bash file [autocisst.sh](https://raw.githubusercontent.com/jhu-dvrk/sawIntuitiveResearchKit/master/share/autocisst.sh)
+* Automatically download and build using the bash file [autocisst.sh](https://raw.githubusercontent.com/jhu-dvrk/sawIntuitiveResearchKit/main/share/autocisst.sh)
 * Download, configure and build step by step manually 
 
 Essentially, the `autocisst.sh` file performs all the steps described in the manual build section.
@@ -67,7 +67,7 @@ To use autocisst.sh to automatically download and build the cisst library and sa
   mkdir -p ~/dev/cisst
   cd ~/dev/cisst
   # download autocisst.sh
-  wget https://raw.githubusercontent.com/jhu-dvrk/sawIntuitiveResearchKit/master/share/autocisst.sh
+  wget https://raw.githubusercontent.com/jhu-dvrk/sawIntuitiveResearchKit/main/share/autocisst.sh
   # run script 
   bash ./autocisst.sh
   ```

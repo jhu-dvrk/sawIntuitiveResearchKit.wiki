@@ -45,13 +45,13 @@ This page describes how to use the Setup Joints (SUJs) with the dVRK.  This is u
 
 ## Purpose
 
-The SUJs (Set Up Joints) are passive arms with electric brakes.  They are used to position the patient side arms remote centers of motion (RCM) on the patient.  Once the system is set up for a surgery, the SUJs are not supposed to be moved until the end of the surgery.  Depending on the daVinci, there are between 3 and 4 SUJs mounted on the patient cart.  All systems have an ECM SUJ mounted on the front of the support column.  All systems also have 2 PSM SUJs, one for the PSM1 (mounted on the right) and one for the PSM2 (mounted on the left).  For systems with a third PSM, the PSM3 SUJ is mounted on the front of the center column, under the ECM SUJ. 
+The SUJs (Set Up Joints) are passive arms with electric brakes.  They are used to position the patient side arms remote centers of motion (RCM) on the patient.  Once the system is set up for a surgery, the SUJs are not supposed to be moved until the end of the surgery.  Depending on the daVinci, there are between 3 and 4 SUJs mounted on the patient cart.  All systems have an ECM SUJ mounted on the front of the support column.  All systems also have 2 PSM SUJs, one for the PSM1 (mounted on the right) and one for the PSM2 (mounted on the left).  For systems with a third PSM, the PSM3 SUJ is mounted on the front of the center column, under the ECM SUJ.
 
 ## Original hardware
 
 The setup joints use potentiometers to read the joint positions.   Each joint has two potentiometers and each arm has up to 6 joints.  So we have a total of 48 potentiometers, each provides a voltage that needs to be converted to an angle (revolute joints) or distance (prismatic joints).
 
-The brakes are controlled per arm, not per joint.  The SUJ arms for the PSM1, PSM2 and ECM have counter weights inside the vertical column so they can be moved up and down manually once the brakes are released.  Finally, some patient carts come with a third PSM (aka PSM3).  The PSM3 SUJ is mounted under the ECM SUJ and doesn't have a counter weight for up and down motion.  It can be lifted using a separate motor mounted at the base of the patient cart. 
+The brakes are controlled per arm, not per joint.  The SUJ arms for the PSM1, PSM2 and ECM have counter weights inside the vertical column so they can be moved up and down manually once the brakes are released.  Finally, some patient carts come with a third PSM (aka PSM3).  The PSM3 SUJ is mounted under the ECM SUJ and doesn't have a counter weight for up and down motion.  It can be lifted using a separate motor mounted at the base of the patient cart.
 
 ## dVRK usage
 
@@ -68,7 +68,7 @@ The dVRK software stack provides all the functions and parameters needed to comp
 Physical buttons are also used by the software to release the SUJ brakes and the SUJ PSM3 lift.  The following "buttons" are supported:
 * Physical button on SUJ arms (black handle).   The only SUJ arms with this button are the SUJ PSM1 and SUJ PSM2.
 * Physical button on the actual arm (i.e. ECM or PSM).  On the ECM, black handle on top of parallel link.  On the PSMs, white button on the side of the parallel link.  **Note:** the software can only handle these buttons if the actual arm controller (i.e. ECM, PSM1, PSM2 and/or PSM3) is used by the dVRK software since these buttons are wired along the other arm signals.
-* Software "clutch" button for all SUJ.  The "button" is found in the Qt widget for the SUJ arm.  You have to press continuously on the button to release the brake.  This logic prevents users from accidentally keeping the brakes released. 
+* Software "clutch" button for all SUJ.  The "button" is found in the Qt widget for the SUJ arm.  You have to press continuously on the button to release the brake.  This logic prevents users from accidentally keeping the brakes released.
 * Physical lift toggle button on PSM3.  This button is usually attached on the parallel link of the PSM3 using a velcro strap.
 * Software "lift" up and down buttons for SUJ PSM3.
 
@@ -90,8 +90,8 @@ These dimensions are used to determine the scales on the labels.
 
 Joints diameters:
 * 0: Translation, where's the origin?
-* 1: Rotation, vertical axis, diameter 147.5 mm, circumference 463.4 mm (all -90/+90)  
-* 2: Rotation, vertical axis, diameter 133.5 mm, circumference 419.4 mm (PSM1 -135/0, PSM2 0/+135, PSM3/ECM -90/+90) 
+* 1: Rotation, vertical axis, diameter 147.5 mm, circumference 463.4 mm (all -90/+90)
+* 2: Rotation, vertical axis, diameter 133.5 mm, circumference 419.4 mm (PSM1 -135/0, PSM2 0/+135, PSM3/ECM -90/+90)
 * 3: Rotation, vertical axis, diameter 107.5 mm, circumference 337.7 mm (all -90/+90)
 * 4: Rotation, horizontal axis, diameter 93.3 mm, circumference 293.1 mm (PSMs only -135/+135)
 * 5: Rotation, "vertical" axis, diameter 89.4 mm, circumference 280.9 mm (PSMs only -135/+135)
@@ -151,10 +151,10 @@ For the ECM, **make sure the label for the 3rd joint is positioned so 180 is on 
 
 # dVRK configuration files
 
-The simplest way to create the configuration files for your system is to start from the files in the [`share/jhu-daVinci`](/jhu-dvrk/sawIntuitiveResearchKit/tree/master/share/jhu-daVinci) directory.  The main files are:
+The simplest way to create the configuration files for your system is to start from the files in the [`share/jhu-daVinci`](/jhu-dvrk/sawIntuitiveResearchKit/tree/main/share/jhu-daVinci) directory.  The main files are:
  * `sawRobotIO1394-SUJ.xml`.  This file is unique to each systems since it is calibrated for current feedback (see [current calibration](jhu-dvrk/sawIntuitiveResearchKit/wiki/Calibration)) so you should keep it in your system's directory (e.g. `share/mylarb-daVinci`).
  * `suj-ECM-1-2-3.json`.  This file contains the DH parameters for all the SUJs as well as the calibration results for the potentiometers to joint values conversion.  As such, this file is also specific to each system.
- * `console-SUJ*.json`.  These files are used with the dVRK console application (i.e. `sawIntuitiveResearchKitQtConsoleJSON` or `rosrun dvrk_robot dvrk_console_json`).  If you're creating a configuration file with the SUJs and the actual arms (ECM and PSMs), don't forget to set the `base-frame` for each active arm (see example in [`share/jhu-daVinci`](/jhu-dvrk/sawIntuitiveResearchKit/blob/master/share/jhu-daVinci/console-SUJ-ECM-MTMR-PSM1-MTML-PSM2-Teleop.json)).
+ * `console-SUJ*.json`.  These files are used with the dVRK console application (i.e. `sawIntuitiveResearchKitQtConsoleJSON` or `rosrun dvrk_robot dvrk_console_json`).  If you're creating a configuration file with the SUJs and the actual arms (ECM and PSMs), don't forget to set the `base-frame` for each active arm (see example in [`share/jhu-daVinci`](/jhu-dvrk/sawIntuitiveResearchKit/blob/main/share/jhu-daVinci/console-SUJ-ECM-MTMR-PSM1-MTML-PSM2-Teleop.json)).
 # Calibration
 
 ## General notes
@@ -201,7 +201,7 @@ To calibrate joint 0 it is necessary to have a laser measuring tool. The procedu
 5. Raise the PSM to its highest point.
 6. Find and record the height of the PSM.
 7. Subtract the final height from the initial height.
-8. Enter the difference in height in the second column of the first row. 
+8. Enter the difference in height in the second column of the first row.
 
 ### Joints 1-5
 The procedure for calibration is as follows:
@@ -293,7 +293,7 @@ To configure the SUJs in simulation mode, you will need to add the following in 
         }
 ```
 
-For the rest of your console configuration and more specifically settings for the `base-frame`, see the `console-SUJ-*.json` files in [`share/jhu-daVinci`](/jhu-dvrk/sawIntuitiveResearchKit/tree/master/share/jhu-daVinci) directory and the file `console-patient-side-simulated.json` in `share/console`.
+For the rest of your console configuration and more specifically settings for the `base-frame`, see the `console-SUJ-*.json` files in [`share/jhu-daVinci`](/jhu-dvrk/sawIntuitiveResearchKit/tree/main/share/jhu-daVinci) directory and the file `console-patient-side-simulated.json` in `share/console`.
 
 In simulation mode, when you start the dVRK software, all the SUJs joint values are set to zero.  You have to send the proper joint values using ROS topics.  Note that all values should be using SI units (meters for the first joint and radians for all remaining joitns) and all arms expect 6 values (the ECM only need 4 so set the 5th and 6th values to `0.0`).  The ROS topics to use are:
 * `/SUJ/ECM/move_jp`
@@ -310,7 +310,7 @@ rostopic pub /SUJ/PSM2/move_jp sensor_msgs/JointState "header:
 name: ['']
 position: [0.0735, 0.249, 1.438, 0.283, 0.379, 0.606]
 velocity: [0]
-effort: [0]" 
+effort: [0]"
 ```
 
 When using the ROS command line, make sure you take advantage of auto-completion (press "tab" key repeatedly).  This will automatically fill the message type as well as an empty message.   Then you can just copy/paste your `position` vector.
@@ -318,4 +318,3 @@ When using the ROS command line, make sure you take advantage of auto-completion
 If you want to use the SUJs simulation mode to emulate the dVRK controller with a real patient's cart, you will need to use the clinical mode (i.e. original da Vinci controller) to release the brakes and optionally lift the PSM3.  If you are lucky and have access to the ISI Research API in the clinical mode, you might be able to get the actual joint values for your SUJs, write them down and then send them to the dVRK SUJ in simulated mode.
 
 **Note:** If you are using the SUJ just to find the relative orientation of the PSM coordinates systems with respect to the ECM coordinate system so you can tele-operate the ECM and PSM with the dVRK stack, translations don't matter!  That means that you don't need to pay attention to the translation stage (joint 0) on the SUJs.  This will make your life a bit easier since we don't have labels for the translation stage.
-

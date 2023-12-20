@@ -1,7 +1,7 @@
 # Introduction
 
 You can find examples of configuration files in the "shared" directory:
-https://github.com/jhu-dvrk/sawIntuitiveResearchKit/tree/master/share
+https://github.com/jhu-dvrk/sawIntuitiveResearchKit/tree/main/share
 
 **Pay close attention to units as we used different ones in different sections!**
 
@@ -33,4 +33,4 @@ Documentation for:
 The instrument's list, introduced in **version 2.1** describes all the instruments (tools) supported by the dVRK.  Users can also define their own list to support new or custom instruments.
 
 Documentation for:
-* Instrument's list: [2.1](https://dvrk.lcsr.jhu.edu/documentation/schemas/v2.1/dvrk-tool-list.html)
+* Instrument's list: [2.2, 2.1](https://dvrk.lcsr.jhu.edu/documentation/schemas/v2.1/dvrk-tool-list.html)

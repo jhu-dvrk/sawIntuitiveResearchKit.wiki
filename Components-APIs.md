@@ -24,7 +24,7 @@
 
 Each component of the dVRK described in the [software architecture](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Software-Architecture) provides a set of functionalities, i.e. commands for a [cisstMultiTask](https://github.com/jhu-cisst/cisst/wiki/cisstMultiTask-tutorial) component or topic for a ROS node (see [`dvrk_ros`](https://github.com/jhu-dvrk/dvrk-ros)`/dvrk_robot`).
 
-In general, we try to expose most C++ commands and events as ROS topics.  The latest mapping can be found in [`dvrk_add_topics_functions`](https://github.com/jhu-dvrk/dvrk-ros/blob/master/dvrk_robot/src/dvrk_add_topics_functions.cpp).  From version 1.3 to 1.4, many ROS messages have changed as we are trying to use messages with a header as much as possible.  This allows to have a timestamp, name and sequence number for most messages.
+In general, we try to expose most C++ commands and events as ROS topics.  The latest mapping can be found in [`dvrk_add_topics_functions`](https://github.com/jhu-dvrk/dvrk-ros/blob/main/dvrk_robot/src/dvrk_add_topics_functions.cpp).  From version 1.3 to 1.4, many ROS messages have changed as we are trying to use messages with a header as much as possible.  This allows to have a timestamp, name and sequence number for most messages.
 
 # Console
 
@@ -86,35 +86,35 @@ The following commands and feedback are available for all arm components (see cl
   ROS publisher: `/dvrk/<arm_name>/state_joint_desired`: `sensor_msgs::JointState`.  The names of joints are defined in the `sawControllersPID` XML file.
 
 * **v 1.3+**: `GetPositionCartesian`.  This _read_ command returns the current cartesian position based on encoders.  If the arm has a base frame defined, the reported position includes the base frame (e.g. PSM wrt ECM or PSM with SUJ).<br>
-  ROS publisher: `/dvrk/<arm_name>/position_cartesian_current`: **v 1.3** `geometry_msgs::Pose`, **v 1.4+** `geometry_msgs::PoseStamped` 
+  ROS publisher: `/dvrk/<arm_name>/position_cartesian_current`: **v 1.3** `geometry_msgs::Pose`, **v 1.4+** `geometry_msgs::PoseStamped`
 
 * **v 1.3+**: `GetPositionCartesianDesired`.  This _read_ command returns the desired cartesian position based on the PID desired joint positions.  If the arm has a base frame defined, the reported position includes the base frame (e.g. PSM wrt ECM or PSM with SUJ).<br>
-  ROS publisher: `/dvrk/<arm_name>/position_cartesian_desired`: **v 1.3** `geometry_msgs::Pose`, **v 1.4+** `geometry_msgs::PoseStamped` 
+  ROS publisher: `/dvrk/<arm_name>/position_cartesian_desired`: **v 1.3** `geometry_msgs::Pose`, **v 1.4+** `geometry_msgs::PoseStamped`
 
 * **v 1.3+**: `GetPositionCartesianLocal`.  This _read_ command returns the current cartesian position based on encoders.  The reported position is based on the arm kinematic chain only, it doesn't include any base frame.<br>
-  ROS publisher: `/dvrk/<arm_name>/position_cartesian_local_current`: **v 1.3** `geometry_msgs::Pose`, **v 1.4+** `geometry_msgs::PoseStamped` 
+  ROS publisher: `/dvrk/<arm_name>/position_cartesian_local_current`: **v 1.3** `geometry_msgs::Pose`, **v 1.4+** `geometry_msgs::PoseStamped`
 
 * **v 1.3+**: `GetPositionCartesianLocalDesired`.  This _read_ command returns the desired cartesian position based on the PID desired joint positions.  The reported position is based on the arm kinematic chain only, it doesn't include any base frame.<br>
-  ROS publisher: `/dvrk/<arm_name>/position_cartesian_local_desired`: **v 1.3** `geometry_msgs::Pose`, **v 1.4+** `geometry_msgs::PoseStamped` 
+  ROS publisher: `/dvrk/<arm_name>/position_cartesian_local_desired`: **v 1.3** `geometry_msgs::Pose`, **v 1.4+** `geometry_msgs::PoseStamped`
 
 * **v 1.4+**: `GetVelocityCartesian`.  This _read_ command returns the current cartesian velocity based on the encoders and the body jacobian.<br>
-  ROS publisher: `/dvrk/<arm_name>/twist_body_current`: `geometry_msgs::TwistStamped` 
+  ROS publisher: `/dvrk/<arm_name>/twist_body_current`: `geometry_msgs::TwistStamped`
 
 * **v 1.4+**: `GetWrenchBody`.  This _read_ command returns the current body wrench based on the motor current (electric current) feedback and the body jacobian.<br>
-  ROS publisher: `/dvrk/<arm_name>/wrench_body_current`: `geometry_msgs::WrenchStamped` 
+  ROS publisher: `/dvrk/<arm_name>/wrench_body_current`: `geometry_msgs::WrenchStamped`
 
 * **v 1.4+**: `GetJacobianBody`.  This _read_ command returns the current body jacobian.<br>
-  ROS publisher: `/dvrk/<arm_name>/jacobian_body`: `std_msgs::Float64MultiArray` 
+  ROS publisher: `/dvrk/<arm_name>/jacobian_body`: `std_msgs::Float64MultiArray`
 
 * **v 1.4+**: `GetJacobianSpatial`.  This _read_ command returns the current spatial jacobian.<br>
-  ROS publisher: `/dvrk/<arm_name>/jacobian_body`: `std_msgs::Float64MultiArray` 
+  ROS publisher: `/dvrk/<arm_name>/jacobian_body`: `std_msgs::Float64MultiArray`
 
 ## Commands (write)
 
 * **v 1.4+**: `SetBaseFrame`.  This _write_ command sets a base frame used for all forward and inverse kinematic computations.  This transformation is prepended to the kinematic chain, i.e. `base_frame * base_offset * DH_chain * tooltip_offset`.   See transformation section.<br>
   ROS subscriber: `/dvrk/<arm_name>/set_base_grame`: `geometry_msgs::Pose`.
 
-* **v 1.3+**: `SetRobotControlState`.  This _write_ command sets the desired state for the arm.  The parameter is a string, see https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/master/components/code/mtsIntuitiveResearchKitArmTypes.cdg.  If the desired state is not possible based on the current state, an error event will be raised (ROS error message).<br>
+* **v 1.3+**: `SetRobotControlState`.  This _write_ command sets the desired state for the arm.  The parameter is a string, see https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/main/components/code/mtsIntuitiveResearchKitArmTypes.cdg.  If the desired state is not possible based on the current state, an error event will be raised (ROS error message).<br>
   ROS subscriber: `/dvrk/<arm_name>/set_robot_state`: `std_msgs::String`.
 
 * **v 1.3+**: `SetPositionJoint`.  This _write_ command sets the desired joint position.  The controller will send the desired joint position directly to the PID component, no trajectory will be generated.  The caller has to make sure the desired position is reasonable (within joint limits and PID tracking error).  The arm has to be in `DVRK_POSITION_JOINT` mode, see `SetRobotControlState` to change mode.<br>
@@ -175,12 +175,12 @@ For each individual arm, the cartesian positions are based on:
   * Prepended to the kinematic chain, including `base-offset`
   * Defined in the console JSON configuration per arm using `base-frame`
 
-For example, the MTM kinematic (DH parameters) start from the link 0, i.e. close to the attachment point (see `mtm.json`) and has Z pointing up, X to the left and Y towards the user.  But the ISI convention expects that X points to the left when viewed from the stereo display, Y should point up and Z away from the user.  Furthermore the ISI convention places the origin in the middle of the stereo display (i.e. between the operator's eyes).  In practice MTMs are always mounted rigidly to a frame so we need to apply a constant rotation and translation to match the ISI convention.  The two masters are also mounted apart from each other so there is also a positive X translation for MTML and a negative X translation for MTMR.  The change of reference frame should be defined using the `base-frame` in the console configuration file (see [jhu-dVRK/share](/jhu-dvrk/sawIntuitiveResearchKit/blob/master/share/jhu-dVRK/console-MTMR-PSM1-MTML-PSM2-Teleop.json)).
+For example, the MTM kinematic (DH parameters) start from the link 0, i.e. close to the attachment point (see `mtm.json`) and has Z pointing up, X to the left and Y towards the user.  But the ISI convention expects that X points to the left when viewed from the stereo display, Y should point up and Z away from the user.  Furthermore the ISI convention places the origin in the middle of the stereo display (i.e. between the operator's eyes).  In practice MTMs are always mounted rigidly to a frame so we need to apply a constant rotation and translation to match the ISI convention.  The two masters are also mounted apart from each other so there is also a positive X translation for MTML and a negative X translation for MTMR.  The change of reference frame should be defined using the `base-frame` in the console configuration file (see [jhu-dVRK/share](/jhu-dvrk/sawIntuitiveResearchKit/blob/main/share/jhu-dVRK/console-MTMR-PSM1-MTML-PSM2-Teleop.json)).
 
 For a dynamic change of reference frame one should use the `SetBaseFrame` command (ROS topic `set_base_frame`).  For example, this is used to make sure the PSMs are always defined with respect to the ECM tooltip (camera frame) if the camera can move.
-* When used with the setup joints, the console class propagates the different base frames to make sure the PSMs are defined with respect to the camera frame (see [jhu-daVinci/share](/jhu-dvrk/sawIntuitiveResearchKit/blob/master/share/jhu-daVinci/console-SUJ-ECM-MTMR-PSM1-MTML-PSM2-Teleop.json)).
+* When used with the setup joints, the console class propagates the different base frames to make sure the PSMs are defined with respect to the camera frame (see [jhu-daVinci/share](/jhu-dvrk/sawIntuitiveResearchKit/blob/main/share/jhu-daVinci/console-SUJ-ECM-MTMR-PSM1-MTML-PSM2-Teleop.json)).
 * If you don't have access to the setup joints but have a way to register the PSMs to the camera, you can use the `SetBaseFrame` command on the PSMs.
-* Finally, if the camera is fixed, you can use `base-frame` in your console configuration (similar to MTMs, see [jhu-dVRK/share](/jhu-dvrk/sawIntuitiveResearchKit/blob/master/share/jhu-dVRK/console-MTMR-PSM1-MTML-PSM2-Teleop.json)).  Note that the `base-frame` depends on where your PSMs are mounted with respect to your fixed camera.
+* Finally, if the camera is fixed, you can use `base-frame` in your console configuration (similar to MTMs, see [jhu-dVRK/share](/jhu-dvrk/sawIntuitiveResearchKit/blob/main/share/jhu-dVRK/console-MTMR-PSM1-MTML-PSM2-Teleop.json)).  Note that the `base-frame` depends on where your PSMs are mounted with respect to your fixed camera.
 
 There are two possible positions to query using commands (see ROS topics above):
 * `GetPositionCartesian`: `BaseFrame * base-offset * DH * tooltip-offset`

@@ -28,7 +28,7 @@
 
 Configuration file format for the dVRK console, version 1.x.  See [dVRK wiki](https://github.com/jhu-dVRK/sawIntuitiveResearchKit/wiki).  This format is used by the application `sawIntuitiveResearchKitQtConsoleJSON` and the ROS application `dvrk_robot dvrk_console_json`.
 
-Parsing is performed by the `Configure` method in `mtsIntuitiveResearchKitConsole`: https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/master/code/mtsIntuitiveResearchKitConsole.cpp
+Parsing is performed by the `Configure` method in `mtsIntuitiveResearchKitConsole`: https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/main/code/mtsIntuitiveResearchKitConsole.cpp
 
 The `Configure` method calls:
 * `ConfigureArmJSON` to configure each arm
@@ -41,7 +41,7 @@ All files referenced within the `console-<your_setup>.json` file can be defined 
  * Shared source directory for the dVRK, this is how the default PID and kinematics files are found
  * Shared source directory '/io'.  This folder is used to store share IO files without any system specific settings (foot pedals, camera focus, head sensor...)
 
-Once you've created and populated your system specific directory, you can send us a github pull request or a zip.  We'll merge it with the `master` branch and sync the `devel` branch.
+Once you've created and populated your system specific directory, you can send us a github pull request or a zip.  We'll merge it with the `main` branch and sync the `devel` branch.
 
 ## IO section
 
@@ -180,7 +180,7 @@ This is required for all the dVRK and derived arms, either in simulation mode or
 
 ### Simulation
 
-If the arm is simulated, one need to add `"simulation": "KINEMATIC"`.  In this case, `"io"` field is ignored (see https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/master/share/console-PSM1_KIN_SIMULATED.json).  The only simulation currently supported is "kinematic", i.e. the PID will set the measured positions based on the commanded positions.   This allows to test the kinematic but doesn't include any dynamic nor simulation of interactions with the work like Gazebo or VREP would.
+If the arm is simulated, one need to add `"simulation": "KINEMATIC"`.  In this case, `"io"` field is ignored (see https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/main/share/console-PSM1_KIN_SIMULATED.json).  The only simulation currently supported is "kinematic", i.e. the PID will set the measured positions based on the commanded positions.   This allows to test the kinematic but doesn't include any dynamic nor simulation of interactions with the work like Gazebo or VREP would.
 
 ### Base frame
 

@@ -26,13 +26,13 @@
 Configuration file format for dVRK arms, version 1.x.  See [dVRK wiki](https://github.com/jhu-dVRK/sawIntuitiveResearchKit/wiki).
 
 You can find examples of configuration files in the "shared" directory:
-https://github.com/jhu-dvrk/sawIntuitiveResearchKit/tree/master/share
+https://github.com/jhu-dvrk/sawIntuitiveResearchKit/tree/main/share
 
 **Pay close attention to units as we used different ones in different sections!**
 
 # PSMs
 
-Parsing is performed by the `Configure` method in `mtsIntuitiveResearchKitPSM`: https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/master/code/mtsIntuitiveResearchKitPSM.cpp
+Parsing is performed by the `Configure` method in `mtsIntuitiveResearchKitPSM`: https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/main/code/mtsIntuitiveResearchKitPSM.cpp
 
 You will need a different PSM configuration file per tool since the DH parameters vary as well as actuator/joint coupling and joint limits.  The first 4 joints should be the same across all PSM configurations files.
 
@@ -158,7 +158,7 @@ Since **version 1.4** the arm won't go to zero position during the homing proced
 
 **This applies to version 1.4.0 and later**, older versions use `.rob` files.
 
-Parsing is performed by the `Configure` method in `mtsIntuitiveResearchKitMTM`: https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/master/code/mtsIntuitiveResearchKitMTM.cpp
+Parsing is performed by the `Configure` method in `mtsIntuitiveResearchKitMTM`: https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/main/code/mtsIntuitiveResearchKitMTM.cpp
 
 We provide 3 files, `mtm.json`, `mtml-deprecated.json` and `mtmr-deprecated.json`.  These share the same DH parameters, the only difference is the base offset matrix.  For a single MTM, we assume no base offset, the origin is at the base of the kinematic chain.  For MTML and MTMR, the base offset re-orients the coordinate system to match the stereo display (angled at 30 degrees) and is centered on the eye piece.  This takes into account the distance between the two MTMs.  In **version 1.6** and above, it is recommended to use the `"arm"` `"base-frame"` to set the base frame of the arm.
 
@@ -207,7 +207,7 @@ The main difference between the PSM's DH and MTM's is that we need the mass, cen
 
 **This applies to version 1.4.0 and later**, older versions use `.rob` files.
 
-Parsing is performed by the `Configure` method in `mtsIntuitiveResearchKitECM`: https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/master/code/mtsIntuitiveResearchKitECM.cpp
+Parsing is performed by the `Configure` method in `mtsIntuitiveResearchKitECM`: https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/main/code/mtsIntuitiveResearchKitECM.cpp
 
 The `tooltip-offset` is used to change the camera coordinate system, it follows the ISI conventions and includes the scope angle.  For a straight endoscope, one should use `ecm-straight.json`.
 

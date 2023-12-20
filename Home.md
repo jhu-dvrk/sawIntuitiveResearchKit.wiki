@@ -121,10 +121,10 @@ See https://github.com/jhu-cisst/mechatronics-firmware/wiki/FPGA-Program for ste
 ## Software
 
 * *November 2023:* Version 2.2.0 released:
-  * [sawIntuitiveResearchKit](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/master/CHANGELOG.md) (main dVRK code)
-  * [dvrk-ros](https://github.com/jhu-dvrk/dvrk-ros/blob/master/CHANGELOG.md) (ROS specific dVRK code)
-  * [sawControllers](https://github.com/jhu-saw/sawControllers/blob/master/CHANGELOG.md) (PID)
-  * [sawRobotIO1394](https://github.com/jhu-saw/sawRobotIO1394/blob/master/CHANGELOG.md) (FireWire/Ethernet IO component)
+  * [sawIntuitiveResearchKit](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/main/CHANGELOG.md) (main dVRK code)
+  * [dvrk-ros](https://github.com/jhu-dvrk/dvrk-ros/blob/main/CHANGELOG.md) (ROS specific dVRK code)
+  * [sawControllers](https://github.com/jhu-saw/sawControllers/blob/main/CHANGELOG.md) (PID)
+  * [sawRobotIO1394](https://github.com/jhu-saw/sawRobotIO1394/blob/main/CHANGELOG.md) (FireWire/Ethernet IO component)
 * *August 2021:* Version 2.1.0 released
 * *April 2021:* Version 2.0.0 released
 * *July 2019*: Version 1.7.1 released
@@ -149,4 +149,3 @@ The *dVRK Consortium*, based at JHU, has been organized by members of the dVRK c
 The National Science Foundation is supporting a network of networks, including the dVRK network, via the AccelNet program, as part of the collaborative project "International Collaboration to Accelerate Research in Robotic Surgery" led by The Johns Hopkins University (OISE 1927354, 2019-2024) and Worcester Polytechnic Institute (OISE 1927275, 2019-2024).
 
 Starting with Version 2.0.0, the dVRK software has also been supported by the Multi-Scale Medical Robotics Center (MRC), InnoHK, Hong Kong, China.
-
