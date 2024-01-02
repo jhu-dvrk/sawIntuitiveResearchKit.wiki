@@ -44,7 +44,7 @@ catkin init                        # create files for catkin build tool
 catkin config --cmake-args -DCMAKE_BUILD_TYPE=Release # all code should be compiled in release mode
 mkdir src
 cd src                             # go in source directory to pull code
-vcs import --input https://raw.githubusercontent.com/jhu-dvrk/dvrk-github-workflow/main/vcs/ros1-dvrk-2.2.0.vcs --recursive
+vcs import --input https://raw.githubusercontent.com/jhu-dvrk/dvrk-github-workflow/main/vcs/ros1-dvrk-2.2.1.vcs --recursive
 catkin build --summary             # ... and finally compile everything
 ```
 
