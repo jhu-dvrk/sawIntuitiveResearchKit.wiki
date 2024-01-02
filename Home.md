@@ -68,7 +68,7 @@ Github build status:
 
 The core components are written in C++ and can be compiled on most OSs (Linux, Windows, MacOS).  Before the release of the dVRK software 2.0 and firmware 7, FireWire (more specifically `libraw1394`) was required to communicate with the dVRK controllers so it made little or no sense to compile on dVRK on anything but Linux.  We now support UDP over Ethernet Link Local so it is now possible to control the dVRK using Windows or MacOS. This being said, we rely heavily on ROS for most applications so it makes a lot more sense to keep using Linux and more specifically Ubuntu.
 
-A [ROS 1](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/CatkinBuild) interface is available via [mtsROSBridge](https://github.com/jhu-cisst/cisst-ros) base class and [dVRK ROS programs and files](https://github.com/jhu-dvrk/dvrk-ros).  [ROS 2](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/BuildROS2) is partially supported but not extensively tested.
+A [ROS 1](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/CatkinBuild) interface is available via [mtsROSBridge](https://github.com/jhu-cisst/cisst-ros) base class and [dVRK ROS programs and files](https://github.com/jhu-dvrk/dvrk-ros).  [ROS 2](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/BuildROS2) is supported but not as extensively tested.
 
 ## Software Ecosystem
 
