@@ -33,7 +33,7 @@ Create your ROS 2 workspace and clone all repositories using `vcs`:
 source /opt/ros/galactic/setup.bash
 mkdir -p ~/ros2_ws/src
 cd ~/ros2_ws/src
-vcs import --input https://raw.githubusercontent.com/jhu-dvrk/dvrk-github-workflow/main/vcs/ros2-dvrk-2.2.0.vcs --recursive
+vcs import --input https://raw.githubusercontent.com/jhu-dvrk/dvrk-github-workflow/main/vcs/ros2-dvrk-2.2.1.vcs --recursive
 ```
 :warning: The URL used as input for `vcs import` might be different based on which branches you're using.  For the development branches, use:
 ```bash
