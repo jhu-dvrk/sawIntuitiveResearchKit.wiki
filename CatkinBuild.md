@@ -44,18 +44,18 @@ catkin init                        # create files for catkin build tool
 catkin config --cmake-args -DCMAKE_BUILD_TYPE=Release # all code should be compiled in release mode
 mkdir src
 cd src                             # go in source directory to pull code
-vcs import --input https://raw.githubusercontent.com/jhu-dvrk/dvrk-github-workflow/main/vcs/ros1-dvrk-2.2.1.vcs --recursive
+vcs import --recursive --input https://raw.githubusercontent.com/jhu-dvrk/dvrk-github-workflow/main/vcs/ros1-dvrk-2.2.1.vcs
 catkin build --summary             # ... and finally compile everything
 ```
 
 If you want to use the release 2.1, replace the vcs command with:
 ```sh
-vcs import --input https://raw.githubusercontent.com/jhu-dvrk/dvrk-github-workflow/main/vcs/ros1-dvrk-2.1.0.vcs --recursive
+vcs import --recursive --input https://raw.githubusercontent.com/jhu-dvrk/dvrk-github-workflow/main/vcs/ros1-dvrk-2.1.0.vcs
 ```
 
 For the development branches, use:
 ```sh
-vcs import --input https://raw.githubusercontent.com/jhu-dvrk/dvrk-github-workflow/main/vcs/ros1-dvrk-devel.vcs --recursive
+vcs import --recursive --input https://raw.githubusercontent.com/jhu-dvrk/dvrk-github-workflow/main/vcs/ros1-dvrk-devel.vcs
 ```
 
 ## Environment variables
