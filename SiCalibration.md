@@ -29,6 +29,10 @@ sawIntuituiveResearchKitSPotentiometersCalibration -c sawRobotIO1394-ECM-123456.
 
 The program will try to power the arm and release the brakes.  At that point, you need to move each and every joint from one limit to the other.  To release the brakes, press the clutch button (white on top of arm).
 
+Videos for:
+* PSM: https://youtu.be/det51NzsHvA
+* ECM: https://youtu.be/rtlOz3qVc34
+
 :warning: There is no gravity compensation so make sure you keep one hand on the endoscope holder.
 
 As you move the arm around you should see the counters go up for each joint.  Once you've moved all the joints from limit to limit, all the counters should be close to 3000.  You can then hit any key to proceed.  If everything went well, a new XML file will be created with the generated lookup table.
