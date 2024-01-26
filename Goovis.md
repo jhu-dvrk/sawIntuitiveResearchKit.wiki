@@ -18,3 +18,6 @@ sudo udevadm trigger # to trigger the rules
 
 To test/debug, `udevadm test $(udevadm info -q path -n /dev/hidraw0)`
 
+```sh
+gst-launch-1.0   decklinkvideosrc device-number=0 connection=sdi ! deinterlace ! glimagesink force-aspect-ratio=false
+```
