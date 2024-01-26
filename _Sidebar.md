@@ -53,7 +53,10 @@ Advanced
   * [Tool Detection](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Tool-Detection)
   * [Custom Instruments](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Custom-Instruments)
   * [Special Cases](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Special-Tools)
-  * Catalogs [Classic/S](https://dvrk.lcsr.jhu.edu/downloads/manuals/davinci-classic-s-si-instrument-accessory-catalog.pdf) [X](https://dvrk.lcsr.jhu.edu/downloads/manuals/davinci-x-xi-instrument-accessory-catalog.pdf)
+  * Catalogs
+    * [Classic/S 2011](https://dvrk.lcsr.jhu.edu/downloads/manuals/davinci-classic-s-si-instrument-accessory-catalog-08-2011.pdf)
+    * [S/Si 2015](https://dvrk.lcsr.jhu.edu/downloads/manuals/davinci-s-si-instrument-accessory-catalog-11-2015.pdf)
+    * [X](https://dvrk.lcsr.jhu.edu/downloads/manuals/davinci-x-xi-instrument-accessory-catalog.pdf)
 
 Miscellaneous
 * [Frequently Asked Questions](/jhu-dvrk/sawIntuitiveResearchKit/wiki/FAQ)
