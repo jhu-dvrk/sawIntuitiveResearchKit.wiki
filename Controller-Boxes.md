@@ -98,6 +98,8 @@ Internally, a dRAC V3 controller box contains one FPGA/dRAC board set, a LED boa
 
 <a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/drac-controller-diagram.png"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/drac-controller-diagram.png" width="500"></a>
 
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/drac-controller-layout.png"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/controllers/drac-controller-layout.png" width="500"></a>
+
 ### Custom Boards (PCBs)
 * [Component versions](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Board-Versions) by build/date.
 * The FPGA design is open source and available on [GitHub](http://jhu-cisst.github.io/mechatronics/).
