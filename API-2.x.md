@@ -511,7 +511,7 @@ C++ class is `mtsIntuitiveResearchKitConsole`.
 * `console/teleop/select_teleop_psm`
   * *cisst*: write command `prmKeyValue`
   * *ROS*: subscriber `diagnostic_msgs/KeyValue`
-  * dVRK specific.  Selected a specific MTM-PSM tele-operation.  If the MTM is currently associated to a selected pair, said pair will first be unselected.
+  * dVRK specific.  Select a specific MTM-PSM tele-operation.  The KeyValue message allows to send two strings, i.e. the names of the MTM and PSM for the tele-operation component to select.  If the MTM is currently associated to a selected pair, said pair will first be unselected.  If the second value of the message is an empty string, the command deactivates the tele-operation currently using the MTM (first value in message)
 
 ## Foot pedals
 
