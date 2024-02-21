@@ -102,7 +102,7 @@ See JHU Mechatronics for more details: http://jhu-cisst.github.io/mechatronics r
 
 You will need at least one PC running Linux.  If you plan to run some heavy computations along with the dVRK software, please consider using two or more computers and make sure the computer dedicated to the dVRK control is not overladed.  Since we use ROS extensively, it is easy to spread the computing load across computers (see http://wiki.ros.org/ROS/Tutorials/MultipleMachines).  For the dVRK software itself, we recommend:
  * 8 cores recommended (Intel i7, i9 or equivalent Xeon)
- * 8 GB RAM minimum, 16 recommended
+ * 16 GB RAM minimum, 32 recommended
  * FireWire Adapter
    * A dedicated firewire controller for each chain of controllers - you can hook 8 controllers (16 FPGA/QLA boards) in a single chain so 1 firewire controller is fine for most users.  A full system with MTML, MTMR, PSM1, PSM2, PSM3, ECM and SUJ requires 13 boards and can run on a single FirePort port! 
    * **Good** FireWire adapters:
@@ -116,12 +116,16 @@ You will need at least one PC running Linux.  If you plan to run some heavy comp
  * FireWire cables.  Some cables should be shipped with the controllers.  If you need more cables, maybe longer cables, we strongly recommend UniBrain cables (FireWire A to A, 6 pins).  We used cables as long as 5 meters without issues.
  * Graphic adapters
    * If possible, use a different computer for the video pipeline (i.e. endoscopic images).  See also [Video Pipeline](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Video-Pipeline).
-   * If you plan to send images to the stereo display, you will need two extra VGA outputs for the standard CRTs or two DVI outputs for the flat panels ([see ISI private Wiki](http://research.intusurg.com/dvrkwiki/index.php?title=DVRK:Topics:StereoViewerLCD))
+   * If you plan to send images to the stereo display, you will need two extra VGA outputs for the standard CRTs (or HDMI/DisplayPort with VGA converters) or two DVI outputs for the flat panels ([see ISI private Wiki](http://research.intusurg.com/dvrkwiki/index.php?title=DVRK:Topics:StereoViewerLCD))
    * In general Nvidia cards work fine on Linux.  If you have multiple cards, try to match them (use same model for all cards) but we strongly recommend using a single card with enough outputs to drive all the monitors you need.  Make sure the drivers from Nvidia are properly installed, "nouveau" drivers tend to disrupt the FireWire communication.
  * Software/OS requirements
    * dVRK 2.x:
-     * Ubuntu 18.04 or 20.04
-     * ROS 1: Melodic on Ubuntu 18.04 and Noetic on Ubuntu 20.04
+     * ROS 1:
+       * Ubuntu 18.04 or 20.04
+       * ROS Melodic on Ubuntu 18.04 and Noetic on Ubuntu 20.04
+     * ROS2:
+       * Ubuntu 20.04 or 22.04
+       * ROS Galactic on Ubuntu 20.04 and Humble or Iron on Ubuntu 22.04
    * dVRK 1.7 (older systems, only if you need to run older firmware)
      * Ubuntu 16.04 or 18.04 (64 bits of course)
      * ROS 1: Kinetic on Ubuntu 16.04 on Melodic on Ubuntu 18.04
