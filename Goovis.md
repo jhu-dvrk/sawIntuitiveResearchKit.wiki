@@ -3,6 +3,10 @@
 
 https://www.amazon.com/GOOVIS-G3-Max-Most-Advanced-OLED-3D-Cinematic-Head-Mounted-Display/dp/B0CGJDQCT2
 
+Head mounted display with dual QHD monitors (2560×1440).  The two monitors can slide side-way to adjust to the user's baseline.  There are also adjustments so users can remove their glasses.  Other features:
+* Supports HDMI-3D.  We don't have any code for this.
+* Supports 3D using a single QHD channel with side-by-side images.  The image is split into left and right channels 
+
 ## udev rules
 
 `lsusb -vvv | less` to find vendor, product and path.  Search for "GOOVIS".
