@@ -1,6 +1,6 @@
 # Introduction
 
-The following describes an alternative to the original HRSV unit from ISI.  The original units use CRT monitors and the maximum resolution is 720x1280 over VGA.  The idea is to replace the display using either a VR headset or HMD.  Most VR headset require the use of their SDK and in most cases, transferring the video over wifi.  We looked for a solution that wouldn't require any SDK and simply show up as an extra monitor under Linux.  This way we can just drag and drop the video windows onto the HMD.  We tried two different units from Goovis, the FHD one is not great but the higher end one looks like a decent solution (QHD resolution).
+The following describes an alternative to the original HRSV unit from ISI.  The original units use CRT monitors and the maximum resolution is 720x1280 over VGA.  The idea is to replace the display using either a VR headset or HMD.  Most VR headset require the use of their SDK and in most cases, transferring the video over wifi.  We looked for a solution that wouldn't require any SDK and simply show up as an extra monitor under Linux.  This way we can just drag and drop the video windows onto the HMD.  We tried two different units from Goovis, the FHD one is not great (~$500) but the higher-end one looks like a decent solution (QHD resolution, ~$1200).  We don't know how long these products will be available.
 
 # Description
 
@@ -16,7 +16,7 @@ Head mounted display with dual QHD monitors (2560×1440).  The two monitors can 
 
 ## udev rules
 
-By default, the permissions are set so only the "root" user can access the USB HID interface.  To grant permissions to all users, the best approach is to create a `udev` rule (you can search online for more information).  To identify the device's vendor ID, product ID and path, use: `lsusb -vvv | less`.  Search for "GOOVIS".
+By default, the permissions on Linux are set so only the "root" user can access the USB HID interface.  To grant permissions to all users, the best approach is to create a `udev` rule (you can search online for more information).  To identify the device's vendor ID, product ID and path, use: `lsusb -vvv | less`.  Search for "GOOVIS".  Once you found the path (hidraw), vendor Id (880a) and product Id (3501), you setup your udev rule:
 
 ```sh
 sudo mkdir -p /etc/udev/rules.d # create a directory if needed
@@ -27,7 +27,30 @@ sudo udevadm control --reload-rules # apply new rules
 sudo udevadm trigger # to trigger the rules
 ```
 
-To test/debug, `udevadm test $(udevadm info -q path -n /dev/hidraw0)`
+To test/debug, plug the device and then run `udevadm test $(udevadm info -q path -n /dev/hidraw0)`.  As you place your head in and out the HMD you should see the values changing in your terminal.
+
+## dVRK integration
+
+We added a lightweight HID class to the dVRK code to get access to the head sensor.  The code can be found in `component/code/mtsHIDHeadSensor.cpp`.  The component has a default configuration file under `share/hid/goovis-hd.json` which contains:
+```json
+{
+    "id_vendor": "880a",
+    "id_product": "3501",
+    "index_data": 17
+}
+```
+
+Then in your console's JSON configuration file you should add:
+```json
+    "operator-present":
+    {
+        "hid": "hid/goovis-hd.json"
+    }
+```
+
+# Low-tech solution to stream the endoscope video
+
+The following to solutions create two windows that can be dragged and dropped on the HMD.  At that point, the HMD should be in 2D mode (press the 3D button to toggle).  The view should be the same if both eyes.  After the two windows are created, you can drag them to the HMD and place each on one half of the screen (left and right).  If you're using the default window manager for Ubuntu, you can drag the windows to the top corners and they will automatically resize to use one half of the display.
 
 ```sh
 gst-launch-1.0   decklinkvideosrc device-number=0 connection=sdi ! deinterlace ! glimagesink force-aspect-ratio=false
