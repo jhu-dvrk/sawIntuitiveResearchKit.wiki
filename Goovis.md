@@ -1,15 +1,22 @@
+# Introduction
 
-## Links
+The following describes an alternative to the original HRSV unit from ISI.  The original units use CRT monitors and the maximum resolution is 720x1280 over VGA.  The idea is to replace the display using either a VR headset or HMD.  Most VR headset require the use of their SDK and in most cases, transferring the video over wifi.  We looked for a solution that wouldn't require any SDK and simply show up as an extra monitor under Linux.  This way we can just drag and drop the video windows onto the HMD.  We tried two different units from Goovis, the FHD one is not great but the higher end one looks like a decent solution (QHD resolution).
 
-https://www.amazon.com/GOOVIS-G3-Max-Most-Advanced-OLED-3D-Cinematic-Head-Mounted-Display/dp/B0CGJDQCT2
+# Description
 
-Head mounted display with dual QHD monitors (2560×1440).  The two monitors can slide side-way to adjust to the user's baseline.  There are also adjustments so users can remove their glasses.  Other features:
+Amazon link: https://www.amazon.com/GOOVIS-G3-Max-Most-Advanced-OLED-3D-Cinematic-Head-Mounted-Display/dp/B0CGJDQCT2
+
+Head mounted display with dual QHD monitors (2560×1440).  The two monitors can slide side-way to adjust to the user's baseline.  There are also focus adjustments so users can remove their glasses.  Other features:
 * Supports HDMI-3D.  We don't have any code for this.
-* Supports 3D using a single QHD channel with side-by-side images.  The image is split into left and right channels 
+* Supports 3D using a single QHD channel with side-by-side images.  The image is split into left and right channels and each use one half of the full image.  This means that we loose half the horizontal resolution.  The HMD has a button to toggle the 3D.  A quick press toggles between 2D and 3D.  A long press (3 seconds) swaps the left and right channels.
+* "Large" field of view (FOV).  The internal displays are fairly large and cover most of the straight view for the user.  :warning: The lower-end unit has a smaller FOV and it feels like you're looking at a screen far way with a fair amount of black surrounding it. 
+* Head sensor.  The HMD automatically turns off the internal displays when the user is not present.  It turns out this signal is carried over the USB cable used to power the unit.  We can used this USB HID interface to emulate the head sensor.  This is quite convenient. :warning: The lower-end unit (FHD) doesn't have this feature.
+
+# Using the internal head sensor
 
 ## udev rules
 
-`lsusb -vvv | less` to find vendor, product and path.  Search for "GOOVIS".
+By default, the permissions are set so only the "root" user can access the USB HID interface.  To grant permissions to all users, the best approach is to create a `udev` rule (you can search online for more information).  To identify the device's vendor ID, product ID and path, use: `lsusb -vvv | less`.  Search for "GOOVIS".
 
 ```sh
 sudo mkdir -p /etc/udev/rules.d # create a directory if needed
