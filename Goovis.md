@@ -52,6 +52,19 @@ Then in your console's JSON configuration file you should add:
 
 The following to solutions create two windows that can be dragged and dropped on the HMD.  At that point, the HMD should be in 2D mode (press the 3D button to toggle).  The view should be the same if both eyes.  After the two windows are created, you can drag them to the HMD and place each on one half of the screen (left and right).  If you're using the default window manager for Ubuntu, you can drag the windows to the top corners and they will automatically resize to use one half of the display.
 
+Both solutions are based on `gstreamer` and rely on the `glimagesink` which allows us to change the aspect ratio.
+
+## Pure `gstreamer`
+
+You will need two terminals to start two streams, one for the left channel and one for the right channel.  Assuming your frame grabber is a DeckLink (Black Magic) one, the `gstreamer` pipelines are:
 ```sh
 gst-launch-1.0   decklinkvideosrc device-number=0 connection=sdi ! deinterlace ! glimagesink force-aspect-ratio=false
 ```
+and
+```sh
+gst-launch-1.0   decklinkvideosrc device-number=1 connection=sdi ! deinterlace ! glimagesink force-aspect-ratio=false
+```
+
+## ROS `gscam`
+
+One of the issues with the pure `gstreamer` approach is that one can't use the videos with ROS, whether for data processing or recording.  We added a simple launch file to create two pipelines (left and right) and for each channel, use a tee (`gstreamer` "split") so `gscam` can convert the videos to ROS topics.  The launch file `gscam_decklink_stereo_glimagesink.launch` is included in the `dvrk_video` ROS package.
