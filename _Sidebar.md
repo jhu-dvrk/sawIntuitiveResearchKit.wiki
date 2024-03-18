@@ -21,6 +21,7 @@ Getting Started
     * [PSM 3rd Joint](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Potentiometer-calibration-for-PSM-insertion)
   * Si
     * [PSM, ECM](/jhu-dvrk/sawIntuitiveResearchKit/wiki/SiCalibration)
+    * [SUJ](/jhu-dvrk/sawIntuitiveResearchKit/wiki/SUJ-Si)
 * [Examples](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Examples)
 
 Advanced
