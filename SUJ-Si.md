@@ -1,24 +1,31 @@
 # Introduction
 
-* dESSJ custom boards to replace the ESSJ in the SUJ itself.  The boards are pass-through for the LVDS communication between the arm and the controller (FireWire B physical connector, not a real FireWire port).  For the SUJ's analog potentiometers, we use an Arduino with either USB or BLE (Bluetooth Low Energy) to communicate with the PC.
-* dSIB adapter boards for each dVRK Si controller.
+To use the Si SUJ, you will need two new boards:
 
-## Connectivity
+* dESSJ custom boards to replace the ESSJ in the SUJ itself.  Four of these boards are located on the SUJ arm, under a small metal cover.  For the dVRK, we use a fifth board at the base of the SUJ for the linear potentiometers in the column.  The 4 replacement boards in the SUJ arms are pass-through for the LVDS communication between the arm and the controller (FireWire B physical connector, not a real FireWire port).  For the SUJ's analog potentiometers, we use an Arduino with either USB or BLE (Bluetooth Low Energy) to communicate with the PC.  For the Bluetooth connection to work, do not put the metal covers back.  You might also want to run a long USB cable close to the SUJ and plug a Bluetooth adapter. 
 
-You first need to make sure you have a Bluetooth adapter on your PC and said adapter is turned on.  You can use GUI tools for this or the command line tool `hciconfig`.  To test the dESSJ itself, you can use the `bluetoothctl` command line tool.
+* dSIB adapter boards for each dVRK Si controller.  These boards are plugged between the dVRK Si controllers and the original cables coming at the base of the SUJ column.  These allow us to re-use the internal cables in the SUJ arms.  The cables coming from the column are unfortunately very short so you will have to remove the cover on the back of the SUJ as well as most of the existing electronics.  The dSIB board is also used to power the SUJ brakes.
 
-### `hciconfig`
+# dESSJ firmware
+
+The boards should come pre-programmed.  If they're not programmed or you need to upgrade the firmware, please see https://github.com/jhu-dvrk/dESSJ-firmware
+
+# Bluetooth configuration
+
+You first need to make sure you have a Bluetooth adapter on your PC and said adapter is turned on.  You can use GUI tools for this or the command line tool `hciconfig`.  To test the dESSJ itself, you can use the `bluetoothctl` command line tool.  These tools are also useful to find the MAC address of each dESSJ board.  We recommend you write down each MAC address and stick a label with the last 4 characters of the MAC address on each SUJ arm.
+
+## `hciconfig`
 * `hciconfig` list all adapters.  In the examples below, `hci0` identifies the Bluetooth adapter found
 * `sudo hciconfig hci0 down` to stop Bluetooth
 * `sudo hciconfig hci0 up` to start Bluetooth
 
-### `bluetoothctl` command line examples
+## `bluetoothctl` command line examples
 * `bluetoothctl list` to figure out if the computer has a Bluetooth adapter
 * `bluetoothctl devices` to list devices found.  For SUJ,  `bluetoothctl devices| grep -i suj`.  Then note the MAC Address (Media Access Control Address) for the Arduino board on the dESSJ
 * `bluetoothctl info 68:7E:57:32:FD:63` to get info.  UUID info is defined in ino (Arduino program)
 * `bluetoothctl connect 68:7E:57:32:FD:63`
 
-### `bluetoothctl` interactive shell
+## `bluetoothctl` interactive shell
 Start `bluetoothctl`.  When using `bluetoothctl` shell, note that autocomplete works very well
 * `devices` to list available BT devices and find UUID
 * `connect 68:7E:57:32:FD:63`, the MAC address will differ (but autocomplete helps)
@@ -30,6 +37,6 @@ Start `bluetoothctl`.  When using `bluetoothctl` shell, note that autocomplete w
 * `back` to get back to previous menu
 * `disconnect 68:7E:57:32:FD:63` to disconnect
 
-### Firmware
+# SUJ configuration file
 
-See https://github.com/jhu-dvrk/dESSJ-firmware
+To create your own configuration file, copy the file used at JHU: `suj-si.json`.  It can be found in the `dvrk_config_jhu/jhu-daVinci-Si` directory.  The first step is to set the MAC address of each dESSJ.  The second stop is to calibrate the SUJ potentiometers (see script `dvrk_calibrate_suj.py` in ROS package dvrk_python.
