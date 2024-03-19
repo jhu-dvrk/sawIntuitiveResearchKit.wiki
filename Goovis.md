@@ -27,7 +27,13 @@ sudo udevadm control --reload-rules # apply new rules
 sudo udevadm trigger # to trigger the rules
 ```
 
-To test/debug, plug the device and then run `udevadm test $(udevadm info -q path -n /dev/hidraw0)`.  As you place your head in and out the HMD you should see the values changing in your terminal.
+To test/debug the udev rules, plug the device and then run `udevadm test $(udevadm info -q path -n /dev/hidraw0)`.
+
+Then you can test the hid interface using the bus and device Ids (found using `lsusb -vvv`).  For example, if the bus is 1 and the device 15:
+```bash
+usbhid-dump -s 1:15 -f -e stream
+```
+As you place your head in and out the HMD you should see the values changing in your terminal.  The head sensor status is the 17th value. 
 
 ## dVRK integration
 
