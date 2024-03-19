@@ -106,6 +106,10 @@ Some groups have replaced the CRTs in the HRSV provided by ISI with a pair of LC
 CUHK HRSV:
 ![HRSV with DELL 15" monitors](/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/video/video-hrsv-dell-15.jpg)
 
+## HMD, VR headsets
+
+* [Goovis HMD](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Goovis)
+
 # Hardware based pipeline
 
 The hardware based pipeline is the simplest solution and likely the cheapest.  It is based on off-the-shelf converters that can be placed between the CCUs and the monitors.  The main drawback is that one can not modify nor process the videos coming from the CCUs before displaying on the HRSV monitors.
