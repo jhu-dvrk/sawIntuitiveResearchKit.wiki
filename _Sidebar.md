@@ -49,6 +49,7 @@ Advanced
 * [Head Sensor](/jhu-dvrk/sawIntuitiveResearchKit/wiki/HeadSensor)
 * [Foot Pedals](/jhu-dvrk/sawIntuitiveResearchKit/wiki/FootPedals)
 * [Video Pipeline](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Video-Pipeline)
+  * [Goovis HMD](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Goovis)
 * Instruments
   * [Classic vs S/Si](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Tool-Generations)
   * [Tool Detection](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Tool-Detection)
