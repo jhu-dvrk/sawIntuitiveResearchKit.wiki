@@ -19,7 +19,6 @@ It is important to notice that there are a few hardware features from the full d
 * Video pipeline and messages in stereo display
 * Audio pipeline
 * Control panel and switches on the master console arm rest (on/off, scaling, arm pairing, ...)
-* Height adjustment for the stereo display
 * ...
 
 # Supported hardware
@@ -31,6 +30,7 @@ On the other hand, the dVRK mechatronics and software support the camera manipul
 You can also access the head sensor and control the endoscope focus using custom cables.  For more details regarding the cables (that you will need to assemble), see:
 * Head sensor: [head sensor options](/jhu-dvrk/sawIntuitiveResearchKit/wiki/HeadSensor#davinci-head-sensor) (see daVinci Head Sensor section)
 * Camera focus: [endoscope focus page](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Endoscope-Focus-Controller)
+* HRSV height adjustment: [console lift page](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Console-Lift) 
 
 You will be able to switch back and forth between the mechatronics from ISI and the dVRK controllers but this requires to unplug and replug a few cables.  The user has to connect the arms, setup joints and foot pedal directly to the dVRK controllers:
 * MTM cables can be found on the back of the master console, grey plastic covers need to be removed.  These cables are a bit short so you will have to keep the MTM controllers really close to the surgeon's console.
