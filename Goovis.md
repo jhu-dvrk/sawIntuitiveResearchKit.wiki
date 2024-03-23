@@ -74,3 +74,13 @@ gst-launch-1.0   decklinkvideosrc device-number=1 connection=sdi ! deinterlace !
 ## ROS `gscam`
 
 One of the issues with the pure `gstreamer` approach is that one can't use the videos with ROS, whether for data processing or recording.  We added a simple launch file to create two pipelines (left and right) and for each channel, use a tee (`gstreamer` "split") so `gscam` can convert the videos to ROS topics.  The launch file `gscam_decklink_stereo_glimagesink.launch` is included in the `dvrk_video` ROS package.
+
+# Mount
+
+To mount the HMD in a rigid but adjustable way we decided to use a short [Noga arm](https://www.noga.com/Products/POWE/Power%20Arms).  We then drilled a hole to match the diameter of the screw used at the end of the Noga arm.  We removed the head-rest pad and drilled in the middle.  This ensured that we drilled through the metal plate used to hold the HMD to the head-rest.
+
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/goovis/goovis-hmd-mount-labeled.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/goovis/goovis-hmd-mount-labeled.jpg" width="750"></a>
+
+In our case, the surgeon console is built using 80-20 aluminum profiles so it was pretty easy to mount the Noga arm.
+
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/goovis/console-80-20-goovis-labeled.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/goovis/console-80-20-goovis-labeled.jpg" width="750"></a>
