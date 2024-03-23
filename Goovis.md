@@ -6,17 +6,17 @@ The following describes an alternative to the original HRSV unit from ISI.  The 
 
 Amazon link: https://www.amazon.com/GOOVIS-G3-Max-Most-Advanced-OLED-3D-Cinematic-Head-Mounted-Display/dp/B0CGJDQCT2
 
-Head mounted display with dual QHD monitors (2560×1440).  The two monitors can slide side-way to adjust to the user's baseline.  There are also focus adjustments so users can remove their glasses.  Other features:
+Head mounted display with dual QHD monitors (2560×1440).  The two monitors can slide left/right to adjust to the user's baseline.  There are also focus adjustments so users can remove their glasses.  Other features:
 * Supports HDMI-3D.  We don't have any code for this.
 * Supports 3D using a single QHD channel with side-by-side images.  The image is split into left and right channels and each use one half of the full image.  This means that we loose half the horizontal resolution.  The HMD has a button to toggle the 3D.  A quick press toggles between 2D and 3D.  A long press (3 seconds) swaps the left and right channels.
-* "Large" field of view (FOV).  The internal displays are fairly large and cover most of the straight view for the user.  :warning: The lower-end unit has a smaller FOV and it feels like you're looking at a screen far way with a fair amount of black surrounding it. 
-* Head sensor.  The HMD automatically turns off the internal displays when the user is not present.  It turns out this signal is carried over the USB cable used to power the unit.  We can used this USB HID interface to emulate the head sensor.  This is quite convenient. :warning: The lower-end unit (FHD) doesn't have this feature.
+* "Large" field of view (FOV).  The internal displays are fairly large and cover most of the straight view for the user.  :warning: The lower-end unit has a smaller FOV and it feels like you're looking at a screen far away with a fair amount of black surrounding it. 
+* Head sensor.  The HMD automatically turns off the internal displays when the user is not present.  It turns out this signal is carried over the USB cable used to power the unit.  We can used this USB HID interface to emulate the head sensor.  This is quite convenient to turn on/off the tele-operation. :warning: The lower-end unit (FHD) doesn't have this feature.
 
 # Using the internal head sensor
 
 ## udev rules
 
-By default, the permissions on Linux are set so only the "root" user can access the USB HID interface.  To grant permissions to all users, the best approach is to create a `udev` rule (you can search online for more information).  To identify the device's vendor ID, product ID and path, use: `lsusb -vvv | less`.  Search for "GOOVIS".  Once you found the path (hidraw), vendor Id (880a) and product Id (3501), you setup your udev rule:
+By default, the permissions on Linux are set so only the "root" user can access the USB HID interface.  To grant permissions to all users, the best approach is to create a `udev` rule (you can search online for more information).  To identify the device's vendor ID, product ID and path, use: `lsusb -vvv | less`.  Search for "GOOVIS".  Once you found the path (hidraw), vendor Id (880a) and product Id (3501), you can set your udev rule:
 
 ```sh
 sudo mkdir -p /etc/udev/rules.d # create a directory if needed
@@ -56,19 +56,19 @@ Then in your console's JSON configuration file you should add:
 
 # Low-tech solution to stream the endoscope video
 
-The following to solutions create two windows that can be dragged and dropped on the HMD.  At that point, the HMD should be in 2D mode (press the 3D button to toggle).  The view should be the same if both eyes.  After the two windows are created, you can drag them to the HMD and place each on one half of the screen (left and right).  If you're using the default window manager for Ubuntu, you can drag the windows to the top corners and they will automatically resize to use one half of the display.
+The following two solutions create two windows that can be dragged and dropped on the HMD.  At that point, the HMD should be in 2D mode (press the 3D button to toggle).  The view should be the same in both eyes.  After the two windows are created (left and right views), you can drag them to the HMD and place each on one half of the screen (left and right).  If you're using the default window manager for Ubuntu, you can drag the windows to the top corners and they will automatically resize to use one half of the display.
 
-Both solutions are based on `gstreamer` and rely on the `glimagesink` which allows us to change the aspect ratio.
+Both solutions are based on `gstreamer` and rely on the `glimagesink` which allows to change the aspect ratio.
 
 ## Pure `gstreamer`
 
-You will need two terminals to start two streams, one for the left channel and one for the right channel.  Assuming your frame grabber is a DeckLink (Black Magic) one, the `gstreamer` pipelines are:
+You will need two terminals to start two streams, one for the left channel and one for the right channel.  Assuming your frame grabber is a DeckLink (Black Magic), the `gstreamer` pipelines are:
 ```sh
-gst-launch-1.0   decklinkvideosrc device-number=0 connection=sdi ! deinterlace ! glimagesink force-aspect-ratio=false
+gst-launch-1.0 decklinkvideosrc device-number=0 connection=sdi ! deinterlace ! glimagesink force-aspect-ratio=false
 ```
 and
 ```sh
-gst-launch-1.0   decklinkvideosrc device-number=1 connection=sdi ! deinterlace ! glimagesink force-aspect-ratio=false
+gst-launch-1.0 decklinkvideosrc device-number=1 connection=sdi ! deinterlace ! glimagesink force-aspect-ratio=false
 ```
 
 ## ROS `gscam`
@@ -77,7 +77,7 @@ One of the issues with the pure `gstreamer` approach is that one can't use the v
 
 # Mount
 
-To mount the HMD in a rigid but adjustable way we decided to use a short [Noga arm](https://www.noga.com/Products/POWE/Power%20Arms).  We then drilled a hole to match the diameter of the screw used at the end of the Noga arm.  We removed the head-rest pad and drilled in the middle.  This ensured that we drilled through the metal plate used to hold the HMD to the head-rest.
+To mount the HMD in a rigid but adjustable way we decided to use a short [Noga arm](https://www.noga.com/Products/POWE/Power%20Arms).  We then drilled a hole matching the diameter of the screw used at the end of the Noga arm.  We removed the head-rest pad and drilled in the middle.  This ensured that we drilled through the metal plate used to hold the HMD to the head-rest.
 
 <a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/goovis/goovis-hmd-mount-labeled.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/goovis/goovis-hmd-mount-labeled.jpg" width="750"></a>
 
