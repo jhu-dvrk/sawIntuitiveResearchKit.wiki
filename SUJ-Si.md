@@ -1,10 +1,24 @@
 # Introduction
 
-To use the Si SUJ, you will need two new boards:
+To use the Si SUJ, you will need two new type of boards on top of the 4 dVRK-Si controllers:
 
-* dESSJ custom boards to replace the ESSJ in the SUJ itself.  Four of these boards are located on the SUJ arm, under a small metal cover.  For the dVRK, we use a fifth board at the base of the SUJ for the linear potentiometers in the column.  The 4 replacement boards in the SUJ arms are pass-through for the LVDS communication between the arm and the controller (FireWire B physical connector, not a real FireWire port).  For the SUJ's analog potentiometers, we use an Arduino with either USB or BLE (Bluetooth Low Energy) to communicate with the PC.  For the Bluetooth connection to work, do not put the metal covers back.  You might also want to run a long USB cable close to the SUJ and plug a Bluetooth adapter. 
+* 5 dESSJ custom boards to replace the ESSJ in the SUJ itself.  Four of these boards are located on the SUJ arm, under a small metal cover.  For the dVRK, we use a fifth board at the base of the SUJ for the linear potentiometers in the column.  The 4 replacement boards in the SUJ arms are pass-through for the LVDS communication between the arm and the controller (FireWire B physical connector, not a real FireWire port).  For the SUJ's analog potentiometers, we use an Arduino with either USB or BLE (Bluetooth Low Energy) to communicate with the PC.  For the Bluetooth connection to work, do not put the metal covers back.  You might also want to run a long USB cable close to the SUJ and plug a Bluetooth adapter.  There 3 different uses for the dESSJ:
+  * For the ECM, PSM1 and PSM2: use both LVDS connectors and 3 potentiometer connectors (J4, J5 and J6) as well as power
+  * For the PSM3: use both LVDS connectors and 4 potentiometer connectors (J4, J5, J6 and J7) as well as power
+  * For the 5th dESSJ: there is no LVDS but you need to connect the "z axis only"
 
-* dSIB adapter boards for each dVRK Si controller.  These boards are plugged between the dVRK Si controllers and the original cables coming at the base of the SUJ column.  These allow us to re-use the internal cables in the SUJ arms.  The cables coming from the column are unfortunately very short so you will have to remove the cover on the back of the SUJ as well as most of the existing electronics.  The dSIB board is also used to power the SUJ brakes.
+   <a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/patient-cart-si/SUJ-dESSJ-clear-cover-labeled.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/patient-cart-si/SUJ-dESSJ-clear-cover-labeled.jpg" width="500"></a>
+
+* 4 dSIB adapter boards, one for each dVRK-Si controller.  These boards are plugged between the dVRK Si controllers and the original cables coming at the base of the SUJ column.  These allow us to re-use the internal cables in the SUJ arms.  The cables coming from the column are unfortunately very short so you will have to remove the cover on the back of the SUJ as well as most of the existing electronics.  The dSIB board is also used to power the SUJ brakes.
+
+   <a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/patient-cart-si/Si-controllers-SUJ-front-labeled.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/patient-cart-si/Si-controllers-SUJ-front-labeled.jpg" width="750"></a>
+
+   <a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/patient-cart-si/Si-controllers-SUJ-back-labeled.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/patient-cart-si/Si-controllers-SUJ-back-labeled.jpg" width="750"></a>
+
+
+We strongly recommend to put labels everywhere to avoid confusing cables, controllers and boards.  The labels should have the arm name and, when needed, the arm serial number as well as the MAC address of the dESSJ board.
+ 
+<a href="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/patient-cart-si/PSM-Si-label-labeled.jpg"><img src="/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/patient-cart-si/PSM-Si-label-labeled.jpg" width="300"></a>
 
 # dESSJ firmware
 
@@ -39,4 +53,4 @@ Start `bluetoothctl`.  When using `bluetoothctl` shell, note that autocomplete w
 
 # SUJ configuration file
 
-To create your own configuration file, copy the file used at JHU: `suj-si.json`.  It can be found in the `dvrk_config_jhu/jhu-daVinci-Si` directory.  The first step is to set the MAC address of each dESSJ.  The second stop is to calibrate the SUJ potentiometers (see script `dvrk_calibrate_suj.py` in ROS package dvrk_python.
+To create your own configuration file, copy the file used at JHU: `suj-si.json`.  It can be found in the `dvrk_config_jhu/jhu-daVinci-Si` directory.  The first step is to set the MAC address of each dESSJ.  The second stop is to calibrate the SUJ potentiometers (see script `dvrk_calibrate_suj.py` in ROS package `dvrk_python`).
