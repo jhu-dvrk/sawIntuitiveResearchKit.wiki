@@ -26,7 +26,7 @@ The boards should come pre-programmed.  If they're not programmed or you need to
 
 # Bluetooth configuration
 
-You first need to make sure you have a Bluetooth adapter on your PC and said adapter is turned on.  You can use GUI tools for this or the command line tool `hciconfig`.  To test the dESSJ itself, you can use the `bluetoothctl` command line tool.  These tools are also useful to find the MAC address of each dESSJ board.  We recommend you write down each MAC address and stick a label with the last 4 characters of the MAC address on each SUJ arm.
+You first need to make sure you have a Bluetooth adapter on your PC and said adapter is turned on.  You can use GUI tools for this or the command line tool `hciconfig`.  To test the dESSJ itself, you can use the `bluetoothctl` command line tool.  These tools are also useful to find the MAC address of each dESSJ board.  We recommend to power the controllers one by one so can clearly identify with dESSJ BLE MAC address correspond to which arm.  Then write down each MAC address and stick a label with the last 4 characters of the MAC address on each SUJ arm.
 
 ## `hciconfig`
 * `hciconfig` list all adapters.  In the examples below, `hci0` identifies the Bluetooth adapter found
