@@ -18,12 +18,12 @@ For cisst/SAW and dVRK, you will also need the following Ubuntu packages:
 * Ubuntu 20.04:
   ```sh
   sudo apt install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev libbluetooth-dev libhidapi-dev python3-pyudev
-  sudo apt install ros-galactic-joint-state-publisher* ros-galactic-xacro
+  sudo apt install ros-galactic-joint-state-publisher* ros-galactic-xacro ros-galactic-gscam
   ```
 * Ubuntu 22.04:
   ```sh
   sudo apt install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev libbluetooth-dev libhidapi-dev python3-pyudev gfortran-9
-  sudo apt install ros-humble-joint-state-publisher* ros-humble-xacro
+  sudo apt install ros-humble-joint-state-publisher* ros-humble-xacro ros-humble-gscam
   ```
 
 ## Compile cisst/SAW components with ROS dependencies
