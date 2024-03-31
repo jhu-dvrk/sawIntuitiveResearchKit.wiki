@@ -50,6 +50,8 @@ source ~/ros2_ws/install/setup.bash
 ```
 **Note:** `colcon build` is not as smart as `catkin build`: you need to be in the top directory of your workspace to build (for example `~/ros2_ws`).  Do not try to build in a sub-directory in your workspace, colcon will create a new set of `build`, `install` and `log` directories.  `catkin build` recursively look in parent directories until it finds the workspace root, `colcon` doesn't.
 
+**Note2:** `colcon build` by default uses one thread. To compile faster, consider to speficy make flags, e.g. `MAKEFLGAS=-j16 colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release --executor sequential`.
+
 ## :warning: ROS 2 broadcasts (a lot)
 
 By default, ROS2 broadcasts messages based on your network mask settings.  If you have multiple computers on the same subnet/mask, they will all share the same "space" by default.  So if you start 2 instances of the dVRK console they will use the same topics, services, tf names...  This is a bit dangerous as you might be controlling someone else's robot by accident.  There are multiple ways to handle this but here are two simple solutions that should cover most cases:
