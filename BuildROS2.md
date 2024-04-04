@@ -17,7 +17,7 @@ sudo apt install python3-pykdl # for the CRTK Python client library
 For cisst/SAW and dVRK, you will also need the following Ubuntu packages:
 * Ubuntu 20.04:
   ```sh
-  sudo apt install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev libbluetooth-dev libhidapi-dev python3-pyudev
+  sudo apt install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev libbluetooth-dev libhidapi-dev python3-pyudev python-is-python3
   sudo apt install ros-galactic-joint-state-publisher* ros-galactic-xacro ros-galactic-gscam ros-galactic-image-view ros-galactic-rqt-image-view
   ```
 * Ubuntu 22.04:
@@ -27,6 +27,8 @@ For cisst/SAW and dVRK, you will also need the following Ubuntu packages:
   ```
 
 ## Compile cisst/SAW components with ROS dependencies
+
+:warning: ROS uses Python extensively for the build process.  Make sure you use the default Python and de-activate any local Python install (`which python` should return `/usr/bin/python`).  You should also make sure your ROS environment variables match the workspace and ROS version you're using (check with `env | grep -i ros`).
 
 Create your ROS 2 workspace and clone all repositories using `vcs`:
 ```bash
