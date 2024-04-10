@@ -4,6 +4,8 @@ The following describes an alternative to the original HRSV unit from ISI.  The 
 
 # Description
 
+Goovis link:  https://goovis.net/products/g3max
+
 Amazon link: https://www.amazon.com/GOOVIS-G3-Max-Most-Advanced-OLED-3D-Cinematic-Head-Mounted-Display/dp/B0CGJDQCT2
 
 Head mounted display with dual QHD monitors (2560×1440).  The two monitors can slide left/right to adjust to the user's baseline.  There are also focus adjustments so users can remove their glasses.  Other features:
