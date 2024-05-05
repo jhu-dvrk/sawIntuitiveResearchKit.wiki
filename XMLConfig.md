@@ -44,17 +44,17 @@ There are only 3 possible combinations of generations and hardware/controller ty
 
 * For a Classic arm with a QLA1 based controller (use `qladisp` to find the controller type), you would use:
   ```sh
-  dvrk-config-generator -a MTMR -g Classic -H QLA1 -c m23456.cal
+  dvrk-config-generator.py -a MTMR -g Classic -H QLA1 -c m23456.cal
   ```
 
 * For a Classic arm with a DQLA based controller, you would use:
   ```sh
-  dvrk-config-generator -a MTMR -g Classic -H DQLA -c m23456.cal
+  dvrk-config-generator.py -a MTMR -g Classic -H DQLA -c m23456.cal
   ```
 
 * For an Si arm, the controller always dRA1 based so you need to use:
   ```sh
-  dvrk-config-generator -a PSM1 -g Si -H dRA1 -s 123456
+  dvrk-config-generator.py -a PSM1 -g Si -H dRA1 -s 123456
   ```
 
 ## Up to version 2.1
