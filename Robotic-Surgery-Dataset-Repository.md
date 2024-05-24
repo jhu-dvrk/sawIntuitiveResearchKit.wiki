@@ -32,6 +32,7 @@ Please consider your institution's and country's rules regarding data privacy an
 |[JIGSAWS](https://cirl.lcsr.jhu.edu/research/hmm/datasets/jigsaws_release/)| Suturing, Knot-Tying, Needle-Passing | Video, Kinematics, Phase Annotation | Phantom | Mixed (8)| da Vinci Research API |
 |[CUHK-JHU MCPeT](https://github.com/YonghaoLong/CUHK-JHU-MCPeT) | Peg Transfer |  Video, Kinematics, Phase Annotation | Phantom | Novice (2) | dVRKs, 2 systems |
 |[Stanford Single PSM Manip](https://github.com/enhanced-telerobotics/single_psm_manipulation_dataset) | Single tool retraction/palpation |  Video, Kinematics, Force data | Phantom | N/A | dVRK 1.7 |
+|[ROSMA](https://github.com/SurgicalRoboticsUMA/rosma_dataset) | Training tasks | Video, Kinematics | Phantom | | |
 
 # Citations
 
@@ -70,3 +71,15 @@ If you use the datasets, please cite the below references.
  pages = {12335--12341},
  doi = {10.1109/ICRA48506.2021.9560945}
 }
+```
+## ROSMA
+```bibtex
+@inproceedings{rivas2023surgical,
+  title={A surgical dataset from the {da Vinci Research Kit} for task automation and recognition},
+  author={Rivas-Blanco, Irene and Del-Pulgar, Carlos J P{\'e}rez and Mariani, Andrea and Tortora, Giuseppe and Reina, Antonio J},
+  booktitle={International Conference on Electrical, Computer, Communications and Mechatronics Engineering (ICECCME)},
+  pages={1--6},
+  year={2023},
+  organization={IEEE}
+}
+```
