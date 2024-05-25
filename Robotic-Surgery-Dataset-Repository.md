@@ -33,6 +33,8 @@ Please consider your institution's and country's rules regarding data privacy an
 |[CUHK-JHU MCPeT](https://github.com/YonghaoLong/CUHK-JHU-MCPeT) | Peg Transfer |  Video, Kinematics, Phase Annotation | Phantom | Novice (2) | dVRKs, 2 systems |
 |[Stanford Single PSM Manip](https://github.com/enhanced-telerobotics/single_psm_manipulation_dataset) | Single tool retraction/palpation |  Video, Kinematics, Force data | Phantom | N/A | dVRK 1.7 |
 |[ROSMA](https://github.com/SurgicalRoboticsUMA/rosma_dataset) | Training tasks | Video, Kinematics | Phantom | | |
+|[ROSMAT24](https://zenodo.org/records/10721398) | Training tasks | Video, Kinematics, Instrument Annotation | Phantom | | |
+|[ROSMAG40](https://zenodo.org/records/10719748) | Training tasks | Video, Kinematics, Phase Annotation | Phantom | | |
 
 # Citations
 
@@ -82,4 +84,18 @@ If you use the datasets, please cite the below references.
   year={2023},
   organization={IEEE}
 }
+```
+## ROSMAT24/ROSMAG40
+```bibtex
+@article{rivas2024instrument,
+  title={Instrument Detection and Descriptive Gesture Segmentation on a Robotic Surgical Maneuvers Dataset},
+  author={Rivas-Blanco, Irene and L{\'o}pez-Casado, Carmen and Herrera-L{\'o}pez, Juan M and Cabrera-Villa, Jos{\'e} and P{\'e}rez-del-Pulgar, Carlos J},
+  journal={Applied Sciences},
+  volume={14},
+  number={9},
+  pages={3701},
+  year={2024},
+  publisher={MDPI}
+}
+
 ```
