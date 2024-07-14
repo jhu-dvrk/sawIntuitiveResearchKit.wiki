@@ -1,6 +1,6 @@
 <!--ts-->
    * [Introduction](#introduction)
-   * [catkin build and rosinstall](#catkin-build-and-rosinstall)
+   * [catkin build and vcs](#catkin-build-and-vcs)
       * [Debian packages](#debian-packages)
       * [Catkin workspace, clone and build](#catkin-workspace-clone-and-build)
       * [Environment variables](#environment-variables)
@@ -19,7 +19,7 @@ We suggest 3 different ways to retrieve all the dVRK required source repositorie
 
 # `catkin build` and `rosinstall`
 
-The `rosinstall` configuration file is provided in dVRK 2.x and higher but can also be used with older versions (see https://github.com/jhu-dvrk/dvrk-ros).  The `rosinstall` file defines all the github repositories that need to be cloned in your workspace as well as which branches.
+The `vcs` configuration file is provided in dVRK 2.x and higher but can also be used with older versions (see https://github.com/jhu-saw/vcs).  The `vcs` file defines all the github repositories that need to be cloned in your workspace as well as which branches.
  
 ## Debian packages
 
