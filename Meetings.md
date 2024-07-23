@@ -1,3 +1,11 @@
+# [COSUR 2024](https://metropolis.scienze.univr.it/cosur-2024/)
+
+* Online presentations:
+  * [Powerpoint 1: Origins of dVRK](https://dvrk.lcsr.jhu.edu/downloads/presentations/COSUR-2024/01_Deguet-dVRK-origins.pptx)
+  * [Powerpoint 2: Mechatronics](https://dvrk.lcsr.jhu.edu/downloads/presentations/COSUR-2024/02_Kazanzides-dVRK-Mechatronics.pptx)
+  * [Powerpoint 3: Software Overview](https://dvrk.lcsr.jhu.edu/downloads/presentations/COSUR-2024/03_Deguet-dVRK-software.pptx)
+  * [Powerpoint 3: Research Highlights](https://dvrk.lcsr.jhu.edu/downloads/presentations/COSUR-2024/04_Kazanzides-dVRK-Research.pptx)
+
 # 2024 PI meetings
 
 * Held online on March 20 2024.
