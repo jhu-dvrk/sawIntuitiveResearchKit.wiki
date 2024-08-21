@@ -38,6 +38,7 @@ Starting with dVRK Software Version 2.0, Ethernet/UDP is also supported.  To use
 # FireWire
 
 **Important Notes:**
+* :warning: FireWire A connectors have 6 pins.  2 of them carry power to drive an external device (e.g. hard drive).  The dVRK doesn't use there two pins but if a user accidentally force the connector upside-down, the two power pins will instead touch the data lines and damage the dVRK board.  **Make sure you respect the direction of the FireWire connector**.  Think of it as USB 2 connectors, these are not reversible like USB-C, Lightning, ...
 * There is no such thing as a FireWire to USB adapter so you will need a computer with a FireWire adapter
 * FireWire is not supported by virtualization software (VMWare Fusion, Parallel...) so you will need to use a native Linux OS (we strongly recommend Ubuntu LTS)
 * You should never have two PCs connected to the same FireWire chain
