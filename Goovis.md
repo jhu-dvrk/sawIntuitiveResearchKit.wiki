@@ -58,7 +58,7 @@ Then in your console's JSON configuration file you should add:
 
 # Low-tech solution to stream the endoscope video
 
-The following two solutions create two windows that can be dragged and dropped on the HMD.  At that point, the HMD should be in 2D mode (press the 3D button to toggle).  The view should be the same in both eyes.  After the two windows are created (left and right views), you can drag them to the HMD and place each on one half of the screen (left and right).  If you're using the default window manager for Ubuntu, you can drag the windows to the top corners and they will automatically resize to use one half of the display.
+The following two solutions create two windows that can be dragged and dropped on the HMD.  At that point, the HMD should be in 2D mode (press the 3D button to toggle).  The view should be the same in both eyes.  After the two windows are created (left and right views), you can drag them to the HMD and place each on one half of the screen (left and right).  If you're using the default window manager for Ubuntu, you can drag the windows to the top corners and they will automatically resize to use one half of the display.  You can also drag the windows and press the "Windows" key + left or right arrow to use the left or right of the display.  This works without having to look into the Goovis.
 
 Both solutions are based on `gstreamer` and rely on the `glimagesink` which allows to change the aspect ratio.
 
@@ -75,7 +75,7 @@ gst-launch-1.0 decklinkvideosrc device-number=1 connection=sdi ! deinterlace ! g
 
 ## ROS `gscam`
 
-One of the issues with the pure `gstreamer` approach is that one can't use the videos with ROS, whether for data processing or recording.  We added a simple launch file to create two pipelines (left and right) and for each channel, use a tee (`gstreamer` "split") so `gscam` can convert the videos to ROS topics.  The launch file `gscam_decklink_stereo_glimagesink.launch` is included in the `dvrk_video` ROS package.
+One of the issues with the pure `gstreamer` approach is that one can't use the videos with ROS, whether for data processing or recording.  We added a simple launch file to create two pipelines (left and right) and for each channel, use a tee (`gstreamer` "split") so `gscam` can convert the videos to ROS topics.  The launch file `decklink_stereo_goovis.launch` is included in the `dvrk_video` ROS package.
 
 # Mount
 
