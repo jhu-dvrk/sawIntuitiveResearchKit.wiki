@@ -48,7 +48,9 @@ Advanced
   * [Endoscope Focus](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Endoscope-Focus-Controller)
 * [Head Sensor](/jhu-dvrk/sawIntuitiveResearchKit/wiki/HeadSensor)
 * [Foot Pedals](/jhu-dvrk/sawIntuitiveResearchKit/wiki/FootPedals)
-* [Video Pipeline](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Video-Pipeline)
+* Video
+  * [Physical Pipeline](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Video-Pipeline)
+  * [Frame grabbers and ROS](/jhu-dvrk/sawIntuitiveResearchKit/wiki/GScam)
   * [Goovis HMD](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Goovis)
 * Instruments
   * [Classic vs S/Si](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Tool-Generations)
