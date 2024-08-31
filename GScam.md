@@ -50,6 +50,7 @@ The frame grabbers we use most often for SD endoscopes are Hauppage USB Live 2:
  * Amazon, about $45: http://www.amazon.com/Hauppauge-610-USB-Live-Digitizer-Capture/dp/B0036VO2BI
 
 :warning: Note that these frame grabbers use an analog video from the early century (~2000) and the quality is not great.  If you can, try to upgrade to HD CCUs and a SDI frame grabber (see below).
+
 When you plug these in your PC, make sure both frame grabbers are on
 different USB channels otherwise you won't have enough bandwidth to
 capture both left and right videos.  To check, use `lsusb`.  The output should look like:
