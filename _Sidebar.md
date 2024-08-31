@@ -14,9 +14,8 @@ Getting Started
   * [ROS 2](/jhu-dvrk/sawIntuitiveResearchKit/wiki/BuildROS2)
 * [Controller Connectivity](/jhu-dvrk/sawIntuitiveResearchKit/wiki/ControllerConnection)
 * Configuration files
-  * [Overview](/jhu-dvrk/sawIntuitiveResearchKit/wiki/ConfigurationOverview)
+  * [Overview](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Configuration-File-Formats)
   * [IO](/jhu-dvrk/sawIntuitiveResearchKit/wiki/XMLConfig)
-  * [Console and arms](Configuration-File-Formats)
 * [Hardware Setup](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Hardware)
 * Calibration
   * Classic/Standard
