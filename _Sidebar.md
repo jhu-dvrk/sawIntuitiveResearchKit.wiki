@@ -51,6 +51,7 @@ Advanced
 * Video
   * [Physical Pipeline](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Video-Pipeline)
   * [Frame grabbers and ROS](/jhu-dvrk/sawIntuitiveResearchKit/wiki/GScam)
+  * [Camera calibration](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Camera-Calibration)
   * [Goovis HMD](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Goovis)
 * Instruments
   * [Classic vs S/Si](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Tool-Generations)
