@@ -128,5 +128,3 @@ If you need to process the video inputs (e.g. camera calibration, filtering, 3D 
  * Video output (most likely a graphic card with 2 extra outputs)
 
 ![Software based video pipeline](/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/video/video-pipeline-software.png)
-
-For the frame grabbers and software, you can find some documentation on the [dVRK ROS GitHub repository](https://github.com/jhu-dvrk/dvrk-ros/blob/main/dvrk_robot/video.md).
