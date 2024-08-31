@@ -1,7 +1,20 @@
 # Introduction
 
-You can find examples of configuration files in the "shared" directory:
+The dVRK relies on multiple configurations files.  Some are shared across systems and some are specific to each arm or site.  Here is a quick overview:
+* IO: specific to each arm identified by its serial number.  These need to be generated and calibrated by the user
+* IO foot pedals: provided with the dVRK code
+* PID: provided with the dVRK code (shared)
+* Kinematics: provided with the dVRK code (shared)
+* Instrument: provided with the dVRK code (shared)
+* Arm: specific to each arm
+* Console: specific to the combination of arms you're using
+
+To get started, you will need to generate your [IO XML configuration file](/jhu-dvrk/sawIntuitiveResearchKit/wiki/XMLConfig).  The Python configuration generator will also create the Arm JSON file as well as a simple Console JSON file.
+
+You can find examples of configuration files in the `shared` directory:
 https://github.com/jhu-dvrk/sawIntuitiveResearchKit/tree/main/share
+
+For site specific examples, we recommend to use the JHU configuration repository: https://github.com/dvrk-config/dvrk_config_jhu
 
 **Pay close attention to units as we used different ones in different sections!**
 
