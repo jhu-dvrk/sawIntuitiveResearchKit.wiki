@@ -26,7 +26,7 @@ The following sections assumes that you performed every step in:
 * [Software build instructions](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Build)
 * [Generating XML configuration files](/jhu-dvrk/sawIntuitiveResearchKit/wiki/XMLConfig)
 * [Hardware setup and testing](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Hardware)
-* [Calibrating and updating XML configuration files](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Calibration
+* Calibrating and updating XML configuration files for [Classic](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Calibration) or [Si](/jhu-dvrk/sawIntuitiveResearchKit/wiki/SiCalibration) arms
 
 The examples are listed in order of complexity.  The last example is actually the core application used to run the dVRK software (aka the "dVRK console").  It is nevertheless recommended to follow the instructions for the **sawRobotIO1394QtConsole** example to test the hardware upon reception.  You can skip the **sawIntuitiveResearchKitQtPID**.
 
