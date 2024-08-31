@@ -276,3 +276,12 @@ rosrun image_view image_view image:=/jhu_daVinci/right/image_raw
 If you prefer GUI, you can use `rqt_image_view`, a simple program to
 view the different camera topics.  Pick the image to display using the
 drop-down menu on the top left corner.
+
+### dVRK launch files
+
+At that point, we assume most groups are using SDI frame grabbers and the stereo display is using two images.  The following launch files will start the frame grabbers using `gscam` so one can collect the images over ROS and create 2 windows (left and right views) that can be used in your stereo display (drag and drop).  The launch files are in `dvrk_video` and are provided for both ROS1 (xml) and ROS2 (Python).
+* `decklink_stereo_1280x1024.launch`: launches 2 `gscam` nodes to grab the video and de-interlace it as well as two ROS image viewers that can be dragged on the HRSV
+* `decklink_stereo_goovis.launch`: launches 2 `gscam` nodes to grab the video, de-interlace and start 2 OpenGL based windows that can be dragged on the stereo display.  The main advantage of the OpenGL views are:
+  * Low latency since there is no ROS message passing involved
+  * Ability to change aspect ratio (e.g. with Goovis HMD)
+ 
