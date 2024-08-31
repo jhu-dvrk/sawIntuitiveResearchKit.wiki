@@ -13,7 +13,10 @@ Getting Started
   * [ROS 1](/jhu-dvrk/sawIntuitiveResearchKit/wiki/CatkinBuild)
   * [ROS 2](/jhu-dvrk/sawIntuitiveResearchKit/wiki/BuildROS2)
 * [Controller Connectivity](/jhu-dvrk/sawIntuitiveResearchKit/wiki/ControllerConnection)
-* [XML Configuration](/jhu-dvrk/sawIntuitiveResearchKit/wiki/XMLConfig)
+* Configuration files
+  * [Overview](/jhu-dvrk/sawIntuitive(ResearchKit/wiki/ConfigurationOverview)
+  * [IO](/jhu-dvrk/sawIntuitive(ResearchKit/wiki/XMLConfig)
+  * [Console and arms](Configuration-File-Formats)
 * [Hardware Setup](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Hardware)
 * Calibration
   * Classic/Standard
@@ -27,7 +30,6 @@ Getting Started
 Advanced
 * [Software Architecture](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Software-Architecture)
 * [Application Development](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Application-Development)
-* [Config File formats](Configuration-File-Formats)
 * APIs
   * [dVRK 2.x](/jhu-dvrk/sawIntuitiveResearchKit/wiki/API-2.x)
   * [dVRK 1.x](/jhu-dvrk/sawIntuitiveResearchKit/wiki/API-1.x)
