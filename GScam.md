@@ -1,5 +1,22 @@
-Frame grabbers and ROS
-======================
+<!--ts-->
+* [Frame grabbers and ROS](#frame-grabbers-and-ros)
+* [Disclaimer](#disclaimer)
+* [Hardware](#hardware)
+   * [USB SD S-Video frame grabbers](#usb-sd-s-video-frame-grabbers)
+   * [Blackmagic DeckLink Duo SDI frame grabber](#blackmagic-decklink-duo-sdi-frame-grabber)
+* [Software](#software)
+   * [gscam](#gscam)
+      * [ROS Ubuntu packages vs build from source](#ros-ubuntu-packages-vs-build-from-source)
+      * [Using gscam](#using-gscam)
+   * [(rqt_)image_view](#rqt_image_view)
+      * [dVRK launch files](#dvrk-launch-files)
+
+<!-- Created by https://github.com/ekalinin/github-markdown-toc -->
+<!-- Added by: anton, at: Sat 31 Aug 2024 03:21:27 PM EDT -->
+
+<!--te-->
+
+# Frame grabbers and ROS
 
 This describes a fairly low cost setup that can be used with the dVRK
 HRSV display (High Resolution Stereo Video).  We use a couple of cheap
