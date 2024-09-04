@@ -121,12 +121,12 @@ See https://github.com/jhu-cisst/mechatronics-firmware/wiki/FPGA-Program for ste
 
 ## Software
 
-* *December 2023:* Version 2.2.1 released:
-  * [sawIntuitiveResearchKit](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/main/CHANGELOG.md) (main dVRK code)
-  * [dvrk-ros](https://github.com/jhu-dvrk/dvrk-ros/blob/main/CHANGELOG.md) (ROS specific dVRK code)
+* *August 2024:* Version 2.3.0 released
+  * [sawIntuitiveResearchKit](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/main/CHANGELOG.md) (main dVRK code and ROS nodes)
   * [sawControllers](https://github.com/jhu-saw/sawControllers/blob/main/CHANGELOG.md) (PID)
   * [sawRobotIO1394](https://github.com/jhu-saw/sawRobotIO1394/blob/main/CHANGELOG.md) (FireWire/Ethernet IO component)
-* *November 2023:* Version 2.2.0 released:
+* *December 2023:* Version 2.2.1 released
+* *November 2023:* Version 2.2.0 released
 * *August 2021:* Version 2.1.0 released
 * *April 2021:* Version 2.0.0 released
 * *July 2019*: Version 1.7.1 released
