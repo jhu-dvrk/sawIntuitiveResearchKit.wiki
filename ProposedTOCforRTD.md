@@ -79,7 +79,7 @@ Tentative TOC for future read the doc dVRK
     * dSIB-Si (all 5)
   * Connection to PC
     Describe physical connection, ref to later section to test connection
-  * Video
+  * Video (connector for CRTs)
 
 * Firmwares -- move this later
   * FPGA 1 and 2
@@ -132,6 +132,7 @@ Tentative TOC for future read the doc dVRK
 * Application development (Programmer Guide)
   * Core components details
   * Options (using mts or ROS...)
+  * Coordinate systems
   * ROS interfaces API description
   * CRTK python and matlab
 
@@ -144,7 +145,7 @@ Tentative TOC for future read the doc dVRK
     * Connecting
     * Software to use?
   * Console
-    * ?
+    * Goovis, LCD replacement for CRTs
   * Calibration
     * 3D 
     * Hand-eye
