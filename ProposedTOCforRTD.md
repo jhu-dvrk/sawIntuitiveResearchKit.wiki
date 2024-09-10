@@ -31,6 +31,10 @@ Tentative TOC for future read the doc dVRK
 * Mechanical Hardware Si (reference)
   * See standard for layout
 
+* Instruments (reference)
+  * Naming convention
+  * Standard vs Si
+
 * dVRK Standard Controllers (reference)
   * Introduction
     Controller is IO + linear amps for 8 dofs
@@ -104,6 +108,8 @@ Tentative TOC for future read the doc dVRK
     * Introduction
     * Create
     * Calibrate
+  * PID
+  * Kinematics and instruments
   * Arm files
     * Introduction
     * Create
@@ -127,6 +133,7 @@ Tentative TOC for future read the doc dVRK
   * Core components details
   * Options (using mts or ROS...)
   * ROS interfaces API description
+  * CRTK python and matlab
 
 * Advanced topics
   * Custom instruments
