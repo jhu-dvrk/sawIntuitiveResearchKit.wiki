@@ -60,6 +60,7 @@ Tentative TOC for future read the doc dVRK
     * Upgrading older controllers
   * Standard
     * Connecting arm + SUJ
+    * Mounting SUJ controller
     * Custom frames if no SUJ (mounting pattern + CAD if any)
     * PSM adapter mod
     * Extension cable for footpedal
@@ -69,6 +70,7 @@ Tentative TOC for future read the doc dVRK
     * SUJ vs custom frame
     * Custom frames if no SUJ (mounting brackets + CAD or at least recommendations)
     * ESPM programmer (FYI) document toggle switch + LEDs
+    * Gutting patient cart
     * dESSJ
     * dSIB-Si (all 5)
   * Connection to PC
@@ -82,7 +84,7 @@ Tentative TOC for future read the doc dVRK
   * ESPM programmer
   * dESSJ
    
-* Software
+* Software (user guide)
   * Overview of core components
   * OS requirements
   * Build
@@ -91,12 +93,12 @@ Tentative TOC for future read the doc dVRK
     * Just AmpIO
     * Just CMake?
 
-* Testing communication
+* Testing communication (user guide)
   * OS setup (udev rules, link-local...)
   * FW
   * Eth
 
-* Configuration files
+* Configuration files (user guide)
   * Shared configuration files vs system-specific
   * IO
     * Introduction
@@ -109,7 +111,7 @@ Tentative TOC for future read the doc dVRK
     * Introduction
     * Create  
 
-* Applications provided
+* Applications provided (user guide)
   * Console
   * Teleoperation
   * PID
