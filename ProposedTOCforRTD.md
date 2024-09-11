@@ -14,6 +14,9 @@ Tentative TOC for future read the doc dVRK
     * General design with distributed IOs
     * FPGA V1, V2, V3
     * Standard, just a connector, Si is a patchwork
+  * User provided PC
+  * Mechatronics
+  * Software C++ cisst/SAW + ROS bridge + CRTK + clients
 
 * Mechanical Hardware Standard (reference)
   * Introduction
@@ -156,3 +159,7 @@ Tentative TOC for future read the doc dVRK
   * Calibration
     * 3D 
     * Hand-eye
+
+* To add:
+  * Troubleshooting
+  * FAQ - acronyms, PC configuration
