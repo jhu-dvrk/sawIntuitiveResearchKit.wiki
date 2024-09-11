@@ -8,6 +8,13 @@ Tentative TOC for future read the doc dVRK
   * How to use this manual
     If you have the hardware setup, go to...  If you have the PC and config files, go to...  Label section as "reference" or "user guide"
 
+* The Kit
+  * Mechanical parts from ISI
+  * The JHU parts
+    * General design with distributed IOs
+    * FPGA V1, V2, V3
+    * Standard, just a connector, Si is a patchwork
+
 * Mechanical Hardware Standard (reference)
   * Introduction
     * History
