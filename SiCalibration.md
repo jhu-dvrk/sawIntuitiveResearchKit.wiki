@@ -24,7 +24,7 @@ dvrk-config-generator.py -a ECM -g Si -H dRA1 -s 123456  # replace 123456 by you
 
 To calibrate the potentiometers, use:
 ```sh
-sawIntuituiveResearchKitSPotentiometersCalibration -c sawRobotIO1394-ECM-123456.xml  # use the xml file for your arm!
+sawIntuitiveResearchKitSPotentiometersCalibration -c sawRobotIO1394-ECM-123456.xml  # use the xml file for your arm!
 ```
 
 The program will try to power the arm and release the brakes.  At that point, you need to move each and every joint from one limit to the other.  To release the brakes, press the clutch button (white on top of arm).
