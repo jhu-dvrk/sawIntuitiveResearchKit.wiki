@@ -60,13 +60,13 @@ Advanced
   * [Custom Instruments](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Custom-Instruments)
   * [Special Cases](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Special-Tools)
   * Catalogs
-    * [Classic/S 2011](https://dvrk.lcsr.jhu.edu/downloads/manuals/davinci-classic-s-si-instrument-accessory-catalog-08-2011.pdf)
-    * [S/Si 2015](https://dvrk.lcsr.jhu.edu/downloads/manuals/davinci-s-si-instrument-accessory-catalog-11-2015.pdf)
-    * [X](https://dvrk.lcsr.jhu.edu/downloads/manuals/davinci-x-xi-instrument-accessory-catalog.pdf)
+    * Classic/S 2011 [moved](https://dvrk.readthedocs.io/en/latest/pages/references.html)
+    * S/Si 2015 [moved](https://dvrk.readthedocs.io/en/latest/pages/references.html)
+    * X [moved](https://dvrk.readthedocs.io/en/latest/pages/references.html)
 
 Miscellaneous
 * [Frequently Asked Questions](/jhu-dvrk/sawIntuitiveResearchKit/wiki/FAQ)
-* User manuals [Classic](https://dvrk.lcsr.jhu.edu/downloads/manuals/davinci-classic-user-manual.pdf) [Si](https://dvrk.lcsr.jhu.edu/downloads/manuals/davinci-si-user-manual.pdf)
+* User manuals Classic and Si [moved](https://dvrk.readthedocs.io/en/latest/pages/references.html)
 * [QLA Heat Sink](/jhu-dvrk/sawIntuitiveResearchKit/wiki/QLA-Heat-Sink)
 * Build w/o ROS [Linux](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Build) [Mac](/jhu-dvrk/sawIntuitiveResearchKit/wiki/MacBuild)
 * [cisst](/jhu-cisst/cisst/wiki)

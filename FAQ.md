@@ -19,56 +19,16 @@
 
 # What does ISI, Classic, S, Si, Xi, PSM, MTM, ECM, SUJ, HRSV, ... mean?
 
-Some ISI acronyms:
- * **ISI**: Intuitive Surgical Inc.
- * **Classic**: refers to first generation da Vinci.  The original da Vinci research kit is based on the Classic.  Also know as Standard.
- * **S**: second generation da Vinci.  New PSMs/ECM, MTMs arms are similar to first generation.
- * **Si**: third generation da Vinci. New MTMs, dual console, new stereo display, PSMs are similar to second generation.  Supported by the latest dVRK controller, dRAC based.
- * **Xi**: fourth generation da Vinci.  New setup joints, new arm to replace both PSMs and ECM (now known as USMs) can be used to hold tools or camera.  Surgeon console and stereo display similar to Si.
- * **X**: Similar to Si but with Xi patient side arms.
- * **PSM**: Patient Side Manipulator, 2 to 3 on a full da Vinci system, 2 included in Research Kit: PSM1 and PSM2 - Mechanically identical.
- * **MTM**: Master Tool Manipulator, 2 on a full da Vinci system (4 with dual console on Si/Xi system): 2 included in Research Kit: MTML and MTMR - Not mechanically identical, last joints are different for left and right arms.
- * **ECM**: Endoscopic Camera Manipulator, 1 on real da Vinci system.
- * **SUJ**: Setup Joints, 3 to 4 on a  da Vinci system.  Not included in Research Kit yet.
- * **HRSV**: High Resolution Stereo Viewer.  At least 3 versions exist, CRT 640x480 (Standard and S), CRT 1024x768 (S HD), LCD (Si/Xi).  The Research Kit comes with the CRT 640x480.
- * **CCU**: Camera Control Unit.   The two boxes in the vision cart that are connected to the endoscope cameras.  These usually have either an NTSC or SDI output for frame grabbers.
- * Tray, foot pedal tray: foot pedals including clutch, camera, camera focus, bi and mono (or coag).  One is included in Research Kit.
-
-Please read the Research Kit user manual: http://research.intusurg.com/dvrkwiki/index.php?title=DVRK:Docs:Main (ISI private wiki)
+Moved to https://dvrk.readthedocs.io/en/latest/pages/references.html
 
 # Generations of da Vinci systems
 
-This is a high level description of the different generations of da Vinci systems.
-
-| Model | Year | Surgeon's console | PSM/ECM/USM | Setup Joints | Endoscope |
-|-------|------|-------------------|----------|--------------|-----------|
-| Classic | 2000 | Rev 1 | Rev 1 (PSM/ECM)| Rev 1 | Rev 1 with SD |
-| S       | 2006 | Rev 1 | Rev 2 (PSM/ECM)| Rev 2 | Rev 1 with SD or HD |
-| Si      | 2009 | Rev 2 | Rev 2 (PSM/ECM)| Rev 2 | Rev 2 HD|
-| X       | 2017 | Rev 2 | Rev 3 (USM)| Rev 2 | Rev 3 |
-| Xi      | 2014 | Rev 2 | Rev 3 (USM)| Rev 3 | Rev 3 |
+Moved to https://dvrk.readthedocs.io/en/latest/pages/references.html
 
 # What does QLA-FPGA, qladisp, ... mean?
 
-General:
- * **dVRK**: da Vinci Research Kit.
- * **JHU**: [Johns Hopkins University](https://www.jhu.edu).
- * **LCSR**: [Laboratory for Computational Sensing and Robotics](https://lcsr.jhu.edu/) (at Johns Hopkins).
- * **ROS**: [Robotic Operating System](https://www.ros.org).
- * **CRTK**: [Collaborative Robotics ToolKit](https://collaborative-robotics.github.io/).
+Moved to https://dvrk.readthedocs.io/en/latest/pages/references.html
 
-Some JHU acronyms:
- * **QLA**: quad linear amplifier, JHU designed board with power for up to 4 axis.  Used in Classic controllers.
- * **dRAC**: 10 PWM power lines, JHU designed board to power up to 7 motors and 3 brakes.  Used in Si controllers.
- * **FPGA**: logic board designed by JHU, mounted on top of the QLA.  Provides 2 FireWire adapters to daisy chain and connect to PC. Version 2+ also includes an Ethernet adapter.  Version 3+ uses a newer FPGA, 2 FireWire and 2 Ethernet adapters, a dual-core ARM processor boots from a micro-SD card. 
- * **QLA-FPGA**: board set including a QLA and FPGA board.  Used in the Classic controllers, up to CA9 (see [controller versions](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/Board-Versions)).
- * **DQLA**: dual QLA setup with a single FPGA board.  Used in the Classic controllers after CA9.
- * **Firmware**: embedded software running on the FPGA logic board.
- * **dMIB**: da Vinci Manipulator Interface Board, board designed to interface between the ISI manipulators using an ITT Cannon plus a foot pedal connector and the QLA-FPGA connectors (SCSI and RS cables).  Used in Classic controllers.
- * **dSIB**: da Vinci Setup joints Interface Board.  Used in Classic controllers.
- * **dSIB-Si**: adapter board used to connect the dVRK Si controller to a single arm and its setup joints at the base of the patient cart (either PSM or ECM)
- * **dESSJ**: dVRK specific board that replaces the original ESSJ on each setup joint of a S/Si patient cart.  The board is a pass-through for the FireWire signal and uses a BlueTooth Arduino to get (A2D) and send the SUJ joint values to the PC.
- * **dVRK-Si-programmer**: board used to boot a Si PSM or ECM with a custom dVRK firmware.  The firmware is stored on a micro-SD card.
  * **Classic Controller**:
    * Enclosure
    * Two QLA-FPGA to control up to 8 axes for versions up to CA9, two QLAs + DQLA adapters + single FPGA (v3+) for versions after CA9
