@@ -1,3 +1,6 @@
+This page is obsolete, all the content that is still relevant has been moved to https://dvrk.readthedocs.io
+
+
 <!--ts-->
    * [XML configuration file](#xml-configuration-file)
       * [Default Board IDs](#default-board-ids)
