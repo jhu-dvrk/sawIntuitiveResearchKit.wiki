@@ -60,35 +60,7 @@ See JHU Mechatronics for more details: http://jhu-cisst.github.io/mechatronics r
 
 # What PC configuration do you suggest?
 
-You will need at least one PC running Linux.  If you plan to run some heavy computations along with the dVRK software, please consider using two or more computers and make sure the computer dedicated to the dVRK control is not overloaded.  Since we use ROS extensively, it is easy to spread the computing load across computers (see http://wiki.ros.org/ROS/Tutorials/MultipleMachines).  For the dVRK controller itself, we recommend:
- * 8 cores minimum, ideally hyper-threaded (Intel i7, i9 or equivalent Xeon)
- * 16 GB RAM minimum, 32 recommended
- * FireWire Adapter
-   * A dedicated FireWire controller for each chain of controllers - you can hook 8 controllers (16 FPGA/QLA boards) in a single chain so 1 FireWire controller is fine for most users.  A full system with MTML, MTMR, PSM1, PSM2, PSM3, ECM and SUJ requires 13 boards and can run on a single FirePort port! 
-   * **Good** FireWire adapters:
-     * [SYBA Low Profile PCI-Express Firewire](https://www.amazon.com/gp/product/B002S53IG8/).  This card comes with a regular and a low profile plate so it can also be used in low profile and full size desktop computers.  It has been used extensively at Johns Hopkins
-     * Early dVRK users have tested different cards and the SIIG FireWire adapter NN-E20012-S2 works well (uses a TI chipset)
-   * **Bad** FireWire adapters:
-     * [StartTech pex1394a2v2](https://www.startech.com/en-us/cards-adapters/pex1394a2v2) 
-   * You can also check the following document but it's a bit old and outdated: http://support.presonus.com/hc/en-us/article_attachments/203654243/Compatible_Hardware_List_7-12.pdf.  Any card from the compatible list should work.
-   * If possible, choose a PCIe card to get better performance.  Try to avoid adapters with a PCI chipset and a PCI to PCIe bridge.
-   * See also https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/ControllerConnection
- * FireWire cables.  Some cables should be shipped with the controllers.  If you need more cables, maybe longer cables, we strongly recommend UniBrain cables (FireWire A to A, 6 pins).  We used cables as long as 5 meters without issues.
- * Graphic adapters
-   * If possible, use a different computer for the video pipeline (i.e. endoscopic images).  See also [Video Pipeline](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Video-Pipeline).
-   * If you plan to send images to the stereo display, you will need two extra VGA outputs for the standard CRTs (or HDMI/DisplayPort with VGA converters) or two DVI outputs for the flat panels ([see ISI private Wiki](http://research.intusurg.com/dvrkwiki/index.php?title=DVRK:Topics:StereoViewerLCD))
-   * In general Nvidia cards work fine on Linux.  If you have multiple cards, try to match them (use same model for all cards) but we strongly recommend using a single card with enough outputs to drive all the monitors you need.  Make sure the drivers from NVidia are properly installed, "nouveau" drivers tend to disrupt the FireWire communication.
- * Software/OS requirements
-   * dVRK 2.x:
-     * ROS 1:
-       * Ubuntu 18.04 or 20.04
-       * ROS Melodic on Ubuntu 18.04 and Noetic on Ubuntu 20.04
-     * ROS2:
-       * Ubuntu 20.04 or 22.04
-       * ROS Galactic on Ubuntu 20.04 and Humble or Iron on Ubuntu 22.04
-   * dVRK 1.7 (older systems, only if you need to run older firmware)
-     * Ubuntu 16.04 or 18.04 (64 bits of course)
-     * ROS 1: Kinetic on Ubuntu 16.04 on Melodic on Ubuntu 18.04
+moved to https://dvrk.readthedocs.io
 
 # The PSMs aren't moving
 
@@ -120,7 +92,7 @@ Most power issues are related to the emergency stop: [E-Stop](/jhu-dvrk/sawIntui
 # Firewire connection
 
 See  [Controller Connectivity](/jhu-dvrk/sawIntuitiveResearchKit/wiki/ControllerConnection).
- 
+
 ## Symptom
  * Can't even connect to controllers
  * See some of the QLA-FPGA but not all
