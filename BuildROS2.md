@@ -2,7 +2,6 @@
 moved to https://dvrk.readthedocs.io
 
 
-
 ## :warning: ROS 2 broadcasts (a lot)
 
 By default, ROS2 broadcasts messages based on your network mask settings.  If you have multiple computers on the same subnet/mask, they will all share the same "space" by default.  So if you start 2 instances of the dVRK console they will use the same topics, services, tf names...  This is a bit dangerous as you might be controlling someone else's robot by accident.  There are multiple ways to handle this but here are two simple solutions that should cover most cases:
