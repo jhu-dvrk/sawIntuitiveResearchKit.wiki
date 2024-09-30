@@ -1,58 +1,7 @@
-# dVRK ROS 2
 
-## Introduction
+moved to https://dvrk.readthedocs.io
 
-This code hasn't been tested extensively.  We welcome any feedback.
 
-The following has been tested on Ubuntu 20.04 with ROS 2 Galactic and Ubuntu 22.04 with ROS 2 Humble.
-
-## ROS 2 and extra packages
-
-Install ROS 2 following instructions from www.ros.org.  The following two packages might not be installed by default:
-```sh
-sudo apt install python3-vcstool python3-colcon-common-extensions # for colcon
-sudo apt install python3-pykdl # for the CRTK Python client library
-```
-
-For cisst/SAW and dVRK, you will also need the following Ubuntu packages:
-* Ubuntu 20.04:
-  ```sh
-  sudo apt install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev libbluetooth-dev libhidapi-dev python3-pyudev python-is-python3
-  sudo apt install ros-galactic-joint-state-publisher* ros-galactic-xacro ros-galactic-gscam ros-galactic-image-view ros-galactic-rqt-image-view
-  ```
-* Ubuntu 22.04:
-  ```sh
-  sudo apt install libxml2-dev libraw1394-dev libncurses5-dev qtcreator swig sox espeak cmake-curses-gui cmake-qt-gui git subversion gfortran libcppunit-dev libqt5xmlpatterns5-dev libbluetooth-dev libhidapi-dev python3-pyudev gfortran-9
-  sudo apt install ros-humble-joint-state-publisher* ros-humble-xacro ros-humble-gscam ros-humble-image-view ros-humble-rqt-image-view
-  ```
-
-## Compile cisst/SAW components with ROS dependencies
-
-:warning: ROS uses Python extensively for the build process.  Make sure you use the default Python and de-activate any local Python install (`which python` should return `/usr/bin/python`).  You should also make sure your ROS environment variables match the workspace and ROS version you're using (check with `env | grep -i ros`).
-
-Create your ROS 2 workspace and clone all repositories using `vcs`:
-```bash
-source /opt/ros/galactic/setup.bash
-mkdir -p ~/ros2_ws/src
-cd ~/ros2_ws/src
-vcs import --recursive --workers 1 --input https://raw.githubusercontent.com/jhu-saw/vcs/main/ros2-dvrk-2.2.1.vcs
-```
-:warning: The URL used as input for `vcs import` might be different based on which branches you're using.  For the development branches, use:
-```bash
-vcs import --recursive --workers 1 --input https://raw.githubusercontent.com/jhu-saw/vcs/main/ros2-dvrk-devel.vcs
-```
-
-:warning: if you forgot the `--recursive` option, go in `~/ros2_ws/src/cisst-saw/sawRobotIO1394` and run `git submodule init; git submodule update` (this is to pull the "AmpIO" code).
-
-Compile using `colcon`:
-```sh
-cd ~/ros2_ws
-colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
-source ~/ros2_ws/install/setup.bash
-```
-**Note:** `colcon build` is not as smart as `catkin build`: you need to be in the top directory of your workspace to build (for example `~/ros2_ws`).  Do not try to build in a sub-directory in your workspace, colcon will create a new set of `build`, `install` and `log` directories.  `catkin build` recursively look in parent directories until it finds the workspace root, `colcon` doesn't.
-
-**Note2:** `colcon build` by default uses one thread. To compile faster, consider to speficy make flags, e.g. `MAKEFLGAS=-j16 colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release --executor sequential`.
 
 ## :warning: ROS 2 broadcasts (a lot)
 
