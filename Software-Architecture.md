@@ -63,15 +63,7 @@ C low level library:
 
 ## Robot IOs
 
-
 ## PID controller
-
-The class `mtsPID` is part of the [sawControllers](https://github.com/jhu-saw/sawControllers) library.  It provides:
-* a PID controller
-* clamp requested position within joint limits
-* check for PID tracking errors
-* configuration using XML, see `sawControllersPID*.xml` files in sawIntuitiveResearchKit [shared directory](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/tree/main/share)
-* _cisstMultiTask_ interfaces
 
 ## Arm classes
 
