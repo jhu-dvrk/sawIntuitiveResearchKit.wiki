@@ -31,12 +31,6 @@ The arms need to be connected directly to the controllers.   If you have a resea
 
 ### 1.2. Sterile adapter
 
-***IMPORTANT:*** The PSMs have the ability to detect when a sterile adapter or tool is installed using digital inputs.   For this to work, you will need to short a couple of pins on your sterile adapters (left two pins on the photo).
-
-Make sure you place the wire to short the two pins as deep as possible and keep the extremities of the pins as clean as possible.   If the tip of the pins are covered with soldering, you might have issues with the electric contact when inserting the adapter.  This also affects the ability to read the instrument's Dallas chip (this applies to more recent systems, see [Automatic Tool Detection](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Tool-Detection)).  The dVRK controller should be able to reliably detect the sterile adapter.  To check if the sterile adapter is properly detected, monitor the *Buttons* widget in the *IO* tab of the dVRK console GUI (see [Widget examples](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Examples)).
-
-![Modified sterile adapter](/jhu-dvrk/sawIntuitiveResearchKit/wiki/modified-sterile-adapter.jpg)
-
 ### 1.3. Controllers
 
 1. There are three types of controllers, MTM, PSM and ECM.  It is important not to mix them as the MTM controllers use a 24V power supply for the first 4 actuators and a 12V power supply for the last 3 actuators while the PSM controllers use a 24V power supply for all 7 actuators.  For the ECM, there's a single 36V power supply for the 4 motors and 3 brakes.  You can verify which one is which by opening the controllers.  See also [Controller Boxes](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Controller-Boxes).
