@@ -17,7 +17,7 @@
 
 # Introduction
 
-The da Vinci Research Kit (**dVRK**) is an “open-source mechatronics” system, consisting of electronics, firmware, and software that is being used to control research systems based on the now retired first-generation da Vinci system from [Intuitive Surgical Inc](https://www.intuitive.com/).  You can find a more detailed description of the dVRK on the [Intuitive Foundation's site](https://www.intuitive-foundation.org/dvrk/).  The dVRK is now deployed in close to [40 differents institutions worldwide](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Timeline).
+We are slowly migrating the documentation to https://dvrk.readthedocs.io.
 
 ![Full da Vinci system with dVRK controllers at the Johns Hopkins University (LCSR)](/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/general/full-daVinci-B08-03-2021.png)
 
@@ -29,11 +29,7 @@ October 31, 2023: The picture below shows some Halloween fun!
 
 # Credit / Citation
 
-If you use the dVRK in your research, please cite the following paper:
-
-  P. Kazanzides, Z. Chen, A. Deguet, G. S. Fischer, R. H. Taylor, and S. P. DiMaio, “[An open-source research kit for the da Vinci(R) surgical system](/jhu-dvrk/sawIntuitiveResearchKit/wiki/kazanzides-chen-etal-icra-2014.pdf),” in IEEE Intl. Conf. on Robotics and Automation (ICRA), 2014, pp. 6434–6439. [BibTeX](/jhu-dvrk/sawIntuitiveResearchKit/wiki/kazanzides-chen-etal-icra-2014)
-
-For posters and videos, please include the [dVRK logo](https://github.com/jhu-dvrk/dvrk-logo) if possible.
+Moved to https://dvrk.readthedocs.io
 
 # Links
 
@@ -142,12 +138,4 @@ See https://github.com/jhu-cisst/mechatronics-firmware/wiki/FPGA-Program for ste
 
 # Acknowledgments
 
-The cisst software has been developed with the support of the National Science Foundation, EEC 9731748, EEC 0646678, and MRI 0722943.
-
-The da Vinci Research Kit was supported by the National Science Foundation, via the National Robotics Initiative (NRI), as part of the collaborative research project "Software Framework for Research in Semi-Autonomous Teleoperation" between The Johns Hopkins University (IIS 1637789, 2016-2020), Worcester Polytechnic Institute (IIS 1637759, 2016-2021), and the University of Washington (IIS 1637444, 2016-2020).
-
-The *dVRK Consortium*, based at JHU, has been organized by members of the dVRK community to provide technical support.
-
-The National Science Foundation is supporting a network of networks, including the dVRK network, via the AccelNet program, as part of the collaborative project "International Collaboration to Accelerate Research in Robotic Surgery" led by The Johns Hopkins University (OISE 1927354, 2019-2024) and Worcester Polytechnic Institute (OISE 1927275, 2019-2024).
-
-Starting with Version 2.0.0, the dVRK software has also been supported by the Multi-Scale Medical Robotics Center (MRC), InnoHK, Hong Kong, China.
+Moved to https://dvrk.readthedocs.io
