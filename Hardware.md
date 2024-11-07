@@ -1,49 +1,11 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+moved to https://dvrk.readthedocs.io
 
-- [Hardware setup and testing](#hardware-setup-and-testing)
-  - [1. Unboxing](#1-unboxing)
-    - [1.1. Arms](#11-arms)
-    - [1.2. Sterile adapter](#12-sterile-adapter)
-    - [1.3. Controllers](#13-controllers)
-  - [2. FireWire](#2-firewire)
-    - [2.1. FPGA Power](#21-fpga-power)
-    - [2.2. Testing with `qladisp`](#22-testing-with-qladisp)
-    - [2.3. Testing the connections](#23-testing-the-connections)
-    - [2.4. Testing the digital inputs using `qladisp`](#24-testing-the-digital-inputs-using-qladisp)
-  - [3. Motor Power](#3-motor-power)
-  - [4. Testing your XML configuration files](#4-testing-your-xml-configuration-files)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
-# Hardware setup and testing
-
-Acronyms used in this document are defined in the [FAQ](jhu-dvrk/sawIntuitiveResearchKit/wiki/FAQ).
-
-## 1. Unboxing
-
-### 1.1. Arms
-
-Please read the unboxing instructions provided by ISI at http://research.intusurg.com/dvrkwiki/index.php?title=DVRK:Docs:Main
 
 The arms need to be connected directly to the controllers.   If you have a research kit (i.e. not the full patient cart) it is very easy.   If you have a full patient cart, the controllers for the PSMs and ECM need to be connected to the cables that come from the arms.   To do so, disconnect the arms (PSMs and ECM) from the back of the patient cart and plug them in the dVRK controllers.   Do not use the long cables that connect the patient cart to the master console.   See also the [full daVinci page](jhu-dvrk/sawIntuitiveResearchKit/wiki/full-da-Vinci) (Introduction section).
 
 ### 1.2. Sterile adapter
 
 ### 1.3. Controllers
-
-1. There are three types of controllers, MTM, PSM and ECM.  It is important not to mix them as the MTM controllers use a 24V power supply for the first 4 actuators and a 12V power supply for the last 3 actuators while the PSM controllers use a 24V power supply for all 7 actuators.  For the ECM, there's a single 36V power supply for the 4 motors and 3 brakes.  You can verify which one is which by opening the controllers.  See also [Controller Boxes](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Controller-Boxes).
-
-1. We strongly recommend to label the controllers with the name of the arm you plan to control along with the board IDs.   The board IDs should follow the convention described in the [XML configuration page](/jhu-dvrk/sawIntuitiveResearchKit/wiki/XMLConfig).   Each controller contains two sets of boards.    Each set is composed of a lower board (aka QLA for quad linear amps) and the upper board (FPGA + FireWire connections).   The upper board (FPGA) has a rotary dial to set the board ID.   Using a small screw driver you can change the Id for each board. For example, the controller dedicated to the MTM Right should have a label with:
-   ```
-   MTMR (board IDs 2 - 3) 
-   ```
-
-1. When you will first unbox the controllers, check the internal connections.  If you find a cable with a loose end or partially unplugged you'll have to plug it back.  **This is quite important, we've seen controllers that looked like they were delivered using a roller coaster!**
-
-1. We recommend plugging all your controllers to a single power strip with a switch.  This will ensure that all controllers can be turned on or off using a single button.
-
 
 ## 2. FireWire
 
