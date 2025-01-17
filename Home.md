@@ -117,10 +117,10 @@ See https://github.com/jhu-cisst/mechatronics-firmware/wiki/FPGA-Program for ste
 
 ## Software
 
-* *August 2024:* Version 2.3.0 released
+* *January 2025:* Version 2.3.1 released
+  * Minor updates for cisst, cisstNetlib and crtk_python for Ubuntu 24.04 with ROS 2 Jazzy
   * [sawIntuitiveResearchKit](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/main/CHANGELOG.md) (main dVRK code and ROS nodes)
-  * [sawControllers](https://github.com/jhu-saw/sawControllers/blob/main/CHANGELOG.md) (PID)
-  * [sawRobotIO1394](https://github.com/jhu-saw/sawRobotIO1394/blob/main/CHANGELOG.md) (FireWire/Ethernet IO component)
+* *August 2024:* Version 2.3.0 released
 * *December 2023:* Version 2.2.1 released
 * *November 2023:* Version 2.2.0 released
 * *August 2021:* Version 2.1.0 released
