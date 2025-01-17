@@ -1,4 +1,5 @@
-* _August 2024_: [dVRK Version 2.3.0](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki#software) released
+* _January 2025_: [dVRK Version 2.3.1](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki#software) released
+* _August 2024_: dVRK Version 2.3.0 released
 * _December 2023_: dVRK Version 2.2.1 released
 * _November 2023_: dVRK Version 2.2.0 released
 * _October 2023_: [Happy Halloween!!](/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/general/HalloweenJHU-2023.jpg)
