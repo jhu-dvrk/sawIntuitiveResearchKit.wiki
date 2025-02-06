@@ -29,34 +29,7 @@ Moved to https://dvrk.readthedocs.io/en/latest/pages/references.html
 
 Moved to https://dvrk.readthedocs.io/en/latest/pages/references.html
 
- * **Classic Controller**:
-   * Enclosure
-   * Two QLA-FPGA to control up to 8 axes for versions up to CA9, two QLAs + DQLA adapters + single FPGA (v3+) for versions after CA9
-   * dMIB: mounted on the back
-   * Power supplies: 12V for logic + motor power:
-      * 24V for all actuators on PSM
-      * 24V for first 3 actuators and 12 V for last 4 actuators on MTM
-      * 36V for ECM, mostly to be able to release the brakes
-      * 48V for SUJ, for brakes and PWM units to lift/lower the PSM3 SUJ
-   * Safety relay
-   * Status LEDs
- * **Si Controller**:
-   * Enclosure (1U)
-   * dRAC
-   * FPGA v3+
-   * Power supplies:
-      * 12V for logic
-      * 48V for motors and brakes
-   * Safety relay
-   * Status LEDs
- * `qladisp`: text based application used to test up to 2 QLA-FPGA boards.  See [testing hardware with `qladisp`](/jhu-dvrk/sawIntuitiveResearchKit/wiki//Hardware#22-testing-with-qladisp)
- * `qlacommand`: text based application used to send commands to all controllers:
-   * `qlacommand -c close-relays`: close safety relays for all the controllers connected through FireWire, very useful if you're not using all the controllers connected through the FireWire and e-stop chain and don't want to re-configure all your wiring.
-   * `qlacommand -c reboot`: reboot all controllers, useful after upgrading firmware
-   * `qlacommand -c reset-encoder-preload`: reset all encoder preloads, useful if homing has been interrupted or failed
-
 See JHU Mechatronics for more details: http://jhu-cisst.github.io/mechatronics regarding the QLA-FPGA (JHU public page).
-
 
 # What PC configuration do you suggest?
 
