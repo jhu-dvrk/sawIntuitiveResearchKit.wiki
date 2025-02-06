@@ -24,6 +24,4 @@ Not yet migrated
   * [Classic vs S/Si](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Tool-Generations)
   * [Custom Instruments](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Custom-Instruments)
   * [Special Cases](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Special-Tools)
-  * Catalogs
-Miscellaneous
 * [Frequently Asked Questions](/jhu-dvrk/sawIntuitiveResearchKit/wiki/FAQ)
