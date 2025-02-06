@@ -1,29 +1,3 @@
-<!--ts-->
-   * [Introduction](#introduction)
-   * [Arms](#arms)
-      * [All](#all)
-         * [Operating state](#operating-state)
-         * [Motion queries](#motion-queries)
-         * [Motion commands](#motion-commands)
-         * [Configuration](#configuration)
-      * [ECM](#ecm)
-      * [MTM](#mtm)
-      * [PSM](#psm)
-      * [SUJ](#suj)
-   * [Tele-operation](#tele-operation)
-      * [PSM Tele-operation](#psm-tele-operation)
-      * [ECM Tele-operation](#ecm-tele-operation)
-   * [Console](#console)
-      * [General](#general)
-      * [Tele-operation](#tele-operation-1)
-      * [Foot pedals](#foot-pedals)
-   * [Miscellaneous](#miscellaneous)
-      * [ISI focus controller](#isi-focus-controller)
-      * [dVRK focus controller](#dvrk-focus-controller)
-
-<!-- Added by: anton, at: 2021-03-16T17:51-04:00 -->
-
-<!--te-->
 
 # Introduction
 
@@ -539,38 +513,3 @@ C++ class is `mtsIntuitiveResearchKitConsole`.
   * *cisst*: event write `prmEventButton`
   * *ROS*: publisher `sensor_msgs/Joy`
   * dVRK specific.  Indicates if the physical pedal *coag* is released (`0`), pressed (`1`) or a quick tap happened (`2`).
-
-# Miscellaneous
-
-## ISI focus controller
-
-Using original focus controller from Intuitive Surgical.
-
-* `endoscope_focus/locked`
-  * *cisst*: event write `bool`
-  * *ROS*: publisher `std_msgs/Bool`
-  * dVRK specific.
-* `endoscope_focus/focusing_in`
-  * *cisst*: event write `bool`
-  * *ROS*: publisher `std_msgs/Bool`
-  * dVRK specific
-* `endoscope_focus/focusing_out`
-  * *cisst*: event write `bool`
-  * *ROS*: publisher `std_msgs/Bool`
-  * dVRK specific
-* `endoscope_focus/lock`
-  * *cisst*: command write `bool`
-  * *ROS*: subscriber `std_msgs/Bool`
-  * dVRK specific.
-* `endoscope_focus/focus_in`
-  * *cisst*: command write `bool`
-  * *ROS*: subscriber `std_msgs/Bool`
-  * dVRK specific
-* `endoscope_focus/focus_out`
-  * *cisst*: command write `bool`
-  * *ROS*: subscriber `std_msgs/Bool`
-  * dVRK specific
-
-## dVRK focus controller
-
-Using custom hardware and QLA/FPGA to control focus.

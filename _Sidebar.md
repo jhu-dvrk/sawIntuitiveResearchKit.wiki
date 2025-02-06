@@ -12,8 +12,6 @@ Not yet migrated
   * [Software Architecture](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Software-Architecture)
 * APIs
   * [dVRK 2.x](/jhu-dvrk/sawIntuitiveResearchKit/wiki/API-2.x)
-  * [dVRK 1.x](/jhu-dvrk/sawIntuitiveResearchKit/wiki/API-1.x)
-* [UI Customization](/jhu-dvrk/sawIntuitiveResearchKit/wiki/UI-Customization)
 * [Teleoperation](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Teleoperation)
 * [Kinematics Simulation](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Kinematics-Simulation)
 * [Potentiometer Issues](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Debugging-Potentiometer-Issues)
