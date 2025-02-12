@@ -10,7 +10,6 @@ Not yet migrated
   * [Hardware Setup](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Hardware)
   * [Examples](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Examples)
   * [Software Architecture](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Software-Architecture)
-  * [Kinematics Simulation](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Kinematics-Simulation)
   * [Potentiometer Issues](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Debugging-Potentiometer-Issues)
   * [Projects](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Future-Projects)
   * [Full da Vinci System](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Full-da-Vinci)
