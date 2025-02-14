@@ -13,5 +13,4 @@ Not yet migrated
   * [Projects](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Future-Projects)
   * [Full da Vinci System](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Full-da-Vinci)
   * [SUJ](/jhu-dvrk/sawIntuitiveResearchKit/wiki/SUJ)
-  * [Custom Instruments](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Custom-Instruments)
   * [Frequently Asked Questions](/jhu-dvrk/sawIntuitiveResearchKit/wiki/FAQ)
