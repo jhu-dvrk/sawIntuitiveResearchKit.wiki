@@ -35,7 +35,7 @@ Please consider your institution's and country's rules regarding data privacy an
 |[ROSMA](https://github.com/SurgicalRoboticsUMA/rosma_dataset) | Training tasks | Video, Kinematics | Phantom | | |
 |[ROSMAT24](https://zenodo.org/records/10721398) | Training tasks | Video, Kinematics, Instrument Annotation | Phantom | | |
 |[ROSMAG40](https://zenodo.org/records/10719748) | Training tasks | Video, Kinematics, Phase Annotation | Phantom | | |
-|[BGU-PatCut](https://edmond.mpg.de/dataset.xhtml?persistentId=doi:10.17617/3.JK4ANF) | Training tasks | Video, Kinematics, Phase Annotation | Phantom |  54 | dVRK |
+|[BGU-PatCut](https://edmond.mpg.de/dataset.xhtml?persistentId=doi:10.17617/3.JK4ANF) | Training tasks (Pattern Cutting) | Video, Kinematics, Phase Annotation | Phantom |  54 | dVRK |
 
 # Citations
 
