@@ -14,7 +14,6 @@ Not yet migrated
   * [Full da Vinci System](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Full-da-Vinci)
   * [SUJ](/jhu-dvrk/sawIntuitiveResearchKit/wiki/SUJ)
   * Instruments
-    * [Classic vs S/Si](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Tool-Generations)
     * [Custom Instruments](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Custom-Instruments)
     * [Special Cases](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Special-Tools)
   * [Frequently Asked Questions](/jhu-dvrk/sawIntuitiveResearchKit/wiki/FAQ)
