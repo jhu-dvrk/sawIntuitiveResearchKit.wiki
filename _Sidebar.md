@@ -7,6 +7,7 @@ Not yet migrated
   * [News](/jhu-dvrk/sawIntuitiveResearchKit/wiki/News)
   * [Videos](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Videos)
   * [Meetings](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Meetings)
+  * [Console JSON](/jhu-dvrk/sawIntuitiveResearchKit/wiki/console-json-1.x)
   * [Hardware Setup](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Hardware)
   * [Examples](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Examples)
   * [Software Architecture](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Software-Architecture)
