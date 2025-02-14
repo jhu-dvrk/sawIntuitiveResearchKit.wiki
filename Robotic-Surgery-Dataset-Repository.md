@@ -35,6 +35,7 @@ Please consider your institution's and country's rules regarding data privacy an
 |[ROSMA](https://github.com/SurgicalRoboticsUMA/rosma_dataset) | Training tasks | Video, Kinematics | Phantom | | |
 |[ROSMAT24](https://zenodo.org/records/10721398) | Training tasks | Video, Kinematics, Instrument Annotation | Phantom | | |
 |[ROSMAG40](https://zenodo.org/records/10719748) | Training tasks | Video, Kinematics, Phase Annotation | Phantom | | |
+|[BGU-PatCut](https://edmond.mpg.de/dataset.xhtml?persistentId=doi:10.17617/3.JK4ANF) | Training tasks | Video, Kinematics, Phase Annotation | Phantom |  54 | dVRK |
 
 # Citations
 
@@ -96,6 +97,20 @@ If you use the datasets, please cite the below references.
   pages={3701},
   year={2024},
   publisher={MDPI}
+}
+
+```
+## BGUPat
+```bibtex
+@article{BGUPat,
+  author={Sharon, Yarden and Nevo, Tifferet and Naftalovich, Daniel and Bahar, Lidor and Refaely, Yael and Nisky, Ilana},
+  journal={IEEE Transactions on Biomedical Engineering}, 
+  title={Augmenting Robot-Assisted Pattern-Cutting With Periodic Perturbations: Can We Make Dry Lab Training More Realistic?}, 
+  year={2025},
+  volume={72},
+  number={1},
+  pages={264-275},
+  doi={10.1109/TBME.2024.3450702}
 }
 
 ```
