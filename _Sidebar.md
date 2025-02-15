@@ -11,6 +11,5 @@ Not yet migrated
   * [Examples](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Examples)
   * [Software Architecture](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Software-Architecture)
   * [Projects](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Future-Projects)
-  * [Full da Vinci System](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Full-da-Vinci)
   * [SUJ](/jhu-dvrk/sawIntuitiveResearchKit/wiki/SUJ)
   * [Frequently Asked Questions](/jhu-dvrk/sawIntuitiveResearchKit/wiki/FAQ)
