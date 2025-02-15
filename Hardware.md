@@ -1,12 +1,5 @@
 moved to https://dvrk.readthedocs.io
 
-
-The arms need to be connected directly to the controllers.   If you have a research kit (i.e. not the full patient cart) it is very easy.   If you have a full patient cart, the controllers for the PSMs and ECM need to be connected to the cables that come from the arms.   To do so, disconnect the arms (PSMs and ECM) from the back of the patient cart and plug them in the dVRK controllers.   Do not use the long cables that connect the patient cart to the master console.   See also the [full daVinci page](jhu-dvrk/sawIntuitiveResearchKit/wiki/full-da-Vinci) (Introduction section).
-
-### 1.2. Sterile adapter
-
-### 1.3. Controllers
-
 ## 2. FireWire
 
 ***Note:*** the following steps should be performed without connecting the arms to the controllers.
@@ -135,6 +128,3 @@ Once the e-stop cable harness is suitably modified, the simplest solution is to 
  * `MV` LED should be green (MV stands for motor voltage)
  * `Fault x` LEDs should turn red (4 at a time)
 
-## 4. Testing your XML configuration files
-
-Once you have checked the overall hardware, you can [calibrate and update XML configuration files](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Calibration).  To test the configuration files, please use the example `sawRobotIO1394QtConsole` as described in the [examples page](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Examples).
