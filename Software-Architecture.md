@@ -16,10 +16,6 @@
       * [Arm classes](#arm-classes-1)
       * [Tele-operation](#tele-operation-1)
       * [Console](#console-1)
-   * [ROS](#ros)
-      * [Topics](#topics)
-      * [Python](#python)
-      * [Matlab](#matlab)
 
 <!-- Added by: anton, at: 2021-01-28T16:03-05:00 -->
 
@@ -156,17 +152,3 @@ The class `mtsTeleOperationQtWidget` is part of the [sawControllers](https://git
 ## Console
 
 The class `mtsIntuitiveResearchKitConsoleQtWidget` is part of the [sawIntuitiveResearchKit](https://github.com/jhu-dvrk/sawIntuitiveResearchKit) library.
-
-# ROS
-
-To interface with ROS, we use the `mtsROSBridge` class from the _cisst_ros_bridge_ library (part of the [dvrk_ros](https://github.com/jhu-cisst/cisst-ros) package).  This class allows to interface ROS topics (subscribers and publishers) to _cisstMultiTask_ commands and events.  This library also provides conversion methods between _cisst_ data types and ROS messages.  Finally, we can forward the dVRK messages (status, warning and errors) to the ROS log system.
-
-The main ROS executable is `dvrk_console_json`, part of the _dvrk_ros_/_dvrk_robot_ ROS package.  This simple program uses the `mtsIntuitiveResearchKitConsole` and `dvrk_console` class to configure an application (with Qt Widgets optional) from a JSON console configuration file (see [code](https://github.com/jhu-dvrk/dvrk-ros/blob/main/dvrk_robot/src/dvrk_console_json.cpp)).  The ROS bridge is based on the [cisst CRTK ROS bridge](https://github.com/jhu-cisst/cisst-ros).
-
-## Python
-
-One can use the dVRK ROS topics directly from Python using the ROS Python package.  For simple applications, we also provide a lightweight wrapper with high level methods.  This wrapper hides some of the details of implementation (specially event handling) and convert the (idiotic) ROS messages to usable data types (e.g. KDL frames).   The source code and examples are provided in _dvrk_ros_ in the [`dvrk_python/src`](https://github.com/jhu-dvrk/dvrk-ros/tree/main/dvrk_python/src) directory.  The dVRK Python client library is based on the [CRTK Python client](https://github.com/collaborative-robotics/crtk_python_client).
-
-## Matlab
-
-One can use the dVRK ROS topics directly from Matlab using the Robotics System Toolbox for Matlab 2015a or later.   You need to buy this toolbox from MathWorks if you don't already have it.   One nice aspect of this approach is that you can develop your application on any OS supported by Matlab, including Linux, Windows, Mac OS.  For simple applications, we also provide a lightweight wrapper with high level methods.  This wrapper hides some of the details of implementation (specially event handling) and convert the (idiotic) ROS messages to usable data types (e.g. 4x4 homogeneous matrix).   The source code is provided in _dvrk_ros_ in the [`dvrk_matlab`](https://github.com/jhu-dvrk/dvrk-ros/tree/main/dvrk_matlab) directory.  The dVRK Matlab client library is based on the [CRTK Matlab client](https://github.com/collaborative-robotics/crtk_matlab_client).
