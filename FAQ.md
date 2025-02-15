@@ -1,39 +1,3 @@
-<!--ts-->
-   * [What does ISI, Classic, S, Si, Xi, PSM, MTM, ECM, SUJ, HRSV, ... mean?](#what-does-isi-classic-s-si-xi-psm-mtm-ecm-suj-hrsv--mean)
-   * [Generations of da Vinci systems](#generations-of-da-vinci-systems)
-   * [What does QLA-FPGA, qladisp, ... mean?](#what-does-qla-fpga-qladisp--mean)
-   * [What PC configuration do you suggest?](#what-pc-configuration-do-you-suggest)
-   * [The PSMs aren't moving](#the-psms-arent-moving)
-   * [I can't find qladisp but everything else has been compiled](#i-cant-find-qladisp-but-everything-else-has-been-compiled)
-   * [All signals freeze for a couple seconds](#all-signals-freeze-for-a-couple-seconds)
-   * [Some intermittent signals](#some-intermittent-signals)
-   * [Power issues](#power-issues)
-   * [Firewire connection](#firewire-connection)
-      * [Symptom](#symptom)
-      * [Firewire cables](#firewire-cables)
-   * [I plugged my PC to the stereo display but I get no image?](#i-plugged-my-pc-to-the-stereo-display-but-i-get-no-image)
-
-<!-- Added by: anton, at: 2021-04-08T17:45-04:00 -->
-
-<!--te-->
-
-# What does ISI, Classic, S, Si, Xi, PSM, MTM, ECM, SUJ, HRSV, ... mean?
-
-Moved to https://dvrk.readthedocs.io/en/latest/pages/references.html
-
-# Generations of da Vinci systems
-
-Moved to https://dvrk.readthedocs.io/en/latest/pages/references.html
-
-# What does QLA-FPGA, qladisp, ... mean?
-
-Moved to https://dvrk.readthedocs.io/en/latest/pages/references.html
-
-See JHU Mechatronics for more details: http://jhu-cisst.github.io/mechatronics regarding the QLA-FPGA (JHU public page).
-
-# What PC configuration do you suggest?
-
-moved to https://dvrk.readthedocs.io
 
 # The PSMs aren't moving
 
@@ -58,13 +22,7 @@ You're probably missing the curses development libraries.  Install them, re-run 
  * Make sure the SCSI and RS cables between the dMIB and QLA boards inside the enclosure are not loose.
  * See also [controller boxes description](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Controller-Boxes) and [debugging potentiometer issues](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Debugging-Potentiometer-Issues)
 
-# Power issues
-
-Most power issues are related to the emergency stop: [E-Stop](/jhu-dvrk/sawIntuitiveResearchKit/wiki/ESTOP)
-
 # Firewire connection
-
-See  [Controller Connectivity](/jhu-dvrk/sawIntuitiveResearchKit/wiki/ControllerConnection).
 
 ## Symptom
  * Can't even connect to controllers
@@ -72,6 +30,7 @@ See  [Controller Connectivity](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Controller
  * `qladisp` seems to be working but the display freezes for a couple of seconds
 
 ## Firewire cables
+
 Cheap cables tend to have more quality issues.  We strongly recommend to buy your FireWire cables from Unibrain.
 
 For a more detailed description of the cables used for our controllers (at JHU), see [ISI private wiki](http://research.intusurg.com/dvrkwiki/index.php?title=DVRK:GroupPages:JHU#Mechatronics).  The best way to test your setup is to start with a single cable and single QLA-FPGA and then add the extra boards one by one to the daisy chain.   This requires to open the controller enclosures.
