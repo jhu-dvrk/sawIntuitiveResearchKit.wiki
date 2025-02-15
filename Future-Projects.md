@@ -1,38 +1,6 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
-- [Control](#control)
-  - [MTMs grippers](#mtms-grippers)
-  - [Encoder/potentiometer redundancy](#encoderpotentiometer-redundancy)
-  - [PID component cleanup](#pid-component-cleanup)
-  - [Velocity control](#velocity-control)
-  - [Torque limits specific to tool](#torque-limits-specific-to-tool)
-  - [Gravity compensation](#gravity-compensation)
-  - [Better use of MTM redundancies](#better-use-of-mtm-redundancies)
-  - [Better PSM teleoperation](#better-psm-teleoperation)
-  - [ECM teleoperation](#ecm-teleoperation)
-  - [Trajectory generation](#trajectory-generation)
-  - [Support for ROS MoveIt!](#support-for-ros-moveit)
-- [Video](#video)
-  - [RViz console](#rviz-console)
-  - [AR RViz console](#ar-rviz-console)
-  - [Calibration/registration](#calibrationregistration)
-  - [Stereo endoscope focus](#stereo-endoscope-focus)
-  - [Motorized 3D camera](#motorized-3d-camera)
-- [Applications](#applications)
-  - [Graphical Launcher](#graphical-launcher)
-  - [Potentiometer and DH calibration](#potentiometer-and-dh-calibration)
-  - [Dynamic simulation](#dynamic-simulation)
-    - [Gazebo](#gazebo)
-    - [VRep](#vrep)
-- [Documentation](#documentation)
-  - [Documented code examples](#documented-code-examples)
-  - [Repository of CAD files](#repository-of-cad-files)
 
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
-For all projects that impact the dVRK software stack (i.e. sawIntuitiveResearchKit or dark-ros), proper tickets/issues should be created on github.
+For all projects that impact the dVRK software stack (i.e. sawIntuitiveResearchKit or dvrk-ros), proper tickets/issues should be created on github.
 
 # Control
 
@@ -47,22 +15,9 @@ Includes better filtering, maybe including some kind of delay to take into accou
 Figure out how to use potentiometer on master roll (last active joint).  See [#25](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/issues/25).<br>
 **[New feature, core C++]**
 
-## PID component cleanup
-~~The current PID implementation needs to be cleaned up.  All joint commands should use iterators instead of for loops and cisstVector methods on vector of joints.<br>
-Fix velocity when in simulated mode.~~<br>
-Fix jumps/clamp when outside joint limit: https://github.com/jhu-dvrk/sawIntuitiveResearchKit/issues/63.<br>
-Maybe moving to JSON format could help but this might be an unnecessary incompatibility.<br>
-**[Improvement, core C++]**
-
 ## Velocity control
 Add special mode to PID to servo torque based on current velocity or any better approach.  In arm class, add code to convert cartesian velocities (likely in body frame) to joint velocities and use PID interface to control joint velocities.  Add ROS topics for this new feature.<br>
 **[New feature, core C++]**
-
-## Gravity compensation
-~~Develop an algorithm to automatically identify the center of mass and mass.  We assume inertia matrices are not needed at that point.  This can be calibration stage with an initial data collection using the ROS bridges, maybe directly from Matlab (that would require all groups to have the Robotics Systems Toolbox) or Numpy/Scipy, parameter identification offline, C++ code to adjust the joint torques at runtime.  See [#3](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/issues/3).<br>
-We would need this form the MTMs as well as the ECM so the clutch mode would be weightless.<br>
-Some work has been done at WPI and there's a student working over summer '16 at JHU.~~  This has been provided by CUHK group and released with 1.7.<br>
-**[New feature, core C++ + ROS + Matlab/scipy]**
 
 ## Better use of MTM redundancies
 Positioning the wrist in effort mode, see [#2](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/issues/2)<br>
@@ -75,17 +30,12 @@ Take joint PSM limits into account and provide force feedback on MTMs.<br>
 Evaluate a different control, we currently use absolute positions since the follow mode started.  Maybe using relative motions since last command (incremental positions and/or velocities) would reduce the likelihood of jumps in the cartesian space.<br> 
 **[Improvement, core C++]**
 
-## ECM teleoperation
-~~Implement ECM two hands teleoperation.<br>
-An empty component was introduced in 1.4 but the actual teleoperation is not implemented (missing both ECM motion and MTM force feedback).~~  This was implemented in 1.6.<br>
-**[New feature, core C++]**
-
 ## Trajectory generation
-~~Current implementation uses robLSPB which always assumes an initial velocity 0.  We can't interrupt existing trajectory so it only works with blocking commands (wait for goal reached event).  Using Reflexxes RMLII we could have an implementation with trajectories picking up where the last one was.   There's some work done in cisstRobot and the dVRK repository (in branches feature-RML but it's incomplete, untested and the build is tricky (should use CMake external project to be portable).~~  As a side note, we should add support for trajectories in cartesian space, maybe interpolation position/Euler angles.<br>
+We should add support for trajectories in cartesian space, maybe interpolation position/Euler angles.<br>
 **[Improvement, core C++]**
 
 ## Support for ROS MoveIt!
-~~We could provide an interface accepting ROS Trajectory messages (http://docs.ros.org/jade/api/trajectory_msgs/html/msg/JointTrajectory.html), we already have the `joint_state` so that should be enough for joint space.  I'm not totally sure what would be needed for cartesian trajectories but I assume a better integration with TF is required.  The joint space trajectories shouldn’t be too hard to code on the C++ side, take a list of points (PT and/or PVT) and use the existing robQuintic code to implement a trajectory following mode.  There will be a need to spec a cisstParameterTypes message and add the conversion method from ROS to cisst.  An alternative solution would be to use a separate ROS node that would rely on the ros controller "FollowJointTrajectory", the communication with the dVRK can be done by re-implementing a hardware (HW) abstraction using ROS topics.~~  This is partially implemented in CRTK branches.<br>
+We could provide an interface accepting ROS Trajectory messages (http://docs.ros.org/jade/api/trajectory_msgs/html/msg/JointTrajectory.html), we already have the `joint_state` so that should be enough for joint space.  I'm not totally sure what would be needed for cartesian trajectories but I assume a better integration with TF is required.  The joint space trajectories shouldn’t be too hard to code on the C++ side, take a list of points (PT and/or PVT) and use the existing robQuintic code to implement a trajectory following mode.  There will be a need to spec a cisstParameterTypes message and add the conversion method from ROS to cisst.  An alternative solution would be to use a separate ROS node that would rely on the ros controller "FollowJointTrajectory", the communication with the dVRK can be done by re-implementing a hardware (HW) abstraction using ROS topics.<br>
 **[New feature, core C++, ROS]**
 
 # Video
@@ -110,20 +60,6 @@ Create an augmented reality (AR) console based on rViz, building on an REU 2022 
 The advantage of the PSM-based measurement is that it does not require camera (endoscope) calibration, but the disadvantages are that the instruments must be moved inside the patient and that it relies on robot kinematics, which have some error. The advantage of the MTM-based measurement is that it does not move anything inside the patient, but it has the disadvantage that it requires calibration of the endoscope camera.
 
 Once the AR console is implemented, it can be evaluated in a user study, where subjects are asked to measure lengths of 3D objects. As a baseline, the objects can be measured using a ruler; this may be difficult for many 3D objects.
-
-## Calibration/registration
-For dVRK users, tools to:
-* Manually re-align MTMs to PSMs, i.e. user visually aligns the MTM and based on current position estimate the rotation matrix between the PSM base coordinate system and the camera frame.
-* Calibrate stereo camera, some have used ROS tools based on OpenCV, others have used the latest Matlab toolkits.  It would be nice to have howto and maybe comparative results between both methods. 
-* Using simple grid held by PSMs, register PSM to camera?
-* Tooltracking?
-**[New feature, ROS/Matlab, documentation]**
-
-## Stereo endoscope focus
-~~Add support in console to use foot pedals CAM+/- to control the focus.  See [#55](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/issues/55) and [#50](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/issues/50)~~.  This has been implemented in 1.6.<br>
-See impact of focus change on camera calibration<br>
-Maybe track and approximate camera focus to provide a better camera calibration estimate<br>
-In March 2020, we discovered that the focus unit has a motor with encoder and two joint limits.  We could bypass the whole ISI focus controller and use the dVRK controller instead.  One would need to develop an adapter board and all the code to control this "joint" using the existing `sawRobotIO` and `sawControllers/mtsPID` components.
 
 ## Motorized 3D camera
 For dVRK users (i.e. users who don't have a full da Vinci), alternative arm with stereo head.<br>
@@ -166,12 +102,3 @@ Some JHU users have experience with VRep.  They've been happy with user support,
 * Include examples with generic/derived arms in compilation
 * Run Python/Matlab test scripts to make sure ROS topics have been updated on all ends
 * Add test scripts checking basic transitions between joint/cartesian, add small random noise to PID measured positions in simulated mode to make sure we can differentiate measured vs commanded position
- 
-## Documented code examples
-* Class derived from an existing arm
-* ~~Class derived from a teleoperation component (PSM or ECM)~~
-* ~~Python and Matlab examples, maybe more than get/set position?~~
-
-## Repository of CAD files
-
-E.g. custom cannula from Children's DC or PSM calibration potentiometer calibration plate (JHU or IC).
