@@ -1,28 +1,3 @@
-<!--ts-->
-   * [Introduction](#introduction)
-   * [Console (JSON)](#console-json)
-      * [IO section](#io-section)
-         * [Period and port](#period-and-port)
-         * [Watchdog time-out](#watchdog-time-out)
-         * [Foot pedals](#foot-pedals)
-         * [FireWire protocol](#firewire-protocol)
-      * [Other devices](#other-devices)
-         * [Head sensor](#head-sensor)
-         * [Endoscope focus](#endoscope-focus)
-      * [Arms](#arms)
-         * [Name](#name)
-         * [Type](#type)
-         * [Period](#period)
-         * [IO](#io)
-         * [PID](#pid)
-         * [Simulation](#simulation)
-         * [Base frame](#base-frame)
-         * [Component and interface](#component-and-interface)
-      * [Teleoperation components](#teleoperation-components)
-
-<!-- Added by: anton, at: 2021-04-05T15:19-04:00 -->
-
-<!--te-->
 
 # Introduction
 
@@ -43,80 +18,7 @@ All files referenced within the `console-<your_setup>.json` file can be defined 
 
 Once you've created and populated your system specific directory, you can send us a github pull request or a zip.  We'll merge it with the `main` branch and sync the `devel` branch.
 
-## IO section
 
-This section allows to tweak the IO component, i.e. the component that interfaces with the controllers over FireWire/Ethernet and performs all the read/writes.
-
-### Period and port
-
-One can change the refresh rate (in this example, 1/2 millisecond) and the FireWire port (default is 0).  It is recommended to not include this section and use the default values.
-
-In most cases, the PID components run in the same thread as the IO, so changing the IO period also changes the PID period.  See [software architecture](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Software-Architecture).
-
-```json
-  "io": {
-    "period": 0.0003, // in seconds
-    "port": 0 // default is 0
-  }
-```
-
-### Watchdog time-out
-
-In **version 1.5** and higher, you can specify the watchdog time-out using:
-```json
-  "io": {
-    ...
-    "watchdog-timeout": 0.03, // in seconds
-    ...
-  }
-```
-The watchdog time-out is set on the FPGA-QLA controllers.  If the controllers don't receive any message for a period exceeding the watchdog time-out, they will automatically turn off the power on all motors.   This is used if the physical communication is lost (unplugged wire) or if the application has crashed or is not sending commands fast enough.  The maximum value for the watchdog time-out is 300 ms.  Setting the time-out to zero turns off the watchdog and is not recommended.   This field is optional and it is recommended to not override the default.
-
-### Foot pedals
-
-Also in **version 1.5**, IOs configuration for the foot pedals can (and should) be separated from the arm configuration.   In **version 1.4** and lower, users had to maintain two sawRobotIO1394 XML configuration files for each MTM, one with the foot pedals IO configuration and one without.  In **version 1.4** the arms section is used to defined the arms only while the new option `"io": { "footpedals": }` allows user to re-use a predefined configuration for the foot pedals IO configuration.  For example, if the foot pedals are connected to an MTMR controller, you will need:
-```json
-    "io": {
-        "footpedals": "sawRobotIO1394-MTMR-foot-pedals.xml"
-    }
-```
-
-### FireWire protocol
-
-In **version 1.4** and higher, you can also specify the FireWire protocol used to communicate between the PC and the controllers:
-```json
-    "io": {
-       "firewire-protocol": "sequential-read-broadcast-write" // recommended for rev up to 1.5
-    }
-```
-The following protocols are supported:
-* `sequential-read-write`: the PC reads data from each board (2 FPGA/QLA per controller), performs its computations (conversions, safety checks, PID, ...) and then writes sequentially to each board (N reads, N writes).  This is the only protocol supported on older firmware (3 and below).
-* `sequential-read-broadcast-write`: the PC reads sequentially but performs a single write for all the boards.  The write message is an array of values sent to the boards, each board access the data it needs by index (N reads, 1 write).  This is the default protocol for the dVRK controllers with firmware 4 and above.
-* **experimental** `broadcast-read-write`: the PC sends a single query/synchronization to all boards, read values are aggregated in single packet over the bus and there's a single write (1 query, 1 read, 1 write).  This is the fastest protocol available but some FireWire cards seem to have trouble synchronizing the read packets.  You will have to test it on your hardware to see if it supports this protocol or not.
-
-## Other devices
-
-This section is used to configure some of the external devices found on a full da Vinci system.  These devices need to be connected to the dVRK controllers using custom cables.
-
-### Head sensor
-
-Introduced in **version 1.6**.  Instructions to connect to the da Vinci head sensor can be found [here](/jhu-dvrk/sawIntuitiveResearchKit/wiki/HeadSensor).  Once you have the cable, the console configuration file needs the following:
-
-```json
-    "operator-present": {
-        "io": "sawRobotIO1394-MTMR-dv-head-sensor.xml"
-    }
-```
-
-### Endoscope focus
-
-Introduced in **version 1.6**.  Instructions to connect to the da Vinci endoscope focus controller can be found [here](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Full-da-Vinci).  Once you have the cable, the console configuration file needs the following:
-
-```json
-    "endoscope-focus": {
-        "io": "sawRobotIO1394-MTML-dv-endoscope-focus.xml"
-    }
-```
 
 ## Arms
 
@@ -236,53 +138,4 @@ These two fields are only required for "generic" arms so the console knows which
             "interface": "MTMR"
         }
    ]
-```
-
-## Teleoperation components
-
-The `operator-present` is optional, i.e. the default behavior is to use the "io" component and the "COAG" button as a dead man switch.  You can use this field to select a different foot pedal.
-
-```json
-  "operator-present": {
-    "component": "io",
-    "interface": "COAG"
-  }
-```
-
-You can then define multiple tele-operation components for different pairs of MTM/PSMs.  Please note that we still don't support multiple tools for a single arm like a real daVinci would so make sure each MTM and PSM is used only once.
-
-```json
-    "psm-teleops":
-    [
-        {
-            "master": "MTMR",
-            "slave": "PSM1",
-            "period": 0.005 // in seconds
-        }
-    ]
-    ,
-    "ecm-teleop":
-    {
-        "master-left": "MTML",
-        "master-right": "MTMR",
-        "slave": "ECM"
-    }
-```
-
-Please note that the `"period"` is optional and you should probably set it only if you have specific needs.  The `"rotation"` is used to re-align the master coordinate systems between the MTM(s) and PSM/ECM.  You might have a different matrix if you're not using the setup joints.
-
-Please note that `"ecm-teleop"` requires an ECM.  This feature is available in version 1.6.0 and above.
-
-For release **1.6** and above, there is a new scope for tele-operation components called "configure-parameter".   In this scope, one can define "rotation" using the same format as release **1.5** and below as well as "scale" (a floating point value, ideally greater than 0.0 and lesser than 1.0).  For PSM tele operation, one can also specify "ignore-jaw" which can be set to `true` or `false` if your master arm doesn't have a gripper or your slave arm doesn't have jaws.  For example:
-```json
-  "psm-teleops":
-    [
-        {
-            "mtm": "MTMR",
-            "psm": "PSM1",
-            "configure-parameter": {
-                "ignore-jaw": true
-            }
-        }
-    ]
 ```
