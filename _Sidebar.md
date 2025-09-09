@@ -6,5 +6,4 @@
   * [Projects](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Future-Projects)
 
 Old documentation:
-  * [Software Architecture](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Software-Architecture)
   * [SUJ](/jhu-dvrk/sawIntuitiveResearchKit/wiki/SUJ)
