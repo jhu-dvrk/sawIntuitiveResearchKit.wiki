@@ -6,9 +6,6 @@
   * [Projects](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Future-Projects)
 
 Old documentation:
-  * [Kinematic JSON](/jhu-dvrk/sawIntuitiveResearchKit/wiki/kinematic-json-1.x)
-  * [Hardware Setup](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Hardware)
-  * [Examples](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Examples)
   * [Software Architecture](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Software-Architecture)
   * [SUJ](/jhu-dvrk/sawIntuitiveResearchKit/wiki/SUJ)
   * [Frequently Asked Questions](/jhu-dvrk/sawIntuitiveResearchKit/wiki/FAQ)
