@@ -8,4 +8,3 @@
 Old documentation:
   * [Software Architecture](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Software-Architecture)
   * [SUJ](/jhu-dvrk/sawIntuitiveResearchKit/wiki/SUJ)
-  * [Frequently Asked Questions](/jhu-dvrk/sawIntuitiveResearchKit/wiki/FAQ)
