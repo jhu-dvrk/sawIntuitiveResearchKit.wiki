@@ -17,7 +17,7 @@
 
 # Introduction
 
-We are slowly migrating the documentation to https://dvrk.readthedocs.io.
+Documentation is now on [dvrk.readthedocs.io](https://dvrk.readthedocs.io).
 
 ![Full da Vinci system with dVRK controllers at the Johns Hopkins University (LCSR)](/jhu-dvrk/sawIntuitiveResearchKit/wiki/assets/general/full-daVinci-B08-03-2021.png)
 
