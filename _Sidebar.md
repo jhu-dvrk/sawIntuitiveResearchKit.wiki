@@ -4,6 +4,3 @@
   * [Meetings](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Meetings)
   * [Documentation](https://dvrk.readthedocs.io)
   * [Projects](/jhu-dvrk/sawIntuitiveResearchKit/wiki/Future-Projects)
-
-Old documentation:
-  * [SUJ](/jhu-dvrk/sawIntuitiveResearchKit/wiki/SUJ)
