@@ -1,5 +1,8 @@
-<!DOCTYPE html>
-<meta charset="utf-8">
-<title>Redirecting to new page</title>
-<meta http-equiv="refresh" content="0; URL=https://dvrk.readthedocs.io/main/pages/kit/from_JHU.html">
-<link rel="canonical" href="https://dvrk.readthedocs.io/main/pages/kit/from_JHU.html">
+---
+layout: forward
+target: https://dvrk.readthedocs.io/main/pages/kit/from_JHU.htm
+targetname: dvrk.readthedocs.io
+targettitle: Redirecting to dvrk.readthedocs.io
+time: 10
+message: Documentation is now on dvrk.readthedocs.io
+---
