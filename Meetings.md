@@ -8,6 +8,8 @@
 
 # 2025 PI meetings
 
+* Held online on October 8 2025.
+  * [PowerPoint presentation](https://dvrk.lcsr.jhu.edu/downloads/presentations/dVRK-Update-Oct-2025.pptx)
 * Held online on February 13 2025.
   * [PowerPoint presentation](https://dvrk.lcsr.jhu.edu/downloads/presentations/dVRK-Update-Feb-2025.pptx)
 
