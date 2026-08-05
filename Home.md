@@ -65,7 +65,7 @@ Github build status:
 
 The core components are written in C++ and can be compiled on most OSs (Linux, Windows, MacOS).  Before the release of the dVRK software 2.0 and firmware 7, FireWire (more specifically `libraw1394`) was required to communicate with the dVRK controllers so it made little or no sense to compile on dVRK on anything but Linux.  We now support UDP over Ethernet Link Local so it is now possible to control the dVRK using Windows or MacOS. This being said, we rely heavily on ROS for most applications so it makes a lot more sense to keep using Linux and more specifically Ubuntu.
 
-A [ROS 1](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/CatkinBuild) interface is available via [mtsROSBridge](https://github.com/jhu-cisst/cisst-ros) base class and [dVRK ROS programs and files](https://github.com/jhu-dvrk/dvrk-ros).  [ROS 2](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/BuildROS2) is supported but not as extensively tested.
+[ROS 2](https://dvrk.readthedocs.io/main/pages/software/compilation/ros2.html) is well supported via [mtsROSBridge](https://github.com/jhu-cisst/cisst-ros).  [ROS 1](https://dvrk.readthedocs.io/main/pages/software/compilation/ros1.html) may still work but is no longer actively maintained and is being deprecated.
 
 ## Software Ecosystem
 
@@ -113,7 +113,7 @@ Several groups have developed hardware components that integrate with the dVRK a
 
 ## Firmware
 
-Firmware version 6, 7 or 8 is now required (dVRK 2.0+), please upgrade your firmware to 7 or 8 unless you want to use the software versions 1.7.x and 2.x simultaneously.  Version 7 adds support for Ethernet/UDP for [FPGA 2+](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/Board-Versions) and many [other changes](https://github.com/jhu-cisst/mechatronics-firmware/compare/Rev6...Rev7). Version 8 adds support for [FPGA 3+](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki/Board-Versions) and for other controllers (DQLA and DRAC in addition to QLA).
+Firmware version 6, 7 or 8 is now required (dVRK 2.0+), please upgrade your firmware to 7 or 8 unless you want to use the software versions 1.7.x and 2.x simultaneously.  Version 7 adds support for Ethernet/UDP for [FPGA 2+](https://dvrk.readthedocs.io/main/pages/kit/from_JHU/boards/fpga.html) and many [other changes](https://github.com/jhu-cisst/mechatronics-firmware/compare/Rev6...Rev7). Version 8 adds support for [FPGA 3+](https://dvrk.readthedocs.io/main/pages/kit/from_JHU/boards/fpga.html) and for other controllers (DQLA and DRAC in addition to QLA).
 See https://github.com/jhu-cisst/mechatronics-firmware/wiki/FPGA-Program for step-by-step instructions to upgrade your firmware.
 
 ## Software
