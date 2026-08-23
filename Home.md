@@ -118,9 +118,10 @@ See https://github.com/jhu-cisst/mechatronics-firmware/wiki/FPGA-Program for ste
 
 ## Software
 
-* *January 2026:* Version 2.4.0 released
-  * ROS2 Jazzy on Ubuntu 24.04 is now the recommended platform!
+* *August 2026:* Version 2.5.0 released
+  * ROS2 Jazzy on Ubuntu 24.04 is the recommended platform!
   * [sawIntuitiveResearchKit](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/main/CHANGELOG.md) (main dVRK code and ROS nodes)
+* *January 2026:* Version 2.4.0 released
 * *January 2025:* Version 2.3.1 released
 * *August 2024:* Version 2.3.0 released
 * *December 2023:* Version 2.2.1 released
