@@ -1,4 +1,7 @@
-* _January 2026_: [dVRK Version 2.4.0](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki#software) released
+* _August 2026_:
+  * [dVRK Version 2.5.0](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/releases/tag/2.5.0) released
+  * [Firmware Rev 10](https://github.com/jhu-cisst/mechatronics-firmware/releases/tag/Rev10) released
+* _January 2026_: dVRK Version 2.4.0
 * _January 2025_: dVRK Version 2.3.1
 * _August 2024_: dVRK Version 2.3.0 released
 * _May 2024_: [Firmware Rev 9](https://github.com/jhu-dvrk/sawIntuitiveResearchKit/wiki#firmware) released
