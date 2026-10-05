@@ -38,7 +38,7 @@ Moved to https://dvrk.readthedocs.io
 * [News](/jhu-dvrk/sawIntuitiveResearchKit/wiki/News) from the dVRK community
 * [Groups](https://dvrk.readthedocs.io/main/pages/introduction/groups.html) and deployment timeline
 * [Videos](https://dvrk.readthedocs.io/main/pages/references/videos.html) of the dVRK in action
-* [Publications](https://dvrk.lcsr.jhu.edu/publications/index.html)
+* [Publications](https://jhu-dvrk.github.io/community-publications/)
 * Resources:
   * Intuitive Foundation: http://www.intuitive-foundation.org/dvrk/ (includes online applications to get retired da Vinci components from Intuitive Surgical)
   * github discussions: https://github.com/jhu-dvrk/sawIntuitiveResearchKit/discussions
